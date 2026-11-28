@@ -1,6 +1,6 @@
 ---
 name: cost-cutter
-description: Finds ways to cut cloud and SaaS spend (AWS, GCP, Azure, Vercel, Netlify, Supabase, Firebase, OpenAI and other LLM APIs, databases, CDNs) by analyzing billing exports and infrastructure code, then ranks savings by dollars and effort with exact fixes and risks. Use when the user asks to reduce cloud costs, review a cloud bill, optimize infrastructure spend, cut LLM API costs, or asks why their bill is so high.
+description: Cuts cloud and SaaS spend (AWS, GCP, Vercel, OpenAI and other LLM APIs) from billing exports and infra code. Use when asked to reduce cloud or LLM API costs or overages, find waste in a bill or Terraform, or why the bill is so high.
 ---
 
 # Cost Cutter 💸

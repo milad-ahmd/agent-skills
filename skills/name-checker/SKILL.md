@@ -1,6 +1,6 @@
 ---
 name: name-checker
-description: Brainstorms names for a product, startup, open-source library or CLI tool, then checks every candidate in seconds and ranks them. A read-only script looks up domains (.com, .dev, .io, .app or any TLD) through DNS and the registry's RDAP server, the GitHub user or org name and how many repos already use it, and the npm, PyPI, crates.io, Homebrew and optionally Docker Hub names, applying each registry's own naming and normalisation rules. It also flags names that are too long, hard to pronounce or spell, a plain dictionary word, too close to a famous brand, or a generic descriptive term that makes a weak trademark. Results are likely-free / taken / unknown, never a guarantee, and nothing is registered. Use when the user asks to name or rename a project, package, library, CLI or app, wants name ideas, asks "is this name taken", whether a domain, npm package, PyPI name or GitHub org is available, or wants to compare a few candidate names.
+description: Brainstorms names for a product, library, CLI or app and checks each one's domain, GitHub, npm, PyPI and crates.io availability. Use when asked to name or rename a project, for name ideas, "is this name taken", or to compare candidate names.
 ---
 
 # Name Checker

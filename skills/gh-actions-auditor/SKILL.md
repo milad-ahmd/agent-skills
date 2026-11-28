@@ -1,6 +1,6 @@
 ---
 name: gh-actions-auditor
-description: Audits GitHub Actions workflows and composite actions for CI/CD supply-chain and injection risks (actions not pinned to a commit SHA, missing or write-all GITHUB_TOKEN permissions, pull_request_target "pwn request" checkouts, script injection from issue and PR titles, secrets inherit and curl-to-shell installs), then pins SHAs and hardens the YAML with the user's approval. Use when the user asks to secure, harden or audit GitHub Actions or .github/workflows, pin actions to SHAs, or check a CI workflow for injection.
+description: Audits GitHub Actions workflows for supply-chain and injection risks (unpinned actions, token permissions, pull_request_target, issue titles in run steps) and hardens them. Use when asked to secure or audit .github/workflows or pin actions to SHAs.
 ---
 
 # GitHub Actions Auditor

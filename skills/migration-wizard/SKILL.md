@@ -1,6 +1,6 @@
 ---
 name: migration-wizard
-description: Plans and executes large codebase migrations incrementally and safely, such as JavaScript→TypeScript, Jest→Vitest, Next.js Pages→App Router, Vue 2→3, React class→hooks, CommonJS→ESM, or any framework or major-version upgrade, verifying each step with build and tests. Use when the user asks to migrate, convert, upgrade, or port a codebase or module.
+description: Plans and runs large codebase migrations step by step, such as JavaScript→TypeScript, Jest→Vitest, Pages→App Router, Vue 2→3 or CommonJS→ESM, verifying each step. Use when the user asks to migrate, convert, upgrade or port a codebase or module.
 ---
 
 # Migration Wizard

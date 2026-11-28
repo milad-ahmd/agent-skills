@@ -1,6 +1,6 @@
 ---
 name: ui-taste
-description: Polishes an existing web UI so it looks deliberate, without a redesign. A bundled lint scores CSS, SCSS, Less, inline styles and Tailwind classes from 0 to 100 on type scale, font families, palette size and near-duplicate colours, the 4px spacing grid, radii and shadows, WCAG contrast of colour pairs set together, !important and z-index wars, Tailwind arbitrary values and generic AI-look signals (purple-blue gradients, emoji as icons, everything centred), with file:line examples. Fixes go into design tokens (CSS variables or the Tailwind theme), then it re-lints against a saved baseline and compares before and after screenshots. Use when the user asks to polish or tidy up a UI, make the design consistent, make an app look less generic, less AI-generated or less like a template, clean up messy CSS or Tailwind styles, set up a type scale, spacing scale or colour tokens, or add a design consistency lint to CI.
+description: Polishes a web UI so it looks deliberate, not generic or AI-made, moving font sizes, spacing and near-duplicate colours into tokens. Use when asked to tidy up a UI, make a design consistent, clean up messy CSS or Tailwind, or lint design in CI.
 ---
 
 # UI Taste

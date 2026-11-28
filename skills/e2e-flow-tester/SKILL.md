@@ -1,6 +1,6 @@
 ---
 name: e2e-flow-tester
-description: Finds a web app's critical user flows (sign up, log in, checkout, password reset, creating and editing the core object, search, settings) and writes Playwright end-to-end tests that drive a real browser through them, using the project's existing Playwright or Cypress setup when there is one, then de-flakes the tests and adds a CI job. Use when the user asks to add e2e or end-to-end tests, set up Playwright, test a signup, login or checkout flow in the browser, write smoke tests for user journeys, or catch UI regressions before deploys.
+description: Writes Playwright end-to-end tests that click through a web app's critical flows (signup, login, checkout), de-flakes them and adds CI. Use when the user asks for e2e tests, Playwright or Cypress setup, or smoke tests for user journeys.
 ---
 
 # E2E Flow Tester

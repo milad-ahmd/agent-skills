@@ -1,6 +1,6 @@
 ---
 name: dependency-weigh-in
-description: Weighs a project's installed dependencies on disk and finds what to slim. A read-only script measures node_modules (npm, pnpm, yarn, bun), a Python venv per installed distribution, and Go modules in the module cache, compares the total with real reference sizes (floppy disks, shareware Doom, the Apollo Guidance Computer, CDs) and gives it a weight class from strawweight to black hole. It lists the heaviest packages and what pulls each one in, the heaviest direct dependencies with everything they drag along, duplicate copies to dedupe, dev-only weight, dev tools listed under dependencies, and maintained lighter alternatives for known heavy packages, plus JSON and a shareable SVG weigh-in card. Use when the user asks how big or heavy node_modules is, why node_modules or a venv is so large, which package uses the most disk space, what pulls in a huge dependency, to weigh or shrink their dependencies, to cut install size, or wants the "node_modules heavier than a black hole" meme with real numbers.
+description: Weighs installed dependencies on disk (node_modules, venv, Go modules), finds the heaviest packages and what pulls them in, with a meme-worthy card. Use when asked how big node_modules or a venv is, which package eats disk space, or to slim installs.
 ---
 
 # Dependency Weigh-in

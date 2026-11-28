@@ -1,6 +1,6 @@
 ---
 name: bus-factor
-description: Measures a repository's bus factor (truck factor) and plans the knowledge transfer. A read-only script runs git blame and git log on tracked source files, skipping lockfiles, vendored and generated code, to see who owns each file's lines and who touched it recently. It flags knowledge silos where one person owns 80% or more, scores knowledge at risk per file and directory, lists what only each person knows, and finds the fewest people whose departure would leave over half the code with nobody active who knows it. It honours .mailmap, keeps people anonymous (Author A, B, C) unless asked, and writes JSON and a shareable SVG card. The agent then proposes a handover for the riskiest areas: pairing, walkthrough docs, CODEOWNERS review rotation and tests. Use when the user asks for the bus factor or truck factor, which code only one person knows, knowledge silos or single points of failure, code ownership concentration, what happens if someone leaves or quits, or a knowledge transfer or handover plan.
+description: Measures a repo's bus factor from git blame and history, finds knowledge silos, and plans the handover. Use when asked for the bus or truck factor, which code only one person knows, or what happens if someone leaves or quits.
 ---
 
 # Bus Factor

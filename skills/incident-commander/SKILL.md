@@ -1,6 +1,6 @@
 ---
 name: incident-commander
-description: Guides a production incident from first alert to blameless postmortem, covering severity triage, an incident channel and roles, structured investigation (recent deploys, logs, metrics, dependencies), hypothesis tracking, safe mitigation and rollback, status-page and stakeholder updates, a timeline, and a postmortem with action items. Use when the user says production is down, there's an outage, errors are spiking, the site is slow, or asks for help writing a postmortem.
+description: Runs a production incident from first alert to blameless postmortem, with triage, investigation, rollback and status-page updates. Use when production is down, there's an outage, errors are spiking, the site is slow, or the user needs a postmortem.
 ---
 
 # Incident Commander 🚨

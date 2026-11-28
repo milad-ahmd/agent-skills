@@ -1,6 +1,6 @@
 ---
 name: readme-glow-up
-description: Rewrites a repository's README into a polished, star-worthy page with badges, a hero tagline, demo section, quickstart, features, usage, and contributing info. A read-only script audits the existing README first, finding broken relative links and images, broken heading anchors, missing sections, a weak first screen, and install commands that do not match the repo. Use when the user asks to improve, rewrite, polish, or "glow up" a README, or when a repo has a missing or weak README.
+description: Rewrites a repo's README into a polished, star-worthy page with badges, a demo section and quickstart, fixing broken links and anchors. Use when asked to improve, rewrite or glow up a README, or make a repo's GitHub front page look professional.
 ---
 
 # README Glow-Up

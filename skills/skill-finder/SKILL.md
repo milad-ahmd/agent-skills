@@ -1,6 +1,6 @@
 ---
 name: skill-finder
-description: Answers "is there a skill for X?" and "find me a skill" requests by recommending an existing agent skill for the job, so nobody rebuilds what already exists. Notes which ones are already present so it never suggests a duplicate, ranks this collection's bundled catalog with a BM25 search script, and falls back to the skills.sh directory and leaderboard with `npx skills find`. Presents the best 1 to 3 matches with the reason it fits, its publisher and popularity, and the exact command to add it, then adds it only after the user says yes. Use it first whenever the user asks "is there a skill for this", even when a matching skill seems to be on hand already, or wants to find, look up, discover, browse or get a recommendation for a skill or plugin that does some job, asks which skill to use for a task, or asks which skills they already have.
+description: Recommends an existing skill or plugin for a job from this catalog or skills.sh, checking what's installed first. Use first when the user asks "is there a skill for X", to find, search or recommend a skill or plugin, or which skills they have.
 ---
 
 # Skill Finder

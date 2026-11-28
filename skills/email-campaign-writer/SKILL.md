@@ -1,6 +1,6 @@
 ---
 name: email-campaign-writer
-description: Writes email marketing campaigns and automated sequences such as welcome series, product launches, newsletters, abandoned cart, re-engagement, and sales promotions, with subject-line variants, preview text, segmentation, send timing, and deliverability and compliance checks. Use when the user asks for marketing emails, newsletters, drip or nurture sequences, or email subject lines.
+description: Writes marketing emails and automated sequences (welcome, launch, newsletter, abandoned cart, win-back, promos) with subject lines and send timing. Use when asked for marketing emails, newsletters, drip or nurture sequences, or email subject lines.
 ---
 
 # Email Campaign Writer

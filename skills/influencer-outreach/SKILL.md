@@ -1,6 +1,6 @@
 ---
 name: influencer-outreach
-description: Plans and runs creator and influencer marketing campaigns on Instagram, TikTok, and YouTube, covering creator criteria and vetting, personalized outreach DMs and emails, follow-ups, briefs, deliverables, rate guidance, contracts checklist, disclosure rules, and performance tracking. Use when the user asks to find or contact influencers or creators, write outreach messages, or plan a UGC or influencer campaign.
+description: Plans creator and influencer campaigns on Instagram, TikTok and YouTube, from vetting and outreach to follow-ups, briefs, rates and disclosure. Use when asked to find or contact influencers, creators or YouTubers, or plan a UGC or sponsored campaign.
 ---
 
 # Influencer Outreach

@@ -1,6 +1,6 @@
 ---
 name: domain-modeler
-description: Builds a domain model from the real code and the user's words before a feature is built. A read-only script lists the business terms declared in code (classes, structs, enums and their values, SQL tables, ORM and Prisma models) in Python, TS/JS, Go, Java, Kotlin, C# and Ruby and flags one concept under several names (Customer, Client, User), one name declared in two folders (Order in checkout and fulfilment) and near-identical spellings, with file:line. The agent asks only what the code can't answer, then writes a GLOSSARY.md (one name per concept, its meaning, what it is not, words to avoid) and a docs/domain.md: entities, value objects, aggregates and invariants, bounded contexts, domain events. It says when DDD is overkill, proposes renames without applying them, and a --glossary mode fails CI on avoided words. Use when the user asks for a domain model, DDD or ubiquitous language, a glossary of business terms, which name to use for a concept, aggregates or invariants, bounded contexts, or domain events.
+description: Builds a domain model from the code and the user's words, with a GLOSSARY.md (one name per concept) and docs/domain.md (entities, aggregates, bounded contexts). Use when asked for DDD, a ubiquitous language, a glossary, invariants or domain events.
 ---
 
 # Domain Modeler

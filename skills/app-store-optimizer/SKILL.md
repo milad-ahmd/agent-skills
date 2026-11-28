@@ -1,6 +1,6 @@
 ---
 name: app-store-optimizer
-description: App Store Optimization (ASO) for the Apple App Store and Google Play, covering keyword research, title, subtitle, short description and keyword field within character limits, long description, screenshot captions and order, preview video script, localization, ratings prompts, review replies, and A/B tests. Use when the user asks to improve an app store listing, ASO, app keywords, screenshots, app descriptions, or app review responses.
+description: Optimizes Apple App Store and Google Play listings (keywords, title, subtitle, descriptions, screenshot captions, review replies). Use when asked to improve an app store listing, ASO, app keywords or screenshots, or reply to app reviews.
 ---
 
 # App Store Optimizer 📱

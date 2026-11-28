@@ -1,6 +1,6 @@
 ---
 name: pr-reviewer-pro
-description: Reviews a pull request or local branch diff like a senior engineer, covering correctness, security, performance, naming, and missing tests, and produces prioritized, actionable comments (optionally posted to GitHub). Use when the user asks to review a PR, a diff, a branch, or "check my changes before I push".
+description: Reviews a PR or branch diff like a senior engineer (correctness, security, performance, naming, missing tests) and can post GitHub review comments. Use when asked to review a pull request, diff or branch, or to "check my changes before I push".
 ---
 
 # PR Reviewer Pro

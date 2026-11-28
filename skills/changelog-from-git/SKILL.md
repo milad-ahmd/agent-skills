@@ -1,6 +1,6 @@
 ---
 name: changelog-from-git
-description: Generates polished, human-readable release notes and CHANGELOG entries from a git commit range, grouping changes by impact and crediting contributors when asked. A bundled script parses the Conventional Commits since the latest tag, groups breaking changes, features, fixes and performance work, attaches PR numbers, drops reverted pairs, folds bot version bumps into one line and suggests the next SemVer bump; the agent then turns each entry into plain language people understand. Use when the user asks for release notes, a changelog, "what changed since vX", or to draft a GitHub release.
+description: Turns git commits into release notes people can read and CHANGELOG entries, grouped by impact, with a SemVer bump. Use when the user asks for release notes, a changelog, "what's new" or "what changed since vX", or a GitHub release draft.
 ---
 
 # Changelog from Git

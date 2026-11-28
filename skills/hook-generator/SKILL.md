@@ -1,6 +1,6 @@
 ---
 name: hook-generator
-description: Generates scroll-stopping hooks for short videos, posts, threads, emails, ads, and YouTube intros using proven psychological frameworks, then scores and ranks them for a specific audience and platform. Use when the user asks for hooks, opening lines, headlines, attention grabbers, or "how should I start this video or post".
+description: Writes scroll-stopping hooks for videos, posts, threads, emails and ads, scored for audience and platform. Use when asked for hooks, opening lines, a stronger first sentence, the first 3 seconds of a video, or how to start a video or post.
 ---
 
 # Hook Generator

@@ -1,6 +1,6 @@
 ---
 name: merge-conflict-resolver
-description: Resolves git merge, rebase, cherry-pick, revert and stash pop conflicts by working out what each side meant and keeping both intents, instead of picking ours or theirs. A read-only script reports the operation in progress and what "ours" and "theirs" mean for it (they swap during a rebase), each conflicted file and its kind (content, add/add, modify/delete, rename, binary), every hunk's ours, base and theirs text, and the commits on each side that touched the file. Lockfiles such as package-lock.json, yarn.lock or Cargo.lock are regenerated with the package manager, never hand-merged, and a check mode confirms no conflict markers are left before git add and continue. Use when the user asks to resolve or fix merge conflicts, says a rebase or cherry-pick stopped with CONFLICT, sees <<<<<<< HEAD markers in a file, asks whether to keep ours or theirs, has a conflicted package-lock.json, or wants help finishing a stuck merge or rebase.
+description: Resolves merge, rebase, cherry-pick and stash pop conflicts by keeping both sides' intent and regenerating lockfiles. Use when the user has merge conflicts, a rebase stopped with CONFLICT, HEAD markers, or must pick ours or theirs.
 ---
 
 # Merge Conflict Resolver

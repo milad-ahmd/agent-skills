@@ -1,6 +1,6 @@
 ---
 name: social-media-manager
-description: Head-of-social agent that picks which platforms a brand should focus on, sets KPIs, runs the weekly plan and community work, and does the hands-on work on LinkedIn, X (Twitter), Facebook Pages and Groups, Pinterest, Threads, Reddit, Telegram channels, WhatsApp Business and Google Business Profile, loading one platform guide at a time. Instagram, TikTok and YouTube work goes to their own skills. Use when the user asks for overall social media management, a social strategy, "manage my socials" or which platforms to use, or for work on one of those nine platforms, such as a LinkedIn headline or post, tweets or an X thread, a Facebook Page, Group or Messenger replies, Pin titles and boards, Threads posts, promoting on Reddit or finding subreddits, growing a Telegram channel, WhatsApp broadcasts, templates or chatbot flows, ranking on Google Maps or replying to Google reviews.
+description: Runs social strategy, KPIs and posting. Use when asked to manage socials, pick platforms, or post, reply or grow a channel on LinkedIn, X, Facebook, Pinterest (Pins, boards), Threads, Reddit, Telegram, WhatsApp or Google Business Profile (Maps).
 ---
 
 # Social Media Manager

@@ -1,6 +1,6 @@
 ---
 name: terse-mode
-description: Switches the agent's chat replies to a short, dense style for the rest of the session, at two levels. Lite drops preamble, restated questions, recaps of what was just shown, filler phrases, stacked hedges and offers of more help. Full also uses fragments, drops articles where the meaning stays clear, and prefers lists to prose. Exact commands, code, file paths, numbers, error messages, warnings about destructive or irreversible actions and the answer itself are never shortened. Includes a checker that counts padding in a reply and verifies a shortened version kept every command, path, number and warning. Use when the user asks for shorter, more concise or less verbose answers, says "terse on", "be brief", "less fluff", "stop rambling", "skip the preamble", "too wordy", wants to cut token usage, asks for caveman mode, or says "terse off" or "normal mode" to switch back.
+description: Switches chat replies to a short, dense style for the session, keeping commands, code and warnings intact. Use when the user says "terse on", "less fluff", "stop rambling", "too wordy", wants concise answers or fewer tokens, or "terse off".
 ---
 
 # Terse Mode

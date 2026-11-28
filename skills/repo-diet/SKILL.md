@@ -1,6 +1,6 @@
 ---
 name: repo-diet
-description: Finds why a git repository is slow or heavy to clone and plans the diet. A read-only script compares .git with the checkout, lists the biggest blobs ever committed on any branch with the commit and date that added each and whether the file was since deleted, sums how much history is files that no longer exist, and flags junk committed now (.DS_Store, node_modules, virtualenvs, .pyc, dist/build/target output, logs, archives, vendored code without a lockfile) with a .gitignore check, plus large binaries that belong in Git LFS. It prints a headline like "48 MB of history; 71% is files you already deleted", a floppy-disk and clone-time comparison, JSON and an SVG card. Fixes the cheap stuff in a normal commit and only suggests git filter-repo commands, with their cost spelled out. Use when the user asks why the repo or .git folder is so big, why git clone is slow, to find large files in git history, to shrink or slim down a repository, to purge a file committed by mistake, or whether to move files to Git LFS.
+description: Finds why a git repo is heavy or slow to clone (big or deleted files bloating history, committed junk, Git LFS candidates) and plans a safe cleanup. Use when asked why the .git folder is so big, to find large files in history, or shrink the repo.
 ---
 
 # Repo Diet

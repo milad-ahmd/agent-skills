@@ -1,6 +1,6 @@
 ---
 name: test-gap-hunter
-description: Finds the riskiest untested code in a project and writes meaningful tests for it using the project's existing test framework (pytest, Go testing, JUnit, RSpec) and conventions. A read-only script ranks files by recent changes times missing coverage, from a Cobertura or LCOV report or test-file naming, to show what a refactor could break untested. Use when the user asks to improve coverage, add tests, find untested code, or harden a module before a refactor.
+description: Finds the riskiest untested code and writes meaningful tests in the project's own framework. Use when the user asks to improve coverage, find untested code, read an lcov report, or add tests first before refactoring a module.
 ---
 
 # Test Gap Hunter

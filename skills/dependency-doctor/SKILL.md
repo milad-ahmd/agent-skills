@@ -1,6 +1,6 @@
 ---
 name: dependency-doctor
-description: Audits project dependencies for vulnerabilities, outdated and unused packages, and produces a safe, ordered upgrade plan with breaking-change notes. A read-only offline script compares package.json, pyproject.toml, requirements.txt and go.mod with the imports in the code and the versions pinned in lockfiles, and lists unused, undeclared and misplaced dev dependencies; the agent then runs npm audit, pip-audit or govulncheck for the vulnerability and freshness side. Use when the user asks to update dependencies, fix npm/pip audit warnings, check for vulnerable packages, or plan a major-version upgrade.
+description: Audits dependencies for vulnerable, outdated or unused packages and imports not listed in package.json or go.mod, and plans safe upgrades. Use when asked to update dependencies, fix npm or pip audit warnings, sort Dependabot PRs, or sync a lockfile.
 ---
 
 # Dependency Doctor

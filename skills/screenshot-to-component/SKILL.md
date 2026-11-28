@@ -1,6 +1,6 @@
 ---
 name: screenshot-to-component
-description: Converts a screenshot, mockup, or Figma export into a production-ready UI component that reuses the project's existing design system (React/Next, Vue, Svelte, React Native, Flutter, or SwiftUI with Tailwind, CSS modules, or a component library), so the result is responsive and accessible. Use when the user shares an image of a UI and asks to build, implement, or recreate it in code.
+description: Converts a screenshot, mockup or Figma export into a UI component that reuses the project's design system (React, Vue, SwiftUI, Flutter and more). Use when the user shares an image of a UI and asks to build, code or recreate it.
 ---
 
 # Screenshot to Component

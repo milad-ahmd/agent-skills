@@ -1,6 +1,6 @@
 ---
 name: commit-craft
-description: Turns messy working-tree changes into clean, atomic commits in the repo's own message style, splitting unrelated changes into separate commits with clear messages; Conventional Commits when the repo uses them or the user asks. A read-only script lists staged, unstaged and untracked files with line counts and a kind (source, tests, docs, deps, CI, config), flags whitespace-only changes, learns the message style from git log and lints a draft message. Use when the user asks to commit, write a commit message, split changes into commits, or clean up git history before a PR.
+description: Turns messy working-tree changes into clean, atomic commits in the repo's message style or Conventional Commits. Use when asked to commit, write or lint a commit message for staged changes, split changes into commits, or tidy history before a PR.
 ---
 
 # Commit Craft

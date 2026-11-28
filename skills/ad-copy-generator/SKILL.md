@@ -1,6 +1,6 @@
 ---
 name: ad-copy-generator
-description: Writes high-converting ad creative and copy variations for Meta (Facebook and Instagram), TikTok, Google Search, YouTube, and LinkedIn ads using direct-response frameworks, respecting each platform's character limits and policies, and organizes them into an A/B test matrix. Use when the user asks for ad copy, ad creatives, ad scripts, headlines, or paid-social or PPC campaign text.
+description: Writes ad copy and creative variations for Meta, TikTok, Google Search, YouTube and LinkedIn ads within platform limits, as an A/B test matrix. Use when asked for ad copy, creatives, ad scripts or headlines, or paid-social or PPC campaign text.
 ---
 
 # Ad Copy Generator

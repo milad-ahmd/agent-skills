@@ -1,6 +1,6 @@
 ---
 name: seo-blog-writer
-description: Researches and writes SEO-optimized, genuinely helpful blog articles, covering keyword and search-intent analysis, competitor outline gaps, title and meta description, headings, FAQ, internal links, and schema, in the brand's voice and following Google's helpful-content and E-E-A-T principles. Use when the user asks to write a blog post or article, do SEO content, or rank for a keyword.
+description: Researches and writes helpful, SEO-optimized blog articles with keyword intent, meta description, FAQ and schema. Use when the user asks to write a blog post, article or guide, do SEO content, rank for a keyword on Google, or get blog traffic.
 ---
 
 # SEO Blog Writer

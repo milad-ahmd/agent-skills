@@ -1,6 +1,6 @@
 ---
 name: agent-memory-keeper
-description: Carries a coding agent's context across sessions with two files. MEMORY.md holds durable project lessons (verified commands, conventions, decisions, gotchas, user preferences); it is loaded at the start of work and updated whenever the user corrects the agent. HANDOFF.md holds the state of the current task (goal, status checklist, exact next step, failed attempts, open questions, branch and uncommitted files); it is written when a session ends mid-task and checked against git when the next session resumes. Use when the user says "remember this", "don't forget", "forget that note" or "what do you remember", says "write a handoff", "I'm running out of context", "continue this in a new session", "pick up where we left off", or "hand this to another agent or a teammate", and at the start of any session in a repo with MEMORY.md or HANDOFF.md.
+description: Keeps an agent's memory across sessions in MEMORY.md and HANDOFF.md. Use when the user says "remember this", "what do you remember", "don't forget", "forget that", "write a handoff" or "pick up where we left off", or switches sessions.
 ---
 
 # Agent Memory Keeper

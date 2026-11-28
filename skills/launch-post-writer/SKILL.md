@@ -1,6 +1,6 @@
 ---
 name: launch-post-writer
-description: Writes launch content for an open-source project or feature, including an X/Twitter thread, LinkedIn post, Show HN post, Reddit post, Product Hunt tagline, and dev.to article outline, based on the actual repo. Use when the user asks to announce, launch, promote, or write a post or thread about a repo, release, or feature.
+description: Writes launch posts for an open-source project or feature from the real repo, such as an X thread, Show HN, Reddit, Product Hunt or dev.to post. Use when asked to announce, launch or promote a repo, release or feature, or write a thread about it.
 ---
 
 # Launch Post Writer

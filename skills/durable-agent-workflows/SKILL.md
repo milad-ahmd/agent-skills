@@ -1,6 +1,6 @@
 ---
 name: durable-agent-workflows
-description: Makes long-running, multi-step Python AI agent jobs crash-proof and resumable with the open-source rewindable library, so a failure at step 37 resumes there instead of re-running and re-paying for steps 1 to 36. Wraps each model call, tool call and side effect in a journaled step (ctx.step, ctx.llm), moves time, randomness and network reads behind ctx so replays match, puts emails, payments and deploys behind human approval, caps spend with a Budget, and proves it by killing a run and resuming it. Includes an AST audit script that flags calls breaking durable replay. Use when the user builds an LLM research pipeline, a batch job over many documents or an agent whose tools send email, pay or deploy, and wants it to survive crashes, resume after an exception without paying again, pause hours or days for a human approval, rewind a run to a step after fixing a bug, or asks for durable execution, checkpointing or human-in-the-loop for a Python agent.
+description: Makes Python AI agent jobs resumable after crashes with the rewindable library, plus human approvals and spend caps. Use when an LLM pipeline, batch job or agent needs checkpoints, a rerun from a step without redoing model calls, or human approval.
 ---
 
 # Durable Agent Workflows

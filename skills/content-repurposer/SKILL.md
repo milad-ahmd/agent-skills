@@ -1,6 +1,6 @@
 ---
 name: content-repurposer
-description: Turns one piece of long content (YouTube video, podcast transcript, blog post, webinar, or talk) into a full multi-platform content pack with Shorts, Reels and TikTok clip scripts with timestamps, an X thread, a LinkedIn post, an Instagram carousel, a newsletter, a blog post, and quote graphics. Use when the user asks to repurpose, recycle, atomize, or turn a video, podcast, or article into social posts.
+description: Turns one long piece (video, podcast, blog post, webinar, talk) into clips, threads, posts, carousels and a newsletter. Use when asked to repurpose, recycle or atomize content, or get more mileage out of a video, podcast, article or talk.
 ---
 
 # Content Repurposer

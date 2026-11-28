@@ -1,6 +1,6 @@
 ---
 name: env-secrets-guard
-description: Scans a repository and its git history for leaked secrets (API keys, tokens, passwords, private keys), fixes .gitignore and env handling, and guides safe key rotation. Use before pushing, before open-sourcing a repo, or when the user asks to check for leaked keys or secrets.
+description: Scans a repo and its git history for leaked secrets (API keys, tokens, passwords), fixes .gitignore and env handling, and guides key rotation. Use before pushing or open-sourcing, or when asked to check for leaked keys or a committed .env file.
 ---
 
 # Env Secrets Guard

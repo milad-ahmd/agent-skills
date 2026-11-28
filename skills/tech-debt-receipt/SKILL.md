@@ -1,6 +1,6 @@
 ---
 name: tech-debt-receipt
-description: Prints a repository's tech debt as a shop receipt people screenshot and share, then a ranked plan to pay it down. A read-only script finds every TODO, FIXME, HACK, XXX, temporary workaround, @deprecated and lint or type-check suppression (eslint-disable, noqa, type ignore, @ts-ignore, nolint, @SuppressWarnings) in tracked files, ages each one with git blame, notes whether it links a ticket, and prices it by kind, age and how often its file changed in the last 180 days. Output is a 42-column receipt with subtotals and TOTAL DEBT, an SVG image of it, JSON, and a "pay these first" list; a --fail-over budget turns it into a CI check. Use when the user asks to find or count TODO and FIXME comments, see how old the TODOs are, audit eslint-disable or noqa suppressions, make a tech debt receipt or report, list stale hacks and workarounds, decide which TODOs to fix first, or fail CI when the TODO count or debt grows.
+description: Prints a repo's tech debt as a receipt of TODO, FIXME, HACK, temporary-workaround and lint-suppression comments aged by git blame. Use when asked to count or age TODOs, audit eslint-disable or noqa, pick hacks to fix first, or fail CI as debt grows.
 ---
 
 # Tech Debt Receipt

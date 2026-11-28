@@ -1,6 +1,6 @@
 ---
 name: landing-page-roaster
-description: Brutally honest but constructive critique of a landing page's copy, UX, design, and conversion. Gives a scored roast plus a prioritized fix list and rewritten headline and CTA options, working from a URL, screenshot, or the page's source code. Use when the user asks to roast, review, critique, or improve the conversion of a landing page, homepage, or pricing page.
+description: Roasts a landing page's copy, UX and conversion from a URL, screenshot or code, with a score and new headlines and CTAs. Use when asked to roast, critique or review a landing page, homepage, pricing page or hero section, or why it isn't converting.
 ---
 
 # Landing Page Roaster 🔥

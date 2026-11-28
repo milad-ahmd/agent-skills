@@ -1,6 +1,6 @@
 ---
 name: api-to-sdk
-description: Generates a clean, typed, idiomatic client SDK (TypeScript, Python, Go, or Dart) from an OpenAPI/Swagger spec, Postman collection, or existing backend routes, with auth, errors, retries, pagination, docs, and tests. Use when the user asks to generate an API client, SDK, or typed fetch layer, or to wrap a REST API.
+description: Generates a typed client SDK (TypeScript, Python, Go or Dart) from an OpenAPI spec, Postman collection or backend routes, with retries and pagination. Use when the user asks for an API client, SDK or typed fetch layer, or to wrap a REST API.
 ---
 
 # API to SDK

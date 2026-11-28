@@ -1,6 +1,6 @@
 ---
 name: roast-my-github
-description: Roasts a GitHub profile with humor, then gives genuinely useful advice. It analyzes public repos, stars, languages, missing descriptions and licenses, abandoned projects, lazy commit messages, and activity with a data script, and produces a shareable scorecard and a glow-up plan. Use when the user asks to roast, rate, review, or improve a GitHub profile, or asks "what does my GitHub say about me".
+description: Roasts a GitHub profile with humor, then gives useful advice, a scorecard and a glow-up plan. Use when the user asks to roast, rate or improve their GitHub profile or repos, or asks "what does my GitHub say about me".
 ---
 
 # Roast My GitHub 🔥

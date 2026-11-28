@@ -1,6 +1,6 @@
 ---
 name: tiktok-viral-creator
-description: Plans and scripts TikTok videos built for watch time and rewatches: trend and niche research, 2-second openers, shot-by-shot shooting scripts with on-screen text, sound choices, series formats, a weekly upload schedule, and retention-curve analysis from TikTok Analytics. Use when the user asks for TikTok ideas, TikTok scripts or openers, a TikTok strategy, or help growing a TikTok account or TikTok Shop.
+description: Plans and scripts TikTok videos for watch time, with 2-second openers, shot lists, on-screen text and upload schedules. Use when asked for TikTok ideas, scripts or strategy, why viewers swipe away (retention curve), or to grow a TikTok account.
 ---
 
 # TikTok Viral Creator

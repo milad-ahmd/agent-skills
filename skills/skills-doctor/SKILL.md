@@ -1,6 +1,6 @@
 ---
 name: skills-doctor
-description: Audits installed Agent Skills (SKILL.md) for problems that stop them from working, such as invalid or missing frontmatter, name and folder mismatches, vague or overlapping descriptions that never trigger or trigger wrongly, oversized files, missing referenced scripts, and possible embedded secrets, using a linter script, then proposes fixes. Use when the user asks to lint, check, debug, clean up, or audit their skills or a skills folder such as ~/.claude/skills, or asks why a skill isn't triggering.
+description: Audits skills (SKILL.md) for broken frontmatter, vague or overlapping descriptions and missing scripts, and proposes fixes. Use when asked to lint, check, audit or clean up skills or ~/.claude/skills, find overlap, or why a skill isn't triggering.
 ---
 
 # Skills Doctor 🩺

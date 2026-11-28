@@ -1,6 +1,6 @@
 ---
 name: issue-triage
-description: Triages a repository's open GitHub issues the way a careful maintainer does. A read-only script pulls the open issues with gh (or reads saved gh JSON) and lists duplicate candidates by TF-IDF similarity with the score and shared terms, bugs missing a version, steps to reproduce, expected vs actual or logs, stale issues and whether each one waits on the reporter or on maintainers, suggested labels (bug, feature, question, docs, good first issue), and a P1/P2/P3 priority from severity, reactions, commenters and duplicates, ranked by what needs attention. Produces a triage summary and proposed replies. Labels, comments and closing happen only after the user approves each batch of gh commands shown first; it never closes anything on its own. Use when the user asks to triage GitHub issues, go through the issue backlog or tracker, find duplicate issues, label or prioritise open issues, find bugs that need a repro or more info, chase stale issues waiting on reporters, or decide which issues to fix first.
+description: Triages open GitHub issues like a maintainer, changing nothing without approval. Use when asked to triage issues or a backlog, find duplicates, stale issues or bug reports missing repro steps, or label and prioritise.
 ---
 
 # Issue Triage

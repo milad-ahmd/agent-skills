@@ -1,6 +1,6 @@
 ---
 name: codebase-valuation
-description: Estimates what a codebase would cost to build from scratch, the "this repo is worth $2M" number people post, done honestly. A read-only script counts files, code, comment and blank lines per language (git ls-files, so .gitignore applies; lockfiles, vendored, minified and generated files skipped), applies Boehm's basic COCOMO organic model with the SLOCCount and scc defaults to get person-months, schedule, team size and cost, and sets that next to what git shows really happened (author count and history span). Salary, overhead and currency are adjustable, there is JSON output and a shareable SVG card, and every output carries the caveat that COCOMO is a 1981 estimate, not a valuation. Use when the user asks how much their repo or project would cost to build or rewrite, what the codebase is worth, for a COCOMO or scc-style cost estimate, how many developers and how long a rewrite needs, how many lines of code per language, or wants a cost-to-build card for a README or post.
+description: Estimates what a codebase would cost to build from scratch with COCOMO, honestly caveated, plus a shareable card. Use when asked what a repo would cost to build or rewrite, what it's worth, the team and time a rewrite needs, or lines of code.
 ---
 
 # Codebase Valuation

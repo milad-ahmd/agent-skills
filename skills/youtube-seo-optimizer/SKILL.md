@@ -1,6 +1,6 @@
 ---
 name: youtube-seo-optimizer
-description: Optimizes YouTube videos and channels for search and click-through, covering keyword research, titles, descriptions with chapters, tags, thumbnail concepts, end screens, playlists, channel page audits, and analytics reviews. Use when the user asks for YouTube titles, thumbnail ideas, tags, chapters, the video description box, better CTR or search ranking, or a YouTube channel audit.
+description: Optimizes YouTube videos and channels for search and clicks. Use when asked for YouTube titles, thumbnail ideas, tags, a description with chapters, keyword research, better CTR or search ranking, or a channel audit.
 ---
 
 # YouTube SEO Optimizer

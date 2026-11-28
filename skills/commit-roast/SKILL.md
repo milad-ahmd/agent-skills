@@ -1,6 +1,6 @@
 ---
 name: commit-roast
-description: Roasts a repository's commit history with numbers, then turns the worst habits into commit message rules that fit the repo. A read-only script runs git log over a range and measures message length, one-word and lazy messages, a hall of shame of repeated messages like wip, fix, update and asdf, ALL CAPS, swearing (censored) and emoji, Conventional Commits adoption and types, imperative mood, subjects over 72 characters, big commits with no body, fix-the-fix chains, late-night and Friday-evening commits, reverts, giant commits, typo commits and issue references. It prints a 0-100 commit hygiene score with its formula and the five most roastable facts with sha evidence, with authors anonymous by default. Use when the user asks to roast our commits or a repo's commit history, asks how bad the commit messages in this repo are, wants a commit hygiene score, counts wip or "fix" commits, or wants commit message rules, a commit-msg hook or commitlint based on what the history does wrong.
+description: Roasts a repo's git log with a hygiene score, then turns bad habits into message rules. Use when asked to roast our commits, how bad the commit messages are, to count wip or asdf messages, check Conventional Commits use, or add a commit-msg hook.
 ---
 
 # Commit Roast

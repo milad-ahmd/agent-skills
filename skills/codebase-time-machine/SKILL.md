@@ -1,6 +1,6 @@
 ---
 name: codebase-time-machine
-description: Tells the story of a codebase from its git history as an entertaining documentary, with eras, key contributors, plot twists (reverts, giant commits, long silences), cursed files, and the current state, backed by a git analysis script. Useful for onboarding, retrospectives, anniversaries, and fun. Use when the user asks for the history of a repo, how a project evolved, a repo story or timeline, or "who built what and when".
+description: Tells a repo's story from its git history as a documentary, with eras, contributors, plot twists and cursed files. Use when asked for a repo's history, story or timeline, how a project evolved, which files are cursed, or "who built what and when".
 ---
 
 # Codebase Time Machine ⏳

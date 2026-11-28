@@ -1,6 +1,6 @@
 ---
 name: ai-slop-detector
-description: Finds "AI slop" writing patterns, such as cliché phrases ("delve", "in today's fast-paced world"), "not just X, it's Y" frames, sycophancy, emoji bullets, em-dash overload, uniform sentence rhythm and empty conclusions, using a scoring script with a 120-pattern catalog, then rewrites the text to sound specific and human while keeping the author's meaning and voice. Use when the user asks to humanize text, remove AI-sounding phrasing, de-slop a draft, check whether writing sounds robotic, or flag AI-sounding prose in docs or pull requests in CI.
+description: Finds AI-sounding writing ("delve", "not just X, it's Y", em-dash overload, sycophancy) and rewrites it to sound human in the author's voice. Use when asked to humanize text, de-slop a draft, or check if writing sounds robotic or ChatGPT-written.
 ---
 
 # AI Slop Detector

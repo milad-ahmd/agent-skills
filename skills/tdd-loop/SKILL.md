@@ -1,6 +1,6 @@
 ---
 name: tdd-loop
-description: Runs strict test-driven development one behaviour at a time. Picks the next smallest behaviour from the spec or task list, writes one failing test, makes the smallest change that passes it, then refactors with the tests green. A guard script records each step and refuses the usual shortcuts. It rejects a red step that fails for the wrong reason (syntax, import or compile error, missing function, no tests ran) and code written before any failing test. It also rejects a test that was edited, deleted, skipped or focused with .only to reach green. Works with pytest, unittest, Jest, Vitest, go test, cargo test, RSpec, Maven and Gradle. Use when the user asks to do TDD, work test-first, write the test first, follow red green refactor, build a feature test-driven from a spec or user story, or stop the agent from changing tests to make them pass.
+description: Runs strict test-driven development one failing test at a time; a guard rejects wrong-reason reds and edited or skipped tests. Use when the user asks for TDD, test-first, red green refactor, or to stop the agent changing tests to pass.
 ---
 
 # TDD Loop

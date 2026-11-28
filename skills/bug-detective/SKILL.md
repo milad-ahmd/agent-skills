@@ -1,6 +1,6 @@
 ---
 name: bug-detective
-description: Debugs code bugs systematically. Builds a minimal repro that fails on demand, logs each hypothesis and how it was tested so the investigation doesn't go in circles, narrows the cause by binary search over code, input or history, and pins down the change that introduced a regression with a git bisect runner that checks both ends first, handles timeouts and flaky repros, and always restores HEAD. Then writes a failing test, fixes the root cause instead of the symptom, and looks for the same bug elsewhere. Use when the user asks to debug their code, fix a bug, find out why a test or function fails, throws an error or returns the wrong result, track down a regression ("it used to work", "which commit broke this"), run git bisect, or chase a flaky or intermittent failure that only happens sometimes.
+description: Debugs with a minimal repro and logged hypotheses, then fixes the root cause. Use when asked to debug code that throws or is wrong, track down a bug, git bisect the commit that broke a test that used to pass, or chase a bug seen only sometimes.
 ---
 
 # Bug Detective

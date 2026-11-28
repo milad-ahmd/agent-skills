@@ -1,6 +1,6 @@
 ---
 name: github-portfolio
-description: Generates a one-page developer portfolio website from a person's real public GitHub data and gets it ready to publish on GitHub Pages at USERNAME.github.io. A stdlib script fetches the profile, public repos, README intros and language totals without a token (it counts requests to stay inside the 60 per hour limit), picks featured projects by stars and recency, and writes a static index.html with no frameworks, light and dark themes and accessible markup, plus a data.json the user edits to reword or hide projects. The agent then rewrites each project card as problem, what was built and result, using only numbers from the README or the user, and prints the git commands to publish without pushing anything. Use when the user asks for a portfolio, a personal website built from their GitHub repos, a developer one-pager, a showcase of their best projects, a github.io page, or a portfolio link for their CV or job applications.
+description: Builds a one-page developer portfolio site from the user's public GitHub repos, ready for GitHub Pages. Use when asked for a portfolio, a personal website or one-pager from their GitHub, a github.io page, or a portfolio link for a CV.
 ---
 
 # GitHub Portfolio

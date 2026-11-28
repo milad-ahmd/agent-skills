@@ -1,6 +1,6 @@
 ---
 name: a11y-fixer
-description: Audits web and mobile UI code against WCAG 2.2 AA and fixes accessibility issues directly in the source, including alt text, labels, contrast, keyboard navigation, focus, ARIA, and semantics. A read-only accessibility scan of HTML, JSX/TSX, Vue and Svelte components reports missing alt text, unlabelled form controls, nameless buttons and links, missing page lang, untitled iframes, positive tabindex, autoplaying media, clickable divs with no keyboard support, aria-hidden on focusable elements, invalid ARIA roles and skipped heading levels, each with its source location, the WCAG success criterion and a confidence level, and can fail CI. Use when the user asks for an accessibility audit, a11y fixes, WCAG compliance, or screen-reader support.
+description: Fixes WCAG 2.2 AA issues in UI components (alt text, labels, contrast, ARIA, nameless buttons, keyboard, focus). Use when asked for an accessibility audit, a11y fixes, WCAG compliance, keyboard-only or screen-reader support, or an a11y CI check.
 ---
 
 # A11y Fixer

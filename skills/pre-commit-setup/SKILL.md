@@ -1,6 +1,6 @@
 ---
 name: pre-commit-setup
-description: Sets up git pre-commit hooks that run the project's own formatters and linters on staged files only, plus a secret scan and a large-file check, and mirrors the same checks in CI so git commit --no-verify can't skip them for good. A read-only script detects languages, lockfiles, monorepo layout, existing hook setups (husky, lefthook, simple-git-hooks, custom .git/hooks, core.hooksPath) and tool configs (ruff, black, eslint, prettier, biome, gofmt, golangci-lint, rustfmt). It picks the pre-commit framework for Python, husky + lint-staged for JS/TS, or lefthook for Rust, polyglot repos and monorepos, and prints the exact config file. It never adds a formatter the project doesn't use and never replaces an existing setup. These are git hooks, not Claude Code agent hooks. Use when the user asks to set up pre-commit hooks or a .pre-commit-config.yaml, add husky and lint-staged, configure lefthook, run eslint or prettier before every commit, format staged files on commit, or stop commits that fail lint.
+description: Sets up git pre-commit hooks (not agent hooks) running the project's own formatters, linters and a secret scan on staged files, mirrored in CI. Use when asked for pre-commit hooks, husky and lint-staged, lefthook, or to format or lint on commit.
 ---
 
 # Pre-commit Setup

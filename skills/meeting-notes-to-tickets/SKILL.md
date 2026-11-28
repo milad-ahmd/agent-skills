@@ -1,6 +1,6 @@
 ---
 name: meeting-notes-to-tickets
-description: Turns raw meeting notes, transcripts, or Slack threads into well-formed, de-duplicated tickets for GitHub Issues, Linear, or Jira, each with a title, context, acceptance criteria, owner, priority, and labels, after user confirmation. Use when the user pastes meeting notes or a transcript and asks to create tasks, issues, tickets, or action items.
+description: Turns meeting notes, transcripts or Slack threads into de-duplicated GitHub, Linear or Jira tickets with acceptance criteria, owners and priorities. Use when the user pastes notes or a transcript and asks for tasks, issues, tickets or action items.
 ---
 
 # Meeting Notes to Tickets

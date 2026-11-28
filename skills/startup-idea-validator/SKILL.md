@@ -1,6 +1,6 @@
 ---
 name: startup-idea-validator
-description: Stress-tests a startup or product idea before you build it. It runs critique from a skeptical investor, a target customer, and a competitor, researches existing competitors, ranks the riskiest assumptions, writes Mom-Test interview questions, designs cheap validation experiments with success thresholds, and gives a Go, Pivot, or Kill verdict. Use when the user shares a startup, app, SaaS, or side-project idea and asks whether it's good, how to validate it, or what could kill it.
+description: Stress-tests a startup or product idea with skeptical critique, cheap tests and a Go, Pivot or Kill verdict. Use when the user shares a startup, SaaS or side-project pitch and asks if it's a good business, to poke holes, or how to validate it.
 ---
 
 # Startup Idea Validator

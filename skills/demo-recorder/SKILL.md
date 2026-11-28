@@ -1,6 +1,6 @@
 ---
 name: demo-recorder
-description: Records a short demo of a project actually running, for a README, launch post or pull request. Writes a VHS .tape (or an asciinema script) for CLI tools and a Playwright script for web apps, runs the commands for real so the GIF or MP4 shows real output, then shrinks it with ffmpeg and gifsicle and keeps the script in the repo for re-recording. Use when the user asks to record, make or update a demo GIF, terminal recording, screen recording, screencast or demo video of their CLI or web app (sign-up flow, onboarding, a feature), or wants a GIF for the README that shows the tool in action.
+description: Records a real demo GIF or video of a CLI (VHS tape) or a web app's signup flow (Playwright), sized for a README. Use when asked to record, update or re-shoot a demo GIF, terminal or screen recording, or screencast, or shrink a README gif.
 ---
 
 # Demo Recorder

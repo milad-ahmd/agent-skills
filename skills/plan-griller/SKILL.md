@@ -1,6 +1,6 @@
 ---
 name: plan-griller
-description: Grills the user about a planned feature or code change before any code is written. It reads the relevant code and docs first so every question is specific to the repo, asks one decision at a time with a recommended answer, works through scope, behaviour, edge cases, data, failure modes and rollout, then writes a SPEC.md with numbered requirements, Given/When/Then acceptance criteria tied to them and a test plan, checked by a linter that flags vague words and untraced requirements. Use when the user asks to grill or interview them about a feature, pressure-test an implementation plan, write a spec or PRD for a change, or turn a rough feature request into testable requirements before coding.
+description: Grills the user on a planned feature one question at a time, then writes a SPEC.md with requirements, edge cases and Given/When/Then criteria. Use when the user says "grill me" or "interview me", wants a plan pressure-tested before coding, or a PRD.
 ---
 
 # Plan Griller

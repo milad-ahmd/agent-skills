@@ -1,6 +1,6 @@
 ---
 name: dockerize-anything
-description: Generates a production-ready, secure, small Dockerfile, .dockerignore and docker-compose.yml for any project by detecting its stack, then builds and verifies the image. A read-only script first reads the stack from the project's files (runtime version, lockfile and install command, start command, port, env var names, monorepo layout) and reviews an existing Dockerfile against Docker's documented practices for a smaller, safer image. Use when the user asks to dockerize, containerize, add Docker or compose, or reduce Docker image size.
+description: Writes a small, secure Dockerfile, .dockerignore and docker-compose.yml for any stack, then builds and verifies the image. Use when the user asks to dockerize, containerize, add Docker or compose, review a Dockerfile, or make an image smaller.
 ---
 
 # Dockerize Anything

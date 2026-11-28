@@ -1,6 +1,6 @@
 ---
 name: social-media-calendar
-description: Builds a complete monthly cross-platform social media content calendar (Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Pinterest, Threads) with themes, pillars, post ideas, drafts, formats, posting times, and campaign or holiday hooks, exported as Markdown and CSV for Notion, Google Sheets, Buffer, or Later. Use when the user asks for a content calendar, posting schedule, or monthly social media plan.
+description: Builds a monthly cross-platform content calendar with themes, post ideas, drafts and posting times, exported as CSV for Notion or Buffer. Use when asked for a content calendar, posting schedule, 30-day social plan, or what to post each day.
 ---
 
 # Social Media Calendar

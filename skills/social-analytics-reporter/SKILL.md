@@ -1,6 +1,6 @@
 ---
 name: social-analytics-reporter
-description: Turns raw social media analytics exports (Instagram Insights, TikTok Analytics, YouTube Studio, LinkedIn, X, Meta Ads CSV or screenshots) into a clear performance report with KPIs, trends, top and bottom content analysis, the reasons behind them, and prioritized recommendations. Includes a Python script to summarize CSV exports. Use when the user shares social media analytics, asks for a monthly social report, or asks "what's working on my socials".
+description: Turns social analytics exports (Instagram Insights, TikTok, YouTube Studio, LinkedIn, X) into a monthly report. Use when asked to analyze or summarize social media performance or KPIs, why numbers dropped, or which posts did best.
 ---
 
 # Social Analytics Reporter

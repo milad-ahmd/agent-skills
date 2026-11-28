@@ -1,6 +1,6 @@
 ---
 name: dead-code-funeral
-description: Finds dead code in a repository's own source, holds a funeral for it, and deletes it only after the user approves. A read-only script scans Python (with ast) and JavaScript/TypeScript (with regular expressions) for files no other file imports and for top-level functions, classes and exported symbols nothing else refers to, skipping entry points, tests, configs and framework-convention files. Each finding gets a confidence level, its line count, the dates git says it was born and last touched, and an obituary line built from those facts. It prints totals ("12 items, 840 lines that could go"), JSON, and a gravestone SVG card without file paths. The agent checks each item for dynamic imports, reflection and framework wiring, then removes the approved items in small commits and runs the tests. Use when the user asks to find dead code, unused or orphaned files, unused functions or classes, unused exports, code that is never imported or called, what can be safely deleted, or to clean up leftover legacy code.
+description: Finds dead code (unused files, functions and exports), holds a funeral with a gravestone card, and deletes only what the user approves. Use when asked to find dead code, never-imported files, what is safe to delete, or to clean up legacy code.
 ---
 
 # Dead Code Funeral

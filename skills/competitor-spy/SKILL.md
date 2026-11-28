@@ -1,6 +1,6 @@
 ---
 name: competitor-spy
-description: Runs a structured competitive analysis of competitors' positioning, pricing, features, website messaging, social media content (Instagram, TikTok, YouTube, LinkedIn), ads, SEO, and reviews, and turns it into a SWOT and concrete opportunities. Use when the user asks to analyze competitors, do competitive research, find market gaps, or compare their product or brand with others.
+description: Compares rivals' pricing, social media, ads and customer reviews, with a SWOT. Use when asked for a competitive analysis, to analyze competitors, see which ads rivals run or what they charge, find market gaps, or compare a brand with others.
 ---
 
 # Competitor Spy 🕵️

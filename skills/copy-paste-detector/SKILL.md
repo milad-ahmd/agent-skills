@@ -1,6 +1,6 @@
 ---
 name: copy-paste-detector
-description: Finds duplicated code in a repository and merges the copies worth merging. A read-only script strips comments and whitespace, hashes every run of N code lines, extends matches to the longest shared blocks and groups them into clone families with file:line ranges, lines per copy, removable lines and whether each copy is identical, renamed (only names or literals changed, a second tier) or has drifted since it was pasted. It skips vendored, generated and fixture code, reports the duplicated share of code and the most-copied block, writes JSON and an SVG card with no paths, and can fail CI over a percentage. The agent splits families into real and coincidental duplicates, applies the rule of three, then extracts one family at a time into a helper module the code already uses, with tests after each. Use when the user asks to find duplicate or copy-pasted code, detect code clones, check how DRY a codebase is, deduplicate repeated logic, pull repeated blocks into a shared helper, or add a duplication check to CI.
+description: Finds duplicated code, groups clone families and extracts real duplicates into shared helpers. Use when asked to find copy-pasted, duplicate or repeated code or functions, detect clones, check how DRY a codebase is, or gate duplication in CI.
 ---
 
 # Copy-Paste Detector

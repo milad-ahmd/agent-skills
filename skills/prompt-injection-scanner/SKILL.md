@@ -1,6 +1,6 @@
 ---
 name: prompt-injection-scanner
-description: Scans an AI agent's instruction and tool-config files (CLAUDE.md, AGENTS.md, skills, slash commands, subagents, Cursor and Cline rules, hooks, MCP server configs) for prompt injection, hidden Unicode or HTML-comment instructions, exfiltration commands, and risky permissions or unpinned MCP packages, then recommends what to remove or quarantine. Use when the user installs third-party skills or plugins, clones an unfamiliar repo, adds an MCP server, or asks whether their agent setup is safe to trust.
+description: Scans agent config files (CLAUDE.md, skills, plugins, hooks, MCP configs) for prompt injection, hidden Unicode and exfiltration. Use when checking third-party skills or plugins for anything malicious, adding an MCP server, or opening a cloned repo.
 ---
 
 # Prompt Injection Scanner

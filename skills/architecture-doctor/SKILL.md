@@ -1,6 +1,6 @@
 ---
 name: architecture-doctor
-description: Finds the architecture problems that cost a team the most time and proposes small, incremental refactors instead of a rewrite. A bundled script measures coupling (fan-in, fan-out, instability), circular dependencies, god files, hubs and layering violations, then weights each finding by git churn, so code that changes every week ranks above code nobody touches. It also finds hidden coupling, files that keep changing in the same commits without importing each other. The agent reads the worst offenders and returns 3-5 ranked refactors, each with evidence, a target shape, a first safe step and a way to verify nothing broke. Use when the user asks to improve the architecture, decide what to refactor first, untangle spaghetti or circular dependencies, split a god class or a file that is too big, fix tight coupling or wrong-way layer imports, pay down tech debt, or draw better module or domain boundaries.
+description: Finds costly architecture problems (coupling, cycles, god files, layering) and proposes small refactors. Use when asked what to refactor first, to untangle spaghetti or circular dependencies, split a god class, fix wrong-way imports or tech debt.
 ---
 
 # Architecture Doctor

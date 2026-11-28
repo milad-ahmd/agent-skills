@@ -1,6 +1,6 @@
 ---
 name: dev-wrapped
-description: Builds a "Wrapped"-style year in review of a developer's own coding from local git history, filtered to their author emails and one calendar year. A read-only script counts commits, active days, the longest streak, the busiest day and month, hour-of-day and weekday patterns, night-owl and weekend share, lines added and removed without lockfiles or vendored code, top languages and repos, the biggest commit, the most edited file and favourite commit verbs, then picks an archetype such as The Night Owl or The Streak Machine and shows the rule behind it. It writes a shareable 1200x630 SVG card (dark or light) and a short markdown recap that leave out emails, repo names, paths and commit messages unless asked, can add public GitHub stats, and comes with a caption and goals for next year. Use when the user asks for their year in code, a GitHub or git wrapped, a coding year in review or recap, their commit stats for 2026, or a card to post about their year.
+description: Builds a Spotify Wrapped-style year in review of the user's coding from local git history (streaks, time of day, top languages) with a shareable card. Use when asked for a GitHub or git wrapped, their year in code, yearly commit stats, or a recap.
 ---
 
 # Dev Wrapped

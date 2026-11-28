@@ -1,6 +1,6 @@
 ---
 name: repo-card
-description: Makes a 1280x640 social preview card (Open Graph image) for a repository from its real data, the image X, LinkedIn, Slack and Discord show when the link is shared. A stdlib script reads the name from the git remote, a short tagline, languages by file count, the license and the latest tag, and can add real stars, forks and topics from the GitHub API without a token. It writes an SVG card in clean, terminal or bold templates with light and dark themes, shrinks and wraps long names and taglines, converts it to PNG with rsvg-convert, cairosvg, ImageMagick or headless Chrome when one is installed, and prints og and twitter meta tags for a project site. The user uploads it in the repository settings by hand. Use when the user asks for a social preview image, social card, OG image, Open Graph image, link preview, share image or banner for their repository, wants a nicer preview when the link is pasted into a chat or feed, or needs og:image meta tags for a project site.
+description: Makes a 1280x640 social preview card (Open Graph image) for a repo from its real data, with og meta tags. Use when asked for a social preview, OG image, link preview, share image or banner for a repository, or a nicer card when the link is pasted.
 ---
 
 # Repo Card
