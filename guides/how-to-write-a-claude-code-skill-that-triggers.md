@@ -1,6 +1,6 @@
 ---
 title: How to Write a Claude Code Skill That Actually Triggers
-description: A practical guide to writing SKILL.md files that Claude Code loads at the right time, with a description formula, before/after examples, a linter and a trigger test, based on building 51 real skills.
+description: A practical guide to writing SKILL.md files that Claude Code loads at the right time, with a description formula, before/after examples, a linter and a trigger test, based on building 71 real skills.
 date: 2026-10-26
 ---
 
@@ -8,7 +8,7 @@ You wrote a skill, installed it in `~/.claude/skills/`, asked Claude to do the e
 
 In almost every case the problem is not the instructions inside the skill. It's **one line**: the `description`.
 
-I learned this while building [51 open-source skills](https://github.com/milad-ahmd/agent-skills). This guide covers what actually makes a skill trigger, with examples you can copy.
+I learned this while building [71 open-source skills](https://github.com/milad-ahmd/agent-skills). This guide covers what actually makes a skill trigger, with examples you can copy.
 
 ## How Claude decides to use a skill
 
@@ -32,7 +32,7 @@ So the description is the **only thing** Claude sees when it decides. A perfect 
 
 ## The description formula
 
-Every one of my 51 skills uses the same two-part structure:
+Every one of my 71 skills uses the same two-part structure:
 
 ```text
 <What it does, concretely, with the key nouns>. Use when the user asks to <trigger phrase 1>, <trigger phrase 2>, or <trigger phrase 3>.
@@ -63,18 +63,23 @@ Better, but it describes what the skill *is*, not when to *use* it. "Can you upd
 ### ✅ Concrete, with real trigger phrases
 
 ```yaml
-description: Audits project dependencies for vulnerabilities, outdated and unused packages, and produces a safe, ordered upgrade plan with breaking-change notes. Use when the user asks to update dependencies, fix npm/pip audit warnings, check for vulnerable packages, or plan a major-version upgrade.
+description: Audits dependencies for vulnerable, outdated or unused packages and imports not listed in package.json or go.mod, and plans safe upgrades. Use when asked to update dependencies, fix npm or pip audit warnings, sort Dependabot PRs, or sync a lockfile.
 ```
 
 This is the real description of [dependency-doctor](https://milad-ahmd.github.io/agent-skills/skills/dependency-doctor/). It names the objects (dependencies, packages, audit warnings) and lists four ways people actually ask.
 
 ## How long should the description be?
 
-Across my 51 skills, descriptions run from **254 to 526 characters, with a median of 376**. That's two to four sentences.
+Shorter than you'd think. Claude Code shows the model every installed skill's name and description on each turn, in a listing capped at 1% of the context window (the docs give 8,000 characters as the fallback). When the listing is over the cap, it keeps every name but drops the descriptions of the skills you use least, so Claude is less likely to pick them on its own ([docs](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short)). Each description is also cut at 1,536 characters.
+
+So every character competes with every other skill someone has installed. Across my 71 skills, descriptions now run from **215 to 250 characters, with a median of 244**: one sentence on what it does, one "Use when" sentence. I cut them from a median of 539 in November 2026, and my offline trigger evals went up, not down: most of the extra length was how-it-works detail that never helped the match.
 
 - **Under about 80 characters:** almost always too vague to trigger reliably.
-- **Around 250–500:** room for what it does plus three or four trigger phrases.
-- **Over 1024:** too long. Trim it and move details into the body.
+- **About 150–250:** room for what it does plus three or four trigger phrases.
+- **Over 250:** look for how-it-works detail and move it into the body. The model only needs *what* and *when* to choose the skill.
+- **Over 1024:** the Agent Skills spec maximum.
+
+Put the key use case first, so a cut keeps what matters. `skills-doctor` prints the total listing size for a skills folder and the biggest contributors.
 
 ## Avoid overlapping skills
 
@@ -143,7 +148,7 @@ Run each one in a fresh session. If a "yes" prompt doesn't trigger, add its word
 
 - The description starts with what the skill does, using concrete nouns
 - It includes "Use when the user asks to" with three or four real phrases
-- It's roughly 250 to 500 characters
+- It's about 150 to 250 characters, with the key use case first
 - No other installed skill uses the same trigger phrases
 - The body is a short numbered workflow, with an output format and rules
 - Deterministic steps are scripts, not prose

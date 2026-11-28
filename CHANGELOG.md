@@ -2,6 +2,15 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-11-29: v5.10 · descriptions that fit Claude Code's listing budget
+Claude Code shows the model every installed skill's name and description on each turn, in a listing capped at 1% of the context window (the docs give 8,000 characters as the fallback). When the listing is over the cap, it keeps the names but drops the descriptions of the least-used skills, so Claude is less likely to pick them on its own ([docs](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short)). Most of our descriptions were near the 1,024-character maximum, so even one pack went over.
+- ✂️ **Every description rewritten to 250 characters or less:** what the skill does, then a "Use when" sentence with the phrases people actually type. How-it-works detail moved to the body. Descriptions went from 44,896 to 17,135 characters in total (median 539 → 244, longest 1,022 → 250).
+- 📦 **Every pack now fits under 8,000 characters** of listing (developer, the biggest, is 7,036). All 71 together are about 18,580, still over, so the README now recommends installing a pack and explains why.
+- 🎯 **Offline trigger evals went up, not down:** hit@3 364 → 369 of 373, top-1 341 → 361, confusions 3 → 2. These are the lexical offline evals; live triggering was not re-tested.
+- 🩺 **skills-doctor reports the listing budget:** total listing characters for a skills folder against the documented 8,000 fallback (or `SLASH_COMMAND_TOOL_CHAR_BUDGET` when set), the biggest contributors, and descriptions Claude Code would cut at 1,536 characters. It is informational and never changes the exit code. New `--json` output.
+- 📘 The guide [How to write a Claude Code skill that triggers](https://milad-ahmd.github.io/agent-skills/guides/how-to-write-a-claude-code-skill-that-triggers/) now covers the listing budget and recommends about 150 to 250 characters.
+- 1,195 unit tests in total.
+
 ## 2026-11-28: v5.9 · four more skills check before they write
 Four everyday developer skills were instructions only. Each now runs a read-only stdlib Python script first, tried on real open-source projects and every finding checked by hand.
 - 🐳 **dockerize-anything.** `detect_stack.py` reads the runtime version, package manager and lockfile, the install command that honours it, start commands, the port (with file:line) and the *names* of env vars the code reads, and never opens `.env`. An existing Dockerfile and `.dockerignore` get a lint with each rule cited from Docker's docs: unpinned base, no USER, `ADD` for local files, apt cache left behind, `COPY . .` before the install, `.env` or `.git` in the build context.
