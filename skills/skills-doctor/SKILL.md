@@ -41,6 +41,14 @@ The checks:
 - 🔀 **Overlaps**: decide whether to merge the skills, sharpen both descriptions with distinct triggers, or uninstall one.
 - 📏 **Closest pairs**: the summary always shows the highest description and trigger-clause scores, with their distance to the threshold. "0 overlaps" only means nothing crossed the line. A pair marked `close: review` (within 0.05) is one new similar skill away from conflicting, so mention it to the user.
 
+### Listing budget (informational)
+
+Each turn Claude Code shows the model every skill's name and description, capped at 1% of the context window by default. Over the cap it keeps the names but drops descriptions of the least-used skills, so they stop triggering on their own. Each entry's `description` + `when_to_use` is also cut at 1,536 characters. The script can't see the context window, so it compares with the documented 8,000-character fallback. If `SLASH_COMMAND_TOOL_CHAR_BUDGET` is set, it compares with that number instead.
+
+It counts `name` + `description` + `when_to_use` per skill in the scanned folders, skipping `disable-model-invocation: true` skills. It shows the total, the top 5 contributors, and any skill past 1,536. `--json` puts the same data under `listing`. This section never changes the exit code and is never an error, warning or overlap.
+
+If the total is over budget, suggest the following. Installing fewer skills is the first option. Lowering `skillListingMaxDescChars` is another, and so is setting rarely used skills to `"name-only"` in `skillOverrides`. Raising `skillListingBudgetFraction` (e.g. `0.02`) also works. Then check the real number with `/doctor`. In every description, put the key use case first so a cut keeps it. Sources: `references/sources.md`.
+
 ## 3. Fix (with user approval)
 
 Propose exact edits: rewritten descriptions (`<what it does>. Use when the user asks to …`), renames, splitting oversized skills into `references/`, and removing secrets (then **rotate** them).

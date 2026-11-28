@@ -4,6 +4,7 @@
 Run: python3 -m unittest discover -s skills/skills-doctor/scripts -p 'test_*.py'
 Cases 1-3 come from an external review (Wisp, 2026-10-26).
 """
+import json
 import os
 import subprocess
 import sys
@@ -13,7 +14,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from skill_checks import find_secrets, jaccard, parse_frontmatter, trigger_clause  # noqa: E402
-from skills_doctor import gh_escape  # noqa: E402
+from skills_doctor import gh_escape, listing_report  # noqa: E402
 
 DOCTOR = os.path.join(HERE, "skills_doctor.py")
 GOOD_DESC = "Deploys the app to production with health checks and rollback steps. Use when the user asks to deploy, release, or ship."
@@ -185,6 +186,73 @@ class GitHubFormat(unittest.TestCase):
             r = run_doctor("--format", "github", os.path.join(t, "nowhere"))
             self.assertEqual(r.returncode, 1)
             self.assertTrue(r.stdout.startswith("::error title=skills-doctor::No skills found"), r.stdout)
+
+
+def clean_env(**extra):
+    env = dict(os.environ, TZ="UTC", PYTHONIOENCODING="utf-8", **extra)
+    if "SLASH_COMMAND_TOOL_CHAR_BUDGET" not in extra:
+        env.pop("SLASH_COMMAND_TOOL_CHAR_BUDGET", None)
+    return env
+
+
+class ListingBudget(unittest.TestCase):
+    def test_totals_top_and_description_cap(self):
+        with tempfile.TemporaryDirectory() as t:
+            dirs = [make_skill(t, f"s{i}", f"description: {'x' * (100 * i)}") for i in range(1, 8)]
+            dirs.append(make_skill(t, "at-cap", f"description: {'d' * 1000}\nwhen_to_use: {'w' * 536}"))
+            dirs.append(make_skill(t, "past-cap", f"description: {'d' * 1000}\nwhen_to_use: {'w' * 537}"))
+            dirs.append(make_skill(t, "manual", f"description: {'m' * 900}\ndisable-model-invocation: true"))
+            r = listing_report(dirs, env={})
+            self.assertEqual(r["skills"], 9)
+            self.assertEqual(r["excluded"], ["manual"])
+            names = sum(len(os.path.basename(d)) for d in dirs[:-1])
+            self.assertEqual(r["total_chars"], names + 100 * 28 + 1536 + 1537)
+            self.assertEqual([e["name"] for e in r["top"]], ["past-cap", "at-cap", "s7", "s6", "s5"])
+            self.assertEqual(r["top"][0]["chars"], len("past-cap") + 1537)
+            self.assertEqual([e["name"] for e in r["over_description_cap"]], ["past-cap"])  # 1,536 itself is not cut
+            self.assertEqual((r["budget"], r["budget_source"], r["over_budget"]), (8000, "documented fallback", False))
+
+    def test_env_var_overrides_budget(self):
+        with tempfile.TemporaryDirectory() as t:
+            dirs = [make_skill(t, "deployer", f"description: {GOOD_DESC}")]
+            r = listing_report(dirs, env={"SLASH_COMMAND_TOOL_CHAR_BUDGET": "50"})
+            self.assertEqual((r["budget"], r["budget_source"], r["over_budget"]), (50, "SLASH_COMMAND_TOOL_CHAR_BUDGET", True))
+            r = listing_report(dirs, env={"SLASH_COMMAND_TOOL_CHAR_BUDGET": "lots"})
+            self.assertEqual((r["budget"], r["budget_source"]), (8000, "documented fallback"))
+            self.assertIn("ignored", r["budget_note"])
+            out = run_doctor(t, env=clean_env(SLASH_COMMAND_TOOL_CHAR_BUDGET="50")).stdout
+            self.assertIn("vs the SLASH_COMMAND_TOOL_CHAR_BUDGET budget of 50", out)
+            self.assertIn('"name-only" in skillOverrides', out)
+
+    def test_text_section_and_strict_exit_unchanged(self):
+        with tempfile.TemporaryDirectory() as t:
+            make_skill(t, "deployer", f"description: {GOOD_DESC}\nwhen_to_use: {'w ' * 800}")
+            r = run_doctor("--strict", t, env=clean_env())
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("Listing budget (informational", r.stdout)
+            self.assertIn("vs the documented 8,000-char fallback", r.stdout)
+            self.assertIn("cut at 1,536: deployer", r.stdout)
+            self.assertIn("1 skills · 0 errors · 0 warnings · 0 overlaps", r.stdout)
+            self.assertNotIn("hint: over budget", r.stdout)
+            r = run_doctor("--strict", t, env=clean_env(SLASH_COMMAND_TOOL_CHAR_BUDGET="10"))  # over budget: still exit 0
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("hint: over budget", r.stdout)
+
+    def test_json_shape(self):
+        with tempfile.TemporaryDirectory() as t:
+            make_skill(t, "deployer", f"description: {GOOD_DESC}")
+            make_skill(t, "warn-only", "description: does stuff")
+            r = run_doctor("--json", "--strict", t, env=clean_env())
+            self.assertEqual(r.returncode, 2)  # the warning, not the listing, sets the exit code
+            d = json.loads(r.stdout)
+            self.assertEqual((d["skills"], d["errors"], d["warnings"], d["overlaps"]), (2, 0, 2, 0))
+            lst = d["listing"]
+            self.assertEqual(set(lst), {"skills", "excluded", "total_chars", "counted", "budget", "budget_source", "budget_note",
+                                        "over_budget", "top", "description_cap", "over_description_cap"})
+            self.assertEqual(lst["total_chars"], len("deployer") + len(GOOD_DESC) + len("warn-only") + len("does stuff"))
+            self.assertEqual(lst["top"][0], {"name": "deployer", "chars": len("deployer") + len(GOOD_DESC),
+                                             "description_chars": len(GOOD_DESC)})
+            self.assertIn("Listing budget", r.stderr)
 
 
 if __name__ == "__main__":

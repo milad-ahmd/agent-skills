@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Audit Agent Skills directories (SKILL.md). Stdlib only.
 
-Usage: python3 skills_doctor.py [--strict] [--overlap 0.20] [--format text|github] [skills_dir ...]
+Usage: python3 skills_doctor.py [--strict] [--overlap 0.20] [--format text|github] [--json] [skills_dir ...]
 Defaults: ~/.claude/skills and ./.claude/skills
 --format github: issues become GitHub Actions annotations (::error file=…,line=…::msg); if
 GITHUB_STEP_SUMMARY is set, a markdown summary is appended to it.
+--json: stdout is one JSON object (counts + `listing`); the text report goes to stderr.
+The "Listing budget" section is informational only: it never changes the exit code.
 
 Exit codes: 0 clean · 1 errors · 2 warnings or overlaps only (with --strict)
 """
 import argparse
 import itertools
+import json
 import os
 import re
 import sys
@@ -78,6 +81,74 @@ def check(skill_dir):
     return folder, desc, errs, warns, (md, desc_ln)
 
 
+# --- Skill listing budget (informational) ----------------------------------------------
+# Sources: references/sources.md. The real budget is 1% of the model's context window, which
+# this script can't see, so it compares with the documented 8,000-char fallback instead.
+LISTING_FALLBACK = 8000
+LISTING_DESC_CAP = 1536  # skillListingMaxDescChars default
+BUDGET_ENV = "SLASH_COMMAND_TOOL_CHAR_BUDGET"
+LISTING_COUNTED = ("len(name) + len(description) + len(when_to_use) per skill, as parsed, with no separators "
+                   "or listing formatting; only the scanned folders; settings such as skillOverrides are not read; "
+                   "skills with disable-model-invocation: true are excluded (their description is not in context)")
+
+
+def listing_report(skills, env=None):
+    """Estimate the size of the per-turn skill listing Claude Code builds from names and descriptions."""
+    env = os.environ if env is None else env
+    entries, excluded = [], []
+    for s in skills:
+        with open(os.path.join(s, "SKILL.md"), encoding="utf-8", errors="replace") as f:
+            fm, _ = parse_frontmatter(f.read())
+        fm = fm or {}
+        name = fm.get("name") or os.path.basename(s.rstrip("/"))
+        if str(fm.get("disable-model-invocation", "")).lower() == "true":
+            excluded.append(name)
+            continue
+        text = len(fm.get("description", "")) + len(fm.get("when_to_use", ""))
+        entries.append({"name": name, "chars": len(name) + text, "description_chars": text})
+    budget, source, note = LISTING_FALLBACK, "documented fallback", None
+    raw = env.get(BUDGET_ENV, "").strip()
+    if raw:
+        try:
+            n = int(raw)
+        except ValueError:
+            n = 0
+        if n > 0:
+            budget, source = n, BUDGET_ENV
+        else:
+            note = f"{BUDGET_ENV} ignored: not a positive integer"
+    total = sum(e["chars"] for e in entries)
+    return {"skills": len(entries), "excluded": sorted(excluded), "total_chars": total, "counted": LISTING_COUNTED,
+            "budget": budget, "budget_source": source, "budget_note": note, "over_budget": total > budget,
+            "top": sorted(entries, key=lambda e: (-e["chars"], e["name"]))[:5],
+            "description_cap": LISTING_DESC_CAP,
+            "over_description_cap": sorted((e for e in entries if e["description_chars"] > LISTING_DESC_CAP), key=lambda e: e["name"])}
+
+
+def listing_lines(r, show=str):
+    vs = f"the {BUDGET_ENV} budget of {r['budget']:,}" if r["budget_source"] == BUDGET_ENV else f"the documented {r['budget']:,}-char fallback"
+    diff = r["total_chars"] - r["budget"]
+    out = ["", "Listing budget (informational: never an error, warning or overlap, never changes the exit code)",
+           f"   {r['skills']} skills listed · {r['total_chars']:,} listing chars vs {vs} "
+           f"({'over by ' + format(diff, ',') if diff > 0 else format(-diff, ',') + ' under'})",
+           f"   counted: {r['counted']}"]
+    if r["excluded"]:
+        out.append(f"   excluded (disable-model-invocation): {', '.join(show(n) for n in r['excluded'])}")
+    if r["budget_note"]:
+        out.append(f"   note: {r['budget_note']}")
+    if r["top"]:
+        out.append("   top contributors: " + " · ".join(f"{show(e['name'])} {e['chars']:,}" for e in r["top"]))
+    for e in r["over_description_cap"]:
+        out.append(f"   cut at {r['description_cap']:,}: {show(e['name'])} has {e['description_chars']:,} chars of description + when_to_use")
+    if r["over_budget"]:
+        out.append("   hint: over budget, Claude Code drops the descriptions of your least-used skills. Install fewer skills, "
+                   "lower skillListingMaxDescChars, set rarely used skills to \"name-only\" in skillOverrides, or raise "
+                   "skillListingBudgetFraction; check with /doctor.")
+    if r["over_budget"] or r["over_description_cap"]:
+        out.append("   hint: front-load the key use case in each description, so a cut keeps what matters.")
+    return out
+
+
 # --- GitHub Actions output ------------------------------------------------------------
 def gh_escape(s, prop=False):
     s = str(s).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
@@ -132,7 +203,11 @@ def main():
     ap.add_argument("--trigger-overlap", type=float, default=0.30, help="Jaccard threshold, 'Use when…' clause only (default 0.30)")
     ap.add_argument("--format", choices=("text", "github"), default="text",
                     help="github: GitHub Actions annotations + $GITHUB_STEP_SUMMARY (default text)")
+    ap.add_argument("--json", action="store_true", help="print one JSON object to stdout; the text report goes to stderr")
     a = ap.parse_args()
+    stdout = sys.stdout
+    if a.json:
+        sys.stdout = sys.stderr
     gh = a.format == "github"
     show = (lambda v: re.sub(r"[\r\n]", " ", v)) if gh else str  # a stray newline must not start a workflow command
     dirs = a.dirs or [os.path.expanduser("~/.claude/skills"), ".claude/skills"]
@@ -173,6 +248,12 @@ def main():
             note = "over" if gap <= 0 else ("close: review" if gap < 0.05 else "ok")
             closest.append((label, score, thr, note, x, y))
             print(f"   closest {label:<15} {score:.2f} / threshold {thr:.2f}  ({note})  {show(x)} ↔ {show(y)}")
+    listing = listing_report(skills)
+    print("\n".join(listing_lines(listing, show)))
+    if a.json:
+        json.dump({"skills": len(results), "errors": ne, "warnings": nw, "overlaps": len(overlaps), "listing": listing},
+                  stdout, ensure_ascii=False, indent=2)
+        stdout.write("\n")
     if gh and os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(gh_summary(results, overlaps, closest, ne, nw))
