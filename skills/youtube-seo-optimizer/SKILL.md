@@ -37,7 +37,23 @@ Resources / links mentioned · Related videos/playlist · Social links
 #hashtag1 #hashtag2 #hashtag3 (max 3, shown above title)
 ```
 
-Chapters must start at `0:00`, list at least 3 timestamps, and each chapter must be at least 10 seconds long. Build them from the transcript if one is provided.
+Chapters must start at `0:00`, list at least 3 timestamps in ascending order, and each chapter must be at least 10 seconds long. Build them from the transcript if one is provided.
+
+**Check the titles and description with the script before delivering.** It counts against YouTube's limits (title 100, description 5,000) and checks the chapter rules:
+
+```bash
+python3 scripts/copy_limits.py video.txt --duration 12:34   # duration checks the last chapter too
+```
+
+```text
+[youtube.title]
+I Tried X for 30 Days (Honest Results)
+Second title option
+[youtube.description]
+The whole description, chapters included.
+```
+
+Every `ERROR chapters:` line is a reason YouTube will ignore the chapters. Without `--duration` the last chapter's length is not checked. Sources: [references/sources.md](references/sources.md).
 
 ## 5. Tags, end screen, playlists
 

@@ -25,7 +25,24 @@ Pain-agitate-solve · Desired outcome · Social proof / testimonial · Us vs the
 | YouTube | A 6s bumper, plus a 15–30s skippable script with the brand and hook in the first 5 seconds |
 | LinkedIn | Intro text of ≤ 150 characters to avoid truncation, a headline, and a B2B outcome plus proof |
 
-**Count the characters** and show the count for every limited field.
+**Count the characters with the script, not by eye.** Save the draft with one `[field]` header per section, run the check, rewrite every `OVER` line, and deliver the copy with the counts it prints:
+
+```bash
+python3 scripts/copy_limits.py draft.txt      # exit 1 if anything is over a limit
+python3 scripts/copy_limits.py --list         # field names, limits and sources
+```
+
+```text
+[google-ads.headline]
+Payroll Done in 5 Minutes
+Built for Teams Under 50
+[google-ads.description]
+Run payroll, file taxes and pay contractors from one screen.
+[linkedin.intro]
+Most payroll tools are built for HR teams...
+```
+
+It checks Google Search (headlines, descriptions, paths, and 3–15 headlines and 2–4 descriptions per ad, with Chinese, Japanese and Korean counted double) and LinkedIn (150 recommended, 3,000 max, up to 10 emoji). `LONG` means over the recommended length, so it may be cut off. `CHECK` means it has emoji, which no official page says how to count. Meta and TikTok numbers above are not checked by the script (their official spec pages could not be verified), so say they need a check in Ads Manager. Sources: [references/sources.md](references/sources.md).
 
 ## 4. Test matrix
 
