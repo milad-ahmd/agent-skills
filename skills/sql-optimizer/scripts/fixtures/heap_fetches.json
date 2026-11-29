@@ -1,0 +1,50 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Index Only Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "vis_grp_id_idx",
+      "Relation Name": "vis",
+      "Alias": "vis",
+      "Startup Cost": 0.42,
+      "Total Cost": 6637.48,
+      "Plan Rows": 157551,
+      "Plan Width": 4,
+      "Actual Startup Time": 0.039,
+      "Actual Total Time": 44.047,
+      "Actual Rows": 100000,
+      "Actual Loops": 1,
+      "Index Cond": "(grp < 50)",
+      "Rows Removed by Index Recheck": 0,
+      "Heap Fetches": 200000,
+      "Shared Hit Blocks": 200550,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 68,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.191,
+    "Triggers": [
+    ],
+    "Execution Time": 45.945
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Gather Merge",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 151607.50,
+      "Total Cost": 248836.59,
+      "Plan Rows": 833334,
+      "Plan Width": 97,
+      "Actual Startup Time": 161.153,
+      "Actual Total Time": 324.680,
+      "Actual Rows": 1000000,
+      "Actual Loops": 1,
+      "Workers Planned": 2,
+      "Workers Launched": 2,
+      "Shared Hit Blocks": 2632,
+      "Shared Read Blocks": 13888,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 52384,
+      "Temp Written Blocks": 55306,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 150607.48,
+          "Total Cost": 151649.15,
+          "Plan Rows": 416667,
+          "Plan Width": 97,
+          "Actual Startup Time": 159.303,
+          "Actual Total Time": 191.823,
+          "Actual Rows": 333333,
+          "Actual Loops": 3,
+          "Sort Key": ["filler", "abalance"],
+          "Sort Method": "external merge",
+          "Sort Space Used": 35880,
+          "Sort Space Type": "Disk",
+          "Shared Hit Blocks": 2632,
+          "Shared Read Blocks": 13888,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 52384,
+          "Temp Written Blocks": 55306,
+          "Workers": [
+            {
+              "Worker Number": 0,
+              "Sort Method": "external merge",
+              "Sort Space Used": 35024,
+              "Sort Space Type": "Disk"
+            },
+            {
+              "Worker Number": 1,
+              "Sort Method": "external merge",
+              "Sort Space Used": 34000,
+              "Sort Space Type": "Disk"
+            }
+          ],
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": true,
+              "Async Capable": false,
+              "Relation Name": "pgbench_accounts",
+              "Alias": "pgbench_accounts",
+              "Startup Cost": 0.00,
+              "Total Cost": 20560.67,
+              "Plan Rows": 416667,
+              "Plan Width": 97,
+              "Actual Startup Time": 0.014,
+              "Actual Total Time": 17.465,
+              "Actual Rows": 333333,
+              "Actual Loops": 3,
+              "Shared Hit Blocks": 2506,
+              "Shared Read Blocks": 13888,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": [
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 79,
+      "Shared Read Blocks": 1,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.225,
+    "Triggers": [
+    ],
+    "Execution Time": 346.884
+  }
+]

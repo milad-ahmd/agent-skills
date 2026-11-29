@@ -1,0 +1,15 @@
+Hash Join  (cost=1.65..13.09 rows=103 width=8) (actual time=0.029..0.047 rows=101 loops=1)
+  Hash Cond: (a.bid = b.bid)
+  Buffers: shared hit=7
+  ->  Index Scan using pgbench_accounts_pkey on pgbench_accounts a  (cost=0.42..11.49 rows=103 width=8) (actual time=0.007..0.018 rows=101 loops=1)
+        Index Cond: ((aid >= 100) AND (aid <= 200))
+        Buffers: shared hit=6
+  ->  Hash  (cost=1.10..1.10 rows=10 width=8) (actual time=0.007..0.007 rows=10 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+        Buffers: shared hit=1
+        ->  Seq Scan on pgbench_branches b  (cost=0.00..1.10 rows=10 width=8) (actual time=0.002..0.003 rows=10 loops=1)
+              Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=186
+Planning Time: 0.421 ms
+Execution Time: 0.077 ms

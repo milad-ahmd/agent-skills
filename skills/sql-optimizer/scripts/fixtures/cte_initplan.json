@@ -1,0 +1,131 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 2612.33,
+      "Total Cost": 2612.34,
+      "Plan Rows": 1,
+      "Plan Width": 8,
+      "Actual Startup Time": 11.537,
+      "Actual Total Time": 11.543,
+      "Actual Rows": 1,
+      "Actual Loops": 1,
+      "Plans": [
+        {
+          "Node Type": "Limit",
+          "Parent Relationship": "InitPlan",
+          "Subplan Name": "CTE big",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.00,
+          "Total Cost": 1444.70,
+          "Plan Rows": 50000,
+          "Plan Width": 4,
+          "Actual Startup Time": 0.021,
+          "Actual Total Time": 5.825,
+          "Actual Rows": 50000,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "pgbench_accounts",
+              "Alias": "pgbench_accounts",
+              "Startup Cost": 0.00,
+              "Total Cost": 28894.00,
+              "Plan Rows": 1000000,
+              "Plan Width": 4,
+              "Actual Startup Time": 0.020,
+              "Actual Total Time": 4.208,
+              "Actual Rows": 50000,
+              "Actual Loops": 1,
+              "Filter": "(abalance = 0)",
+              "Rows Removed by Filter": 0
+            }
+          ]
+        },
+        {
+          "Node Type": "Result",
+          "Parent Relationship": "InitPlan",
+          "Subplan Name": "InitPlan 3",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.95,
+          "Total Cost": 0.96,
+          "Plan Rows": 1,
+          "Plan Width": 4,
+          "Actual Startup Time": 0.037,
+          "Actual Total Time": 0.040,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Plans": [
+            {
+              "Node Type": "Limit",
+              "Parent Relationship": "InitPlan",
+              "Subplan Name": "InitPlan 2",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.14,
+              "Total Cost": 0.95,
+              "Plan Rows": 1,
+              "Plan Width": 4,
+              "Actual Startup Time": 0.030,
+              "Actual Total Time": 0.032,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Backward",
+                  "Index Name": "pgbench_branches_pkey",
+                  "Relation Name": "pgbench_branches",
+                  "Alias": "pgbench_branches",
+                  "Startup Cost": 0.14,
+                  "Total Cost": 8.29,
+                  "Plan Rows": 10,
+                  "Plan Width": 4,
+                  "Actual Startup Time": 0.029,
+                  "Actual Total Time": 0.031,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Heap Fetches": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Node Type": "CTE Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "CTE Name": "big",
+          "Alias": "big",
+          "Startup Cost": 0.00,
+          "Total Cost": 1125.00,
+          "Plan Rows": 16667,
+          "Plan Width": 0,
+          "Actual Startup Time": 0.060,
+          "Actual Total Time": 10.483,
+          "Actual Rows": 50000,
+          "Actual Loops": 1,
+          "Filter": "(aid > (InitPlan 3).col1)",
+          "Rows Removed by Filter": 0
+        }
+      ]
+    },
+    "Planning Time": 0.410,
+    "Triggers": [
+    ],
+    "Execution Time": 11.951
+  }
+]

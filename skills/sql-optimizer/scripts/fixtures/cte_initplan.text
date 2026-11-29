@@ -1,0 +1,16 @@
+Aggregate  (cost=2612.33..2612.34 rows=1 width=8) (actual time=11.098..11.099 rows=1 loops=1)
+  CTE big
+    ->  Limit  (cost=0.00..1444.70 rows=50000 width=4) (actual time=0.017..5.565 rows=50000 loops=1)
+          ->  Seq Scan on pgbench_accounts  (cost=0.00..28894.00 rows=1000000 width=4) (actual time=0.016..3.945 rows=50000 loops=1)
+                Filter: (abalance = 0)
+  InitPlan 3
+    ->  Result  (cost=0.95..0.96 rows=1 width=4) (actual time=0.042..0.042 rows=1 loops=1)
+          InitPlan 2
+            ->  Limit  (cost=0.14..0.95 rows=1 width=4) (actual time=0.036..0.036 rows=1 loops=1)
+                  ->  Index Only Scan Backward using pgbench_branches_pkey on pgbench_branches  (cost=0.14..8.29 rows=10 width=4) (actual time=0.036..0.036 rows=1 loops=1)
+                        Heap Fetches: 0
+  ->  CTE Scan on big  (cost=0.00..1125.00 rows=16667 width=0) (actual time=0.063..10.059 rows=49990 loops=1)
+        Filter: (aid > (InitPlan 3).col1)
+        Rows Removed by Filter: 10
+Planning Time: 0.406 ms
+Execution Time: 11.349 ms

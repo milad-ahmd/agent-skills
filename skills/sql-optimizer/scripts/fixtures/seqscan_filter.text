@@ -1,0 +1,12 @@
+Gather  (cost=1000.00..23644.10 rows=1 width=97) (actual time=17.175..18.379 rows=0 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=2795 read=13599
+  ->  Parallel Seq Scan on pgbench_accounts  (cost=0.00..22644.00 rows=1 width=97) (actual time=16.100..16.101 rows=0 loops=3)
+        Filter: ((filler ~~ 'zz%'::text) AND (abalance = 1))
+        Rows Removed by Filter: 333333
+        Buffers: shared hit=2795 read=13599
+Planning:
+  Buffers: shared hit=72
+Planning Time: 0.188 ms
+Execution Time: 18.395 ms

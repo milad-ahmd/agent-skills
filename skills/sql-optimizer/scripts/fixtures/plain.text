@@ -1,0 +1,4 @@
+Gather  (cost=1000.00..22602.43 rows=1 width=97)
+  Workers Planned: 2
+  ->  Parallel Seq Scan on pgbench_accounts  (cost=0.00..21602.33 rows=1 width=97)
+        Filter: (abalance = 1)

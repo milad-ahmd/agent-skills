@@ -1,0 +1,51 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Index Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "pgbench_accounts_pkey",
+      "Relation Name": "pgbench_accounts",
+      "Alias": "pgbench_accounts",
+      "Startup Cost": 0.42,
+      "Total Cost": 14201.08,
+      "Plan Rows": 1,
+      "Plan Width": 97,
+      "Actual Startup Time": 37.983,
+      "Actual Total Time": 37.983,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Index Cond": "(aid < 300000)",
+      "Rows Removed by Index Recheck": 0,
+      "Filter": "(abalance = 5)",
+      "Rows Removed by Filter": 299999,
+      "Shared Hit Blocks": 827,
+      "Shared Read Blocks": 4914,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 1995,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 82,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.239,
+    "Triggers": [
+    ],
+    "Execution Time": 38.011
+  }
+]

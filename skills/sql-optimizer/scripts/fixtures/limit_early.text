@@ -1,0 +1,9 @@
+Limit  (cost=0.00..0.29 rows=10 width=97) (actual time=0.009..0.010 rows=10 loops=1)
+  Buffers: shared hit=2
+  ->  Seq Scan on pgbench_accounts  (cost=0.00..28894.00 rows=1000000 width=97) (actual time=0.009..0.009 rows=10 loops=1)
+        Filter: (abalance = 0)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=66
+Planning Time: 0.191 ms
+Execution Time: 0.028 ms

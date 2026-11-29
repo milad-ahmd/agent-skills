@@ -1,0 +1,10 @@
+HashAggregate  (cost=34838.00..39726.67 rows=20117 width=12) (actual time=28.845..60.910 rows=20000 loops=1)
+  Group Key: customer_id
+  Planned Partitions: 4  Batches: 85  Memory Usage: 169kB  Disk Usage: 7264kB
+  Buffers: shared hit=1088, temp read=1571 written=2303
+  ->  Seq Scan on orders  (cost=0.00..3088.00 rows=200000 width=8) (actual time=0.005..6.000 rows=200000 loops=1)
+        Buffers: shared hit=1088
+Planning:
+  Buffers: shared hit=67
+Planning Time: 0.185 ms
+Execution Time: 61.677 ms

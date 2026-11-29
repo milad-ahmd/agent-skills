@@ -1,0 +1,11 @@
+Bitmap Heap Scan on events  (cost=168.63..4412.05 rows=14994 width=16) (actual time=3.245..18.404 rows=309900 loops=1)
+  Recheck Cond: (kind = 7)
+  Heap Blocks: exact=4055
+  Buffers: shared hit=4304
+  ->  Bitmap Index Scan on events_kind_idx  (cost=0.00..164.88 rows=14994 width=0) (actual time=2.965..2.965 rows=309900 loops=1)
+        Index Cond: (kind = 7)
+        Buffers: shared hit=249
+Planning:
+  Buffers: shared hit=70
+Planning Time: 0.223 ms
+Execution Time: 25.521 ms

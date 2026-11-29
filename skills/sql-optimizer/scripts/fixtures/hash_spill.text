@@ -1,0 +1,17 @@
+Aggregate  (cost=51971.43..51971.44 rows=1 width=8) (actual time=187.852..187.854 rows=1 loops=1)
+  Buffers: shared hit=3824, temp read=3976 written=3976
+  ->  Hash Join  (cost=42387.43..51471.43 rows=200000 width=0) (actual time=104.973..182.819 rows=200000 loops=1)
+        Hash Cond: (o.customer_id = a.aid)
+        Buffers: shared hit=3824, temp read=3976 written=3976
+        ->  Seq Scan on orders o  (cost=0.00..3088.00 rows=200000 width=4) (actual time=0.005..7.310 rows=200000 loops=1)
+              Buffers: shared hit=1088
+        ->  Hash  (cost=25980.42..25980.42 rows=1000000 width=4) (actual time=103.185..103.186 rows=1000000 loops=1)
+              Buckets: 4096  Batches: 512  Memory Usage: 101kB
+              Buffers: shared hit=2736, temp written=2564
+              ->  Index Only Scan using pgbench_accounts_pkey on pgbench_accounts a  (cost=0.42..25980.42 rows=1000000 width=4) (actual time=0.019..41.045 rows=1000000 loops=1)
+                    Heap Fetches: 0
+                    Buffers: shared hit=2736
+Planning:
+  Buffers: shared hit=155
+Planning Time: 0.392 ms
+Execution Time: 187.898 ms

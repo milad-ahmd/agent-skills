@@ -1,0 +1,16 @@
+Gather Merge  (cost=151607.50..248836.59 rows=833334 width=97) (actual time=158.310..308.881 rows=1000000 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=2728 read=13792, temp read=52379 written=55300
+  ->  Sort  (cost=150607.48..151649.15 rows=416667 width=97) (actual time=154.233..184.869 rows=333333 loops=3)
+        Sort Key: filler, abalance
+        Sort Method: external merge  Disk: 36760kB
+        Buffers: shared hit=2728 read=13792, temp read=52379 written=55300
+        Worker 0:  Sort Method: external merge  Disk: 34728kB
+        Worker 1:  Sort Method: external merge  Disk: 33416kB
+        ->  Parallel Seq Scan on pgbench_accounts  (cost=0.00..20560.67 rows=416667 width=97) (actual time=0.016..17.915 rows=333333 loops=3)
+              Buffers: shared hit=2602 read=13792
+Planning:
+  Buffers: shared hit=80
+Planning Time: 0.203 ms
+Execution Time: 338.974 ms

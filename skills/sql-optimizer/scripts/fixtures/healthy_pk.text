@@ -1,0 +1,7 @@
+Index Scan using pgbench_accounts_pkey on pgbench_accounts  (cost=0.42..8.44 rows=1 width=97) (actual time=0.010..0.011 rows=1 loops=1)
+  Index Cond: (aid = 4242)
+  Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=70
+Planning Time: 0.182 ms
+Execution Time: 0.036 ms

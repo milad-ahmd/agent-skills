@@ -1,0 +1,9 @@
+Index Scan using pgbench_accounts_pkey on pgbench_accounts  (cost=0.42..14201.08 rows=1 width=97) (actual time=20.168..20.168 rows=0 loops=1)
+  Index Cond: (aid < 300000)
+  Filter: (abalance = 5)
+  Rows Removed by Filter: 299999
+  Buffers: shared hit=5741
+Planning:
+  Buffers: shared hit=76
+Planning Time: 0.210 ms
+Execution Time: 20.194 ms

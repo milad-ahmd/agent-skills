@@ -1,0 +1,8 @@
+Index Only Scan using vis_grp_id_idx on vis  (cost=0.42..6637.48 rows=157551 width=4) (actual time=0.040..32.839 rows=100000 loops=1)
+  Index Cond: (grp < 50)
+  Heap Fetches: 162116
+  Buffers: shared hit=134811
+Planning:
+  Buffers: shared hit=68
+Planning Time: 0.207 ms
+Execution Time: 34.771 ms
