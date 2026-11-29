@@ -9,10 +9,33 @@ Every recommendation comes with a dollar estimate, the effort and the risk.
 
 ## 1. Gather (read-only)
 
-- **The bill**: a cost export by service and usage type (AWS Cost Explorer CSV, GCP billing export, Vercel or Supabase usage pages, LLM usage dashboards). Ask for the last 1–3 months.
+- **The bill**: a FOCUS export if the provider has one (see below), otherwise a cost export by service and usage type (AWS Cost Explorer CSV, GCP billing export, Vercel or Supabase usage pages, LLM usage dashboards). Ask for the last 1–3 months.
 - **Infrastructure as code** in the repo: Terraform, CDK, Pulumi, Kubernetes manifests, `serverless.yml`, `vercel.json`, Dockerfiles, CI workflows.
 - **The code paths that drive cost**: LLM calls (model, max tokens, retries, caching), queries, cron jobs, image and video processing, logging volume.
 - Use read-only CLI commands only if the user approves (for example `aws ce get-cost-and-usage`).
+
+### Read the bill with the script (FOCUS exports)
+
+FOCUS is the FinOps Foundation's open format for cloud bills. If the user has a FOCUS export, or can make one, run:
+
+```bash
+python3 scripts/read_bill.py focus.csv            # .csv or .csv.gz; pass every file of a split export
+python3 scripts/read_bill.py focus.csv --json     # the same as JSON
+```
+
+- **AWS:** Data Exports, "FOCUS 1.2 with AWS columns", with the gzip (text/csv) file format, not Parquet.
+- **Azure:** a Cost Management export of the FOCUS cost and usage details dataset.
+- **Google Cloud:** the FOCUS export is a BigQuery table (in Preview). Query the columns into a CSV; BigQuery can't write nested columns to CSV.
+
+It only reads the files. It shows, per currency:
+- the invoice total (Billed Cost) and the amortized total (Effective Cost);
+- usage and purchases by service, service category, sub account, region and resource, with credits, tax and adjustments listed apart;
+- each month, and what moved most between the last two complete months, including credits that ran out;
+- the share of resource spend with no tags.
+
+Its one finding is `unused-commitment`: reservations or savings plans that were paid for and not used. It does this only when the export fills in `CommitmentDiscountStatus`.
+
+Use its numbers as the bill facts in the report, and quote them rather than re-adding rows by hand. It can't see idle or oversized resources, since a bill has no utilization data, so find those in the infrastructure code and the cloud's own advisor. It doesn't read AWS Cost Explorer CSVs or classic GCP billing exports; read those by hand. Sources and limits: [references/sources.md](references/sources.md).
 
 ## 2. Checklist (common big wins)
 

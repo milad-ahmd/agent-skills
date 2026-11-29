@@ -1,0 +1,3 @@
+# Fixtures
+
+`focus_sample.csv` is 266 rows taken unchanged from `FOCUS-1.0/focus_sample_100000.csv.gz` in the FinOps Foundation's [FOCUS-Sample-Data](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data) repository: anonymized real AWS, Azure, Google Cloud and Oracle billing data, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The rows were picked to cover every charge category, the one "Unused" commitment row, rows with no currency, lowercase values (`usage`, `standard`) and rows from other billing periods, plus a random set of usage rows. Nothing was edited.
