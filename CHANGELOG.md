@@ -2,6 +2,14 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-11-29: v5.12 · sql-optimizer reads the plan, not the SQL
+sql-optimizer was left without a script on purpose: a script that pattern-matches SQL text can't see how the database actually ran the query, so it would raise false alarms. This one reads the plan instead.
+- ⚡ **`read_plan.py`** reads a PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)` plan (JSON or text, psql's aligned output included) and ranks where the time went. It reports, each with a confidence level: a seq scan run many times (`repeated-scan`), a filter that discarded nearly every row it read (`filter-discards`), the node where a row estimate first goes 10× wrong (`misestimate`), sorts, hash joins and hash aggregates that spilled to disk, and index-only scans that still visited the table (`heap-fetches`). It never connects to a database.
+- It reads the numbers the way the PostgreSQL docs define them: rows, time and "Rows Removed" are per-loop averages, parallel workers overlap, and a LIMIT stops its children early, so it never calls that a misestimate. Each rule is cited in `references/sources.md`; the thresholds are labelled as this script's heuristics.
+- **Tried on real plans:** 14 plans from PostgreSQL 17 on pgbench data. Healthy queries gave no findings, and each induced problem (missing index, `work_mem = 64kB`, stale statistics, a correlated subquery, updates without VACUUM) gave exactly its own finding. After the fix (an index, an `ANALYZE`) the finding was gone; the correlated subquery went from 71 ms to 0.2 ms. It also parsed all 421 plans in PostgreSQL's own regression test outputs with no crash and no false finding; that sweep found and fixed two parser bugs before release.
+- PostgreSQL only: MySQL and SQLite plans are still read by hand, and the skill says so. The `description:` line is unchanged.
+- 1,280 unit tests in total; 50 skills now run a script first.
+
 ## 2026-11-29: v5.11 · copy that fits, counted by a script
 Ad, store and YouTube copy has hard character limits, and language models miscount characters. Three marketing skills told the agent to "count the characters"; now they run a script that does.
 - 📏 **`copy_limits.py`** in ad-copy-generator, app-store-optimizer and youtube-seo-optimizer. Write the draft with one `[field]` header per section, run it, and every line comes back as OK, OVER, LONG (past the recommended length, may be cut off) or CHECK (has emoji, which no official page says how to count). Exit code 1 when anything is over.
