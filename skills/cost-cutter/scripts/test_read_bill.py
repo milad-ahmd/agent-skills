@@ -81,10 +81,11 @@ class RealSample(unittest.TestCase):
     def test_unused_row_with_zero_cost_is_not_a_finding(self):
         self.assertEqual(self.r["USD"]["findings"], [])
 
-    def test_one_complete_month_gives_no_comparison(self):
-        usd = self.r["USD"]
+    def test_month_long_tax_rows_do_not_make_the_sampled_month_complete(self):
+        usd = self.r["USD"]  # the 6 real Tax rows span September; the sampled daily rows stop before its last day
+        self.assertEqual([(m["month"], m["complete"]) for m in usd["months"]],
+                         [("2024-03", False), ("2024-09", False), ("2024-10", False)])
         self.assertIsNone(usd["compared"])
-        self.assertEqual([m["complete"] for m in usd["months"] if m["month"] == "2024-09"], [True])
 
 
 class Months(unittest.TestCase):
@@ -101,6 +102,19 @@ class Months(unittest.TestCase):
                 usage("2026-09", "EC2", 100)]
         movers = run(rows)["USD"]["movers"]
         self.assertEqual([(m["name"], m["change"]) for m in movers], [("Credit", 80)])
+
+    def test_a_month_long_tax_row_does_not_make_a_partial_month_complete(self):
+        rows = [usage("2026-08", "EC2", 100, ChargePeriodStart="2026-08-31 00:00:00"),
+                usage("2026-09", "EC2", 50, ChargePeriodStart="2026-09-02 00:00:00", ChargePeriodEnd="2026-09-03 00:00:00"),
+                usage("2026-09", "EC2", 5, ChargeCategory="Tax", ChargePeriodStart="2026-09-01 00:00:00")]
+        c = run(rows)["USD"]
+        self.assertEqual([m["complete"] for m in c["months"]], [True, False])
+        self.assertIsNone(c["compared"])
+
+    def test_monthly_rows_only_still_count_as_complete(self):
+        rows = [usage("2026-08", "EC2", 100, ChargePeriodStart="2026-08-01 00:00:00"),
+                usage("2026-09", "EC2", 150, ChargePeriodStart="2026-09-01 00:00:00")]
+        self.assertEqual(run(rows)["USD"]["compared"], ["2026-08", "2026-09"])
 
     def test_december_rolls_into_next_year(self):
         self.assertEqual(rb.next_month("2026-12"), "2027-01-01")
@@ -120,6 +134,19 @@ class Findings(unittest.TestCase):
         self.assertEqual([(x["kind"], x["confidence"], x["unused"], x["share"]) for x in f],
                          [("unused-commitment", "high", Decimal(30), 0.3)])
 
+
+    def test_commitments_with_the_same_name_stay_apart(self):
+        rows = [usage("2026-09", "RI", 0, EffectiveCost="10", CommitmentDiscountId="ri-1", CommitmentDiscountName="prod",
+                      CommitmentDiscountStatus="Unused"),
+                usage("2026-09", "RI", 0, EffectiveCost="5", CommitmentDiscountId="ri-2", CommitmentDiscountName="prod",
+                      CommitmentDiscountStatus="Unused")]
+        f = run(rows)["USD"]["findings"]
+        self.assertEqual([x["commitment"] for x in f], ["prod (ri-1)", "prod (ri-2)"])
+
+    def test_top_does_not_cut_charge_categories(self):
+        rows = [usage("2026-09", "EC2", 10), usage("2026-09", "EC2", 1, ChargeCategory="Tax"),
+                usage("2026-09", "EC2", -2, ChargeCategory="Credit")]
+        self.assertEqual(len(rb.analyse(iter(bill(rows)), top=1)["currencies"]["USD"]["charges"]), 3)
 
     def test_unused_under_a_cent_is_noise(self):
         rows = [usage("2026-09", "EC2", 0, EffectiveCost="0.001", CommitmentDiscountName="sp-1", CommitmentDiscountStatus="Unused")]

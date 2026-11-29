@@ -17,15 +17,17 @@ What `scripts/read_bill.py` relies on. It was checked against the FOCUS specific
 | Currencies | Every cost column "MUST be denominated in the BillingCurrency"; the script never adds different currencies |
 | AWS export | docs.aws.amazon.com/cur/latest/userguide/table-dictionary-focus-1-2-aws.md ("FOCUS 1.2 with AWS columns") and dataexports-create-standard.html (file formats: Parquet, gzip text/csv, zip text/csv) |
 | Azure export | learn.microsoft.com/azure/cost-management-billing/dataset-schema/cost-usage-details-focus: versions 1.0-preview, 1.0, 1.0r2 and 1.2-preview; 1.0r2 adds seconds to dates; `CommitmentDiscountStatus` is "Currently null/empty" in 1.2-preview, so the finding can't fire there |
-| Google Cloud export | docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export: a BigQuery table, in Preview. Per its conformance notes, tags are in `x_Tags` and commitment status isn't provided, so the script reports no untagged share when there is no `Tags` column |
+| Google Cloud export | docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export: a BigQuery table, in Preview. Its schema has every column the script requires, with `ProviderName` but no `ServiceProviderName`. Its gaps table says Tags is "Not provided" (it's in `x_Tags`, a repeated record), and Commitment Discount Status is "Not provided". So the script reports no untagged share when there is no `Tags` column, and the finding can't fire there |
+| BigQuery to CSV | docs.cloud.google.com/bigquery/docs/exporting-data: "You cannot export nested and repeated data in CSV format", so select the flat columns into the CSV |
 
 ## Choices (this script's, not FOCUS rules)
 
 | Choice | Why |
 |---|---|
-| A month is complete when its charges run to the next month's first day (`ChargePeriodEnd`) | So a partial current month is never compared with a full one. This works for hourly, daily and monthly rows |
+| A month is complete when its hourly or daily rows (a charge period of one day or less) run to the next month's first day (`ChargePeriodEnd`). If a month has only longer rows, all of them count | So a partial current month is never compared with a full one. Real tax rows span the whole month (all 6 in the FinOps sample), so one of them must not make a half-finished month look complete |
 | Movers compare the last two complete months | Fewer than two complete months means no comparison |
 | Unused commitments under one cent are ignored | Microsoft's sample has an unused amount of 0.001 USD |
+| Commitments are grouped by `CommitmentDiscountId`, and the name is shown | Two commitments can share a name |
 | `NULL`, `null` and empty are all null; enum values are case-insensitive | Both occur in the FinOps sample (`usage`, `standard`, `NULL`, `""`) |
 
 ## How it was tested

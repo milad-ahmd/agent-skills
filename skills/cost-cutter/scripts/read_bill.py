@@ -13,7 +13,7 @@ It shows, per billing currency (currencies are never added together):
   spend       usage and purchases by service, service category, sub account, region and resource,
               before credits, tax and adjustments, which are listed on their own
   months      the total per month and what moved most between the last two complete months
-              (a month is complete when its charges run to the month's last day)
+              (a month is complete when its hourly or daily charges run to the month's last day)
   tags        the share of resource spend with no tags
 Findings, each with a confidence level:
   unused-commitment  commitment discounts (reservations, savings plans, committed use) paid for and
@@ -35,6 +35,7 @@ import gzip
 import json
 import sys
 from collections import defaultdict
+from datetime import date
 from decimal import Decimal, InvalidOperation
 
 REQUIRED = ("BilledCost", "EffectiveCost", "BillingCurrency", "ChargeCategory", "ChargePeriodStart",
@@ -73,6 +74,13 @@ def read(paths):
                 f.close()
 
 
+def days_between(a, b):
+    try:
+        return (date.fromisoformat(b) - date.fromisoformat(a)).days
+    except ValueError:
+        return None
+
+
 def next_month(m):
     y, mo = int(m[:4]), int(m[5:7])
     return "%04d-%02d-01" % (y + mo // 12, mo % 12 + 1)
@@ -82,7 +90,7 @@ def currency_state():
     return {"rows": 0, "bad_rows": 0, "billed": ZERO, "effective": ZERO, "first": None, "last": None,
             "providers": set(), "groups": {d: defaultdict(lambda: ZERO) for d in DIMENSIONS},
             "charges": defaultdict(lambda: ZERO), "months": defaultdict(lambda: defaultdict(lambda: ZERO)),
-            "month_end": {}, "resource_spend": ZERO, "untagged": ZERO, "corrections": 0,
+            "month_end": {}, "short_end": {}, "resource_spend": ZERO, "untagged": ZERO, "corrections": 0,
             "commit": defaultdict(lambda: {"used": ZERO, "unused": ZERO})}
 
 
@@ -112,12 +120,15 @@ def analyse(rows, basis="billed", top=10):
         month = (val(row, period_col) or "?")[:7]
         s["months"][month][service if charge.lower() in SPEND else charge] += cost  # credits that end show up as a mover
         s["month_end"][month] = max(s["month_end"].get(month, ""), end)
+        if start and end and days_between(start, end) <= 1:  # hourly or daily rows; a month-long tax row says nothing
+            s["short_end"][month] = max(s["short_end"].get(month, ""), end)
         if (val(row, "ChargeClass") or "").lower() == "correction":
             s["corrections"] += 1
         status = (val(row, "CommitmentDiscountStatus") or "").lower()
         if status in ("used", "unused"):
-            cid = val(row, "CommitmentDiscountName") or val(row, "CommitmentDiscountId") or "?"
-            s["commit"][cid][status] += effective  # an unused commitment is amortized cost: Effective, not Billed
+            c = s["commit"][val(row, "CommitmentDiscountId") or val(row, "CommitmentDiscountName") or "?"]
+            c["name"] = val(row, "CommitmentDiscountName") or c.get("name")
+            c[status] += effective  # an unused commitment is amortized cost: Effective, not Billed
         if charge.lower() not in SPEND:
             continue
         resource, name = val(row, "ResourceId"), val(row, "ResourceName")
@@ -146,13 +157,14 @@ def ranked(d, total, top):
 
 def summarise(s, top):
     spend = sum((v for k, v in s["charges"].items() if k.lower() in SPEND), ZERO)
-    months = [{"month": m, "cost": sum(s["months"][m].values(), ZERO), "through": s["month_end"][m],
-               "complete": m != "?" and s["month_end"][m] >= next_month(m)} for m in sorted(s["months"])]
+    ends = {m: s["short_end"].get(m) or s["month_end"][m] for m in s["months"]}  # monthly-only exports fall back to every row
+    months = [{"month": m, "cost": sum(s["months"][m].values(), ZERO), "through": ends[m],
+               "complete": m != "?" and ends[m] >= next_month(m)} for m in sorted(s["months"])]
     out = {"rows": s["rows"], "bad_rows": s["bad_rows"], "corrections": s["corrections"],
            "first_day": s["first"], "last_day": s["last"], "providers": sorted(s["providers"]),
            "billed": s["billed"], "effective": s["effective"], "spend": spend,
            "breakdowns": {d: ranked(s["groups"][d], spend, top) for d in DIMENSIONS},
-           "charges": ranked(s["charges"], spend, top),
+           "charges": ranked(s["charges"], spend, len(s["charges"])),  # all of them, so the list adds up to the bill
            "months": months, "compared": None, "movers": [], "untagged": None, "findings": []}
     full = [m["month"] for m in months if m["complete"]]
     if len(full) >= 2:
@@ -164,13 +176,14 @@ def summarise(s, top):
     if s["resource_spend"]:
         out["untagged"] = {"cost": s["untagged"], "of": s["resource_spend"], "share": float(s["untagged"] / s["resource_spend"])}
     for cid, c in sorted(s["commit"].items(), key=lambda kv: -kv[1]["unused"]):
+        label = c["name"] + " (" + cid + ")" if c.get("name") and c["name"] != cid else cid
         if round(c["unused"], 2) > 0:  # under a cent is rounding noise (seen in Microsoft's sample export)
             whole = c["used"] + c["unused"]
             share = float(c["unused"] / whole) if whole > 0 else None
             out["findings"].append({
-                "kind": "unused-commitment", "confidence": "high", "commitment": cid, "unused": c["unused"], "share": share,
+                "kind": "unused-commitment", "confidence": "high", "commitment": label, "unused": c["unused"], "share": share,
                 "message": "%s: %s paid for and not used (%s of what this commitment cost in the export)"
-                           % (cid, fmt(c["unused"]), pct(share))})
+                           % (label, fmt(c["unused"]), pct(share))})
     return out
 
 
