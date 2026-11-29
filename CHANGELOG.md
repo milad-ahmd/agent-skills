@@ -4,14 +4,14 @@
 
 ## 2026-11-29: v5.13 · cost-cutter reads the bill
 - 💸 **`read_bill.py`** reads a FOCUS cost export (the FinOps Foundation's open bill format, which AWS, Azure and Google Cloud can export) as CSV or `.csv.gz`, and never connects to a cloud account. Per currency, it shows the invoice total (Billed Cost) next to the amortized total (Effective Cost). It breaks usage and purchases down by service, service category, sub account, region and resource, and lists credits, tax and adjustments apart. It shows what moved most between the last two complete months, credits that ran out included, and how much resource spend has no tags. Its one finding is `unused-commitment`: reservations and savings plans paid for and not used. It can't see idle or oversized resources, because a bill has no utilization data, and the skill says so.
-- Each rule cites the FOCUS 1.4 spec or the provider's export docs in `references/sources.md`. Real exports differ, so `NULL` and empty count as null, `usage` matches `Usage`, a byte-order mark is fine, and a partial month is never compared with a full one.
+- Each rule cites the FOCUS 1.4 spec or the provider's export docs in `references/sources.md`. Real exports differ, so `NULL` and empty count as null, `usage` matches `Usage`, a byte-order mark is fine, and a partial month is never compared with a full one, even when a month-long tax row runs to its end.
 - **Tried on real bills:**
   - The FinOps Foundation's anonymized AWS, Azure, Google Cloud and Oracle sample (CC BY 4.0) read without errors at 1,000, 10,000 and 100,000 rows.
   - Microsoft's 204 MB Azure sample export (135,272 rows) read in 2.6 s using 14 MB of memory.
   - On both, every total checked matched sqlite3 queries over the same CSV.
   - Those samples hold a single month and no unused commitment worth a cent, so month-to-month changes and the finding are tested on small hand-made bills.
 - The README now marks ad-copy-generator, app-store-optimizer, youtube-seo-optimizer and sql-optimizer with ⚙️ too; v5.11 and v5.12 added their scripts but missed the marker. The `description:` line is unchanged.
-- 1,300 unit tests in total; 51 skills now run a script first.
+- 1,304 unit tests in total; 51 skills now run a script first.
 
 ## 2026-11-29: v5.12 · sql-optimizer reads the plan, not the SQL
 sql-optimizer was left without a script on purpose: a script that pattern-matches SQL text can't see how the database actually ran the query, so it would raise false alarms. This one reads the plan instead.
