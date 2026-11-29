@@ -9,7 +9,7 @@ Review PRs · resolve merge conflicts · find dead code · block dangerous comma
 [![Stars](https://img.shields.io/github/stars/milad-ahmd/agent-skills?style=social)](https://github.com/milad-ahmd/agent-skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Skills](https://img.shields.io/badge/skills-71-orange)
-![Unit tests](https://img.shields.io/badge/unit%20tests-1280-blue)
+![Unit tests](https://img.shields.io/badge/unit%20tests-1300-blue)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 
 [Install](#-install-in-10-seconds) · [Start here](#-start-with-these-three) · [All 71 skills](#-all-71-skills) · [🌐 Website](https://milad-ahmd.github.io/agent-skills/) · [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new)
@@ -26,8 +26,8 @@ Review PRs · resolve merge conflicts · find dead code · block dangerous comma
 
 Most skills are a prompt. These do the homework first.
 
-- ⚙️ **Real data, not guesses.** 50 skills run a script before the agent writes anything: your git history, your files, the GitHub API. The agent works from what is actually there.
-- 🧪 **Tested like code.** 1,280 unit tests run on every push, every `SKILL.md` is linted in strict mode, and trigger evals check that each skill loads for its own prompts and not for its neighbours'.
+- ⚙️ **Real data, not guesses.** 51 skills run a script before the agent writes anything: your git history, your files, the GitHub API. The agent works from what is actually there.
+- 🧪 **Tested like code.** 1,300 unit tests run on every push, every `SKILL.md` is linted in strict mode, and trigger evals check that each skill loads for its own prompts and not for its neighbours'.
 - 🛑 **Safe by default.** The scripts never change your code unless you pass a flag for it, and anything that pushes, deletes, posts or rewrites history waits for your OK.
 - 🕶️ **Anonymous by default.** Shareable cards and reports leave out names, emails and file paths unless you ask for them.
 
@@ -215,7 +215,7 @@ Try: *"Tell me the story of this codebase"*
 | ⏪ [**durable-agent-workflows**](skills/durable-agent-workflows) ⚙️ | Makes a long Python agent job crash-proof with [rewindable](https://github.com/milad-ahmd/rewindable): resume where it died without re-paying model calls, human approval before emails and payments, rewind after a fix. Ships an audit of calls that break replay | *"Make my research agent resumable after a crash"* |
 | 📖 [**domain-modeler**](skills/domain-modeler) ⚙️ | A glossary, aggregates, bounded contexts and events grounded in your code's real names; flags one concept living under several names (Customer, Client, User) and checks the glossary in CI | *"We call the same person customer, client and user, pick one name"* |
 | 🔌 [**api-to-sdk**](skills/api-to-sdk) | Typed, idiomatic SDK from OpenAPI or your routes | *"Generate a TS SDK from openapi.yaml"* |
-| ⚡ [**sql-optimizer**](skills/sql-optimizer) | Reads your PostgreSQL EXPLAIN plan, explains slow queries and suggests indexes and rewrites | *"Why is this query slow?"* |
+| ⚡ [**sql-optimizer**](skills/sql-optimizer) ⚙️ | Reads your PostgreSQL EXPLAIN plan, explains slow queries and suggests indexes and rewrites | *"Why is this query slow?"* |
 
 ### 📚 Documentation
 | Skill | What it does | Try saying |
@@ -246,9 +246,9 @@ Try: *"Tell me the story of this codebase"*
 
 | Skill | What it does | Try saying |
 |---|---|---|
-| 💸 [**cost-cutter**](skills/cost-cutter) | Cut cloud, SaaS and LLM API bills with dollar estimates, effort, risk and exact fixes | *"Why is our AWS bill so high?"* |
+| 💸 [**cost-cutter**](skills/cost-cutter) ⚙️ | Reads your FOCUS cloud bill, then cuts cloud, SaaS and LLM API costs with dollar estimates, effort, risk and exact fixes | *"Why is our AWS bill so high?"* |
 | 🚨 [**incident-commander**](skills/incident-commander) | Run a production outage from triage to mitigation, status updates and a blameless postmortem | *"Production is down, help me"* |
-| 📱 [**app-store-optimizer**](skills/app-store-optimizer) | App Store and Google Play ASO: keywords, titles, screenshot captions, review replies, A/B tests | *"Optimize my App Store listing"* |
+| 📱 [**app-store-optimizer**](skills/app-store-optimizer) ⚙️ | App Store and Google Play ASO: keywords, titles, screenshot captions, review replies, A/B tests | *"Optimize my App Store listing"* |
 
 ## 🤖 Social Media Manager
 
@@ -266,12 +266,12 @@ Your AI agent can also act as a social media manager, content strategist and gro
 |---|---|---|
 | 📸 [**instagram-growth-manager**](skills/instagram-growth-manager) | Grow and manage Instagram with bio audits, Reels scripts, carousels, captions, hashtags and growth reviews | *"Audit my Instagram profile and plan next month"* |
 | 🎵 [**tiktok-viral-creator**](skills/tiktok-viral-creator) | TikTok ideas, 2-second hooks, shot-by-shot scripts and retention analysis | *"Give me 10 TikTok ideas for my fitness app"* |
-| 📺 [**youtube-seo-optimizer**](skills/youtube-seo-optimizer) | YouTube titles, thumbnails, descriptions, chapters and channel audits for more views | *"Optimize the title and description for this video"* |
+| 📺 [**youtube-seo-optimizer**](skills/youtube-seo-optimizer) ⚙️ | YouTube titles, thumbnails, descriptions, chapters and channel audits for more views | *"Optimize the title and description for this video"* |
 | 🎬 [**youtube-script-writer**](skills/youtube-script-writer) | High-retention YouTube and Shorts scripts with hooks, open loops and B-roll cues | *"Write a 10-minute YouTube script about X"* |
 | ♻️ [**content-repurposer**](skills/content-repurposer) | One video or podcast into 15+ posts: Shorts, Reels, threads, LinkedIn, carousel, newsletter | *"Repurpose this transcript into social posts"* |
 | 🗓️ [**social-media-calendar**](skills/social-media-calendar) | Monthly cross-platform content calendar, exported as CSV for Notion, Sheets, Buffer or Later | *"Plan my social media calendar for November"* |
 | 🪝 [**hook-generator**](skills/hook-generator) | Scroll-stopping hooks for videos, posts, emails and ads, scored and ranked | *"Give me hooks for a video about X"* |
-| 📣 [**ad-copy-generator**](skills/ad-copy-generator) | Ad copy for Meta, TikTok, Google and YouTube within each platform's limits, plus an A/B test matrix | *"Write Meta ads for my product"* |
+| 📣 [**ad-copy-generator**](skills/ad-copy-generator) ⚙️ | Ad copy for Meta, TikTok, Google and YouTube within each platform's limits, plus an A/B test matrix | *"Write Meta ads for my product"* |
 | ✍️ [**seo-blog-writer**](skills/seo-blog-writer) | SEO blog posts that rank: intent research, outline, meta tags, FAQ and schema | *"Write an SEO article for 'best budgeting apps'"* |
 | 📧 [**email-campaign-writer**](skills/email-campaign-writer) | Welcome, launch, cart and newsletter email sequences with subject-line tests | *"Write a 5-email welcome sequence"* |
 | 🎨 [**brand-voice-guide**](skills/brand-voice-guide) | A brand voice, positioning and personas guide, then rewrites copy on-brand | *"Create a brand voice guide from our website"* |
@@ -298,7 +298,7 @@ A skill is a folder with a `SKILL.md` file: YAML frontmatter (`name`, `descripti
 
 - **Linted on every push** with [skills-doctor](skills/skills-doctor): frontmatter, trigger language, overlapping descriptions, missing scripts, leaked secrets. Lint your own skills in CI with the [Skills Doctor Action](https://github.com/milad-ahmd/skills-doctor#-use-it-in-ci).
 - **Trigger evals** in [`evals/`](evals): every skill has prompts that should load it and prompts that belong to a neighbor. CI runs a free offline check on every push; `python3 scripts/run_trigger_evals.py --live` runs them against Claude Code itself.
-- **Unit tests** for every skill script (1,280 at v5.12), run in CI on every push.
+- **Unit tests** for every skill script (1,300 at v5.13), run in CI on every push.
 
 ## 🗺️ Roadmap
 
