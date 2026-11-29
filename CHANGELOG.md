@@ -2,6 +2,16 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-11-29: v5.11 · copy that fits, counted by a script
+Ad, store and YouTube copy has hard character limits, and language models miscount characters. Three marketing skills told the agent to "count the characters"; now they run a script that does.
+- 📏 **`copy_limits.py`** in ad-copy-generator, app-store-optimizer and youtube-seo-optimizer. Write the draft with one `[field]` header per section, run it, and every line comes back as OK, OVER, LONG (past the recommended length, may be cut off) or CHECK (has emoji, which no official page says how to count). Exit code 1 when anything is over.
+- Fields checked: Google Search ads (headlines 30, descriptions 90, paths 15, 3–15 headlines and 2–4 descriptions per ad, Chinese, Japanese and Korean counted double), Google Play (title 30, short description 80, full description 4,000), YouTube (title 100, description 5,000), LinkedIn single-image ads (recommended and maximum lengths, up to 10 emoji). Every limit is cited from the platform's own help page in `references/sources.md`.
+- ⏱️ **YouTube chapters checked:** first timestamp 0:00, at least three, ascending, each at least 10 seconds; `--duration` checks the last one too.
+- Apple App Store, Meta and TikTok limits are **not** in the script: their official pages could not be verified when it was built. The skills say so and point to the live counter in each console.
+- Tried on 308 real Google Play listings (every locale of NewPipe, Tusky and AnkiDroid, which Play has already accepted): no false OVER. The run caught two false emoji flags (a zero-width joiner inside Malayalam and Sinhala words, and `★`), fixed before release using Unicode's own emoji list.
+- One script, three copies so each mirror stands alone; CI fails if they drift apart.
+- 1,261 unit tests in total (the new suite runs once in each of the three skills); 49 skills now run a script first.
+
 ## 2026-11-29: v5.10 · descriptions that fit Claude Code's listing budget
 Claude Code shows the model every installed skill's name and description on each turn, in a listing capped at 1% of the context window (the docs give 8,000 characters as the fallback). When the listing is over the cap, it keeps the names but drops the descriptions of the least-used skills, so Claude is less likely to pick them on its own ([docs](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short)). Most of our descriptions were near the 1,024-character maximum, so even one pack went over.
 - ✂️ **Every description rewritten to 250 characters or less:** what the skill does, then a "Use when" sentence with the phrases people actually type. How-it-works detail moved to the body. Descriptions went from 44,896 to 17,135 characters in total (median 539 → 244, longest 1,022 → 250).
