@@ -59,6 +59,20 @@ Pacing: a cut every 1–3 seconds, keep text in the safe zones (away from the ri
 Look at average watch time, % watched full video, retention-curve drop points, rewatches, shares, saves, profile views → follows, and traffic sources (For You vs Search vs Following).
 Diagnose: an early drop means a weak hook, a mid drop means slow pacing, and high views with low follows means unclear niche or profile. Then give 3 concrete experiments for next week.
 
+## 6. Check the draft with the script
+
+Save the script to a file and run:
+
+```bash
+python3 scripts/check_tiktok.py draft.md              # the table format of section 3
+python3 scripts/check_tiktok.py draft.md --seconds 30 # the script states no "Length"
+python3 scripts/check_tiktok.py draft.md --wpm 220    # the creator talks faster or slower than 190 wpm
+```
+
+It reads the Voice / dialogue column of the table (or plain text with `[cues]` removed), the Time and On-screen text columns, the `Caption:` line and a `Hashtags:` line. It reports the word count and runtime, and these findings: `slow-hook` (the first sentence takes over 2.5 seconds to say), `slow-open` ("hey guys", "welcome back", "follow for more" in the first 10 seconds), `shot-overrun` (a shot's lines don't fit its time), `too-long` (over the stated length or `--seconds`), `text-too-long` (more on-screen text than a viewer reads in the shot, heuristic), `caption-too-long` (over 150 characters) and `hashtag-count` (not 3–5).
+
+Fix what it flags, run it again, and give the user the runtime it prints. It can't see the video, judge the hook or check a trend; that is still your job. Thresholds and sources: [references/sources.md](references/sources.md).
+
 ## Rules
 
 - Don't fabricate trends, views or "the algorithm secretly does X" claims.
