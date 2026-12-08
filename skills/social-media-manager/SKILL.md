@@ -1,6 +1,6 @@
 ---
 name: social-media-manager
-description: Runs social strategy, KPIs and posting. Use when asked to manage socials, pick platforms, or post, reply or grow a channel on LinkedIn, X, Facebook, Pinterest (Pins, boards), Threads, Reddit, Telegram, WhatsApp or Google Business Profile (Maps).
+description: Runs social strategy, KPIs and posting. Use when asked to manage socials, pick platforms, or post, reply or grow a channel or profile on LinkedIn (headline, About), X, Facebook, Pinterest (Pins, boards), Threads, Reddit, Telegram, WhatsApp or Google Business Profile (Maps).
 ---
 
 # Social Media Manager

@@ -1,6 +1,6 @@
 ---
 name: brand-voice-guide
-description: Creates a brand voice guide (positioning, personas, tone, do and don't words) from existing copy, then rewrites content on-brand. Use when asked to define a brand voice or tone, messaging, positioning or personas, or make copy sound like us.
+description: Creates a brand voice guide (positioning, personas, tone, do and don't words) from existing copy, then rewrites content on-brand. Use when asked to define a brand voice or tone, messaging, positioning or personas, or make copy, ads, emails and replies sound like one brand.
 ---
 
 # Brand Voice Guide
