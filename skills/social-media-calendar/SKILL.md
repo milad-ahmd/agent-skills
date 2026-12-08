@@ -29,11 +29,24 @@ date,time,platform,format,pillar,topic,hook,caption_draft,cta,hashtags,asset_nee
 
 Default posting times are only a starting point, so tell the user to replace them with the best times from their own analytics.
 
-## 4. Production checklist
+## 4. Check the CSV with the script
+
+Save the CSV and run:
+
+```bash
+python3 scripts/check_calendar.py content-calendar-2026-11.csv
+python3 scripts/check_calendar.py content-calendar-2026-11.csv --month 2026-11 --capacity 5  # capacity from the intake, posts per week
+```
+
+It prints posts per platform per week, and these findings: `missing-column` (a header from section 3 is absent or misspelled), `malformed-row` (a row with the wrong number of cells, which breaks imports), `bad-date` (not `YYYY-MM-DD`), `off-month` (outside the calendar month), `bad-time` (not 24-hour `HH:MM`), `unknown-platform`, `duplicate-slot` (same platform, date and time), `duplicate-copy` (same caption twice), `empty-cell` (empty `caption_draft`, `pillar` or `cta`). With `--capacity` it also reports `over-capacity` (a week with more posts than the team can produce).
+
+Fix what it flags, run it again, and give the user the weekly counts it prints. It can't judge the ideas, the key dates or the posting times; that is still your job. Sources and heuristics: [references/sources.md](references/sources.md).
+
+## 5. Production checklist
 
 A list of assets to create grouped into a **batch-production day** (film all the Reels together, design all the carousels together), with deadlines set 2–3 days before publish dates.
 
-## 5. Weekly check-in template
+## 6. Weekly check-in template
 
 What was published, the top performer and why, what to change next week.
 
