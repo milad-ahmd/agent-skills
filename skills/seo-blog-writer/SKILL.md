@@ -37,6 +37,19 @@ Unique angle / information gain: what we add that others don't
 
 A checklist covering: the keyword in the title, H1, intro, one H2, the slug and the meta description; images compressed with alt text; internal links; scannability; and a freshness date.
 
+## 5. Check the draft with the script
+
+Save the post to a file and run:
+
+```bash
+python3 scripts/check_post.py post.md
+python3 scripts/check_post.py post.md --keyword "primary keyword"
+```
+
+It reads the meta title and description from front matter (`meta_title`, `meta_description`) or from `Meta title:` / `Meta description:` lines. It reports the word count and reading time, and these findings: `h1-count` (not exactly one H1), `heading-skip` (such as H2 to H4), `meta-title-missing` / `meta-title-long` (over 60 characters), `meta-description-missing` / `meta-description-long` (over 155 characters), `keyword-missing` (with `--keyword`: not in the title, H1, first 100 words or meta description), `schema-invalid-json`, `schema-context`, `schema-type`, `schema-faq` (JSON-LD problems), `faq-mismatch` (FAQPage schema and the visible FAQ don't ask the same questions), `image-no-alt` and `placeholder-link` (empty, `#` or example.com links).
+
+Fix what it flags, run it again, and give the user the word count and reading time it prints. The length limits are this skill's heuristics, not Google rules. It can't tell whether the post is helpful, accurate or original; that is still your job. Thresholds and sources: [references/sources.md](references/sources.md).
+
 ## Rules
 
 - No invented statistics, quotes or sources. Mark anything uncertain `[VERIFY]` and cite real sources.
