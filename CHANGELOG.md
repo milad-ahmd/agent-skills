@@ -2,6 +2,22 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-12-08: v5.14 · the creator pack checks its drafts
+Five creator skills now run a script on what the agent wrote, before you film or post it. Each one counts what a model tends to guess.
+- 🎬 **youtube-script-writer · `check_script.py`** reads the spoken words of a draft (the two-column table, or plain text with `[cues]` removed). It reports word count and runtime, plus `slow-open` ("hey guys", "welcome back" in the first 30 seconds), `long-sentence` (over 25 words), `filler`, `unverified` (`[VERIFY]` tags left in) and `undisclosed-sponsor` (a code read out with no disclosure). With `--short`, it also reports `too-long` and `slow-hook`.
+- 🎵 **tiktok-viral-creator · `check_tiktok.py`** reads the shot table. It reports `slow-hook` (an opener longer than about 2 seconds), `shot-overrun` (a shot's lines don't fit its time), `too-long`, `text-too-long` (on-screen text too long to read in its shot), `slow-open`, `caption-too-long` and `hashtag-count`.
+- ♻️ **content-repurposer · `check_posts.py`** checks the X thread, LinkedIn post, Instagram carousel and caption, clip captions and titles, and newsletter against their length, hashtag and count limits. X posts are weighted the way X counts them (a URL counts as 23 characters, an emoji as 2). Pinterest, Threads and Facebook aren't checked yet, and the output says so.
+- 🗓️ **social-media-calendar · `check_calendar.py`** validates the CSV before you import it. It flags missing columns, rows with the wrong number of cells, bad dates and times, posts outside the month, duplicate slots and captions, empty cells, and weeks over `--capacity`. It also prints posts per platform per week.
+- ✍️ **seo-blog-writer · `check_post.py`** checks for exactly one H1 and that heading levels don't skip. It also checks meta title and description length, the keyword with `--keyword`, JSON-LD that parses, FAQ schema that matches the FAQ on the page, images without alt text, and placeholder links.
+- **Calibrated on real videos:** the runtime pace was measured on the auto-captions of 10 public YouTube videos, which ran 157-228 words per minute (median about 196). The usual 150 overestimated every one of them by about 25%, so the default is now 190 (change it with `--wpm`). The same sample led to three more fixes:
+  - a rate threshold for filler words;
+  - a `no-punctuation` notice for raw transcripts;
+  - sponsor detection that needs a code read out, because a Shopify tutorial explaining promo codes was flagged before.
+- **Sources:** each rule's source is in the skill's `references/sources.md`, and heuristics are labelled as heuristics.
+- 📖 **New guide:** [AI agent skills for YouTube and TikTok creators](guides/ai-agent-skills-for-youtube-and-tiktok-creators.md).
+- **Descriptions and evals:** small description changes to brand-voice-guide, competitor-spy and social-media-manager fixed 2 of the 4 offline trigger-eval misses. New eval prompts cover the checking step.
+- 1,408 unit tests in total; 56 skills now run a script first.
+
 ## 2026-11-29: v5.13 · cost-cutter reads the bill
 - 💸 **`read_bill.py`** reads a FOCUS cost export (the FinOps Foundation's open bill format, which AWS, Azure and Google Cloud can export) as CSV or `.csv.gz`, and never connects to a cloud account. Per currency, it shows the invoice total (Billed Cost) next to the amortized total (Effective Cost). It breaks usage and purchases down by service, service category, sub account, region and resource, and lists credits, tax and adjustments apart. It shows what moved most between the last two complete months, credits that ran out included, and how much resource spend has no tags. Its one finding is `unused-commitment`: reservations and savings plans paid for and not used. It can't see idle or oversized resources, because a bill has no utilization data, and the skill says so.
 - Each rule cites the FOCUS 1.4 spec or the provider's export docs in `references/sources.md`. Real exports differ, so `NULL` and empty count as null, `usage` matches `Usage`, a byte-order mark is fine, and a partial month is never compared with a full one, even when a month-long tax row runs to its end.
