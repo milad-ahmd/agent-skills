@@ -35,11 +35,25 @@ If the user provides research, use **only** facts from it or well-established kn
 |---|---|
 | "Most people get this wrong..." | [Zoom-in] Text: "❌ Common mistake" |
 
-Then add: the estimated runtime (about 150 words per minute), a list of the B-roll shots to film or source, and 3 title and thumbnail pairings that match the hook (for `youtube-seo-optimizer`).
+Then add: the estimated runtime from the check in step 5 (not a guess), a list of the B-roll shots to film or source, and 3 title and thumbnail pairings that match the hook (for `youtube-seo-optimizer`).
 
 ## 4. Shorts version
 
 45 seconds or less, the hook in the first second, one idea only, a fast payoff, and a loop ending. Write it as a separate script.
+
+## 5. Check the draft with the script
+
+Save the script to a file and run:
+
+```bash
+python3 scripts/check_script.py draft.md           # long-form
+python3 scripts/check_script.py short.md --short   # a Short
+python3 scripts/check_script.py draft.md --wpm 160 # the creator talks slower or faster than 190 wpm
+```
+
+It reads only the spoken words: the first column of the two-column table, or plain text with `[cues]` removed. It reports the word count and runtime, and these findings: `slow-open` ("hey guys", "welcome back" or a subscribe ask in the first 30 seconds), `long-sentence` (over 25 words), `filler` (a filler word used 3 times or more, and 4 or more times per 1,000 words), `unverified` (`[VERIFY]` tags left in), `undisclosed-sponsor` (a code read out, like "use code MAX", with no disclosure). A raw transcript with no punctuation gets `no-punctuation` instead of `long-sentence`. With `--short` it also reports `too-long` (over 45 seconds) and `slow-hook` (a first sentence over 12 words).
+
+Fix what it flags, run it again, and give the user the runtime it prints. It can't tell whether the hook is good or the facts are true; that is still your job. Thresholds and sources: [references/sources.md](references/sources.md).
 
 ## Style rules
 
