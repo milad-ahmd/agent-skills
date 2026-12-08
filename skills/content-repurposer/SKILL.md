@@ -29,6 +29,20 @@ Extract: the **core thesis**, 5–10 standalone **key insights**, quotable lines
 
 Suggest a 2-week drip schedule so the assets don't all go out on the same day, each linking back to the original.
 
+## 4. Check the pack with the script
+
+Put each platform under its own heading (`## X/Twitter thread`, `## LinkedIn post`, `## Instagram carousel`, `## Short clips`, `## Newsletter`, `## Quote graphics`), or name each file after its platform. Number thread posts `1/`, `2/`; start slides with `Slide N:`; label `Timestamps:`, `Title:`, `Caption:`, `Subject:` and `Preview text:`. Then run:
+
+```bash
+python3 scripts/check_posts.py pack.md                    # everything inline
+python3 scripts/check_posts.py repurposed/<slug>/*.md     # one file per platform
+python3 scripts/check_posts.py pack.md --json
+```
+
+It reports `too-long` (X post over 280 with URLs counted as 23, LinkedIn over 3,000, caption over 2,200, clip title over 100, subject over 50, preview over 90), `word-count` (quote over 20 words, newsletter body outside 200-400), `hashtags` (LinkedIn not 3, Instagram over 5), `count` (posts, slides, subject lines, quotes or clips outside the spec), `link-in-hook`, `no-link-last` and `bad-timestamp`.
+
+Fix what it flags and run it again until it is clean. It can't judge whether a post is native, good or true to the source, and it skips Pinterest, Threads, Facebook and the blog; that is still your job. Limits and sources: [references/sources.md](references/sources.md).
+
 ## Rules
 
 - Rewrite natively for each platform's tone, length and format. Never paste the same text everywhere.
