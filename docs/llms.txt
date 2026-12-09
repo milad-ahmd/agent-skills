@@ -1,6 +1,6 @@
 # Agent Skills by Milad Ahmadi
 
-> 82 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
+> 86 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
 
 ## Skills
 
@@ -9,6 +9,7 @@
 - [agent-guardrails](https://milad-ahmd.github.io/agent-skills/skills/agent-guardrails/): A tested hook that stops your agent force pushing main, rm -rf outside the project, reading .env or curl | bash
 - [agent-memory-keeper](https://milad-ahmd.github.io/agent-skills/skills/agent-memory-keeper/): Project memory (MEMORY.md) plus session handoffs (HANDOFF.md) so the next session picks up where this one stopped
 - [agent-wrapped](https://milad-ahmd.github.io/agent-skills/skills/agent-wrapped/): Your year with AI coding agents from local Claude Code and Codex logs, as a shareable card
+- [ai-code-census](https://milad-ahmd.github.io/agent-skills/skills/ai-code-census/): How much of a repo came from disclosed AI coding agents, from git trailers and blame, as a card
 - [ai-slop-detector](https://milad-ahmd.github.io/agent-skills/skills/ai-slop-detector/): Score text for AI-sounding writing and rewrite it to sound human, keeping the author's voice
 - [api-to-sdk](https://milad-ahmd.github.io/agent-skills/skills/api-to-sdk/): Typed, idiomatic client SDK from an OpenAPI spec or your backend routes
 - [app-store-optimizer](https://milad-ahmd.github.io/agent-skills/skills/app-store-optimizer/): App Store and Google Play ASO: keywords, titles, screenshot captions, review replies, A/B tests
@@ -17,6 +18,7 @@
 - [bug-detective](https://milad-ahmd.github.io/agent-skills/skills/bug-detective/): Debug by reproducing first, logging hypotheses and auto-bisecting the commit that broke it
 - [bus-factor](https://milad-ahmd.github.io/agent-skills/skills/bus-factor/): Finds the code only one person knows, scores your bus factor, and plans the handover
 - [changelog-from-git](https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/): Polished release notes and CHANGELOG entries from git history
+- [code-rings](https://milad-ahmd.github.io/agent-skills/skills/code-rings/): Your codebase as tree rings: how old the surviving code is, by year, as an image to post
 - [codebase-explainer](https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/): Onboarding guide built from a real import graph: entry points, hubs, cycles, Mermaid and an interactive map
 - [codebase-time-machine](https://milad-ahmd.github.io/agent-skills/skills/codebase-time-machine/): The story of your repo from git history, as a documentary: eras, cast, plot twists, cursed files
 - [codebase-valuation](https://milad-ahmd.github.io/agent-skills/skills/codebase-valuation/): What a repo would cost to build from scratch (COCOMO), next to what git shows really happened
@@ -30,6 +32,7 @@
 - [demo-recorder](https://milad-ahmd.github.io/agent-skills/skills/demo-recorder/): Record a real demo GIF or video of your CLI or web app for the README and launch posts
 - [dependency-doctor](https://milad-ahmd.github.io/agent-skills/skills/dependency-doctor/): Audit vulnerable, outdated and unused packages with a safe upgrade plan
 - [dependency-weigh-in](https://milad-ahmd.github.io/agent-skills/skills/dependency-weigh-in/): Weigh node_modules, venvs and Go modules in floppy disks and Doom copies, then find what to slim
+- [dev-personality](https://milad-ahmd.github.io/agent-skills/skills/dev-personality/): Your 4-letter coding-style type from your real code and commits, with a shareable card
 - [dev-wrapped](https://milad-ahmd.github.io/agent-skills/skills/dev-wrapped/): Your year in code from your own git history: streaks, hours, languages, an archetype and a shareable card
 - [dockerize-anything](https://milad-ahmd.github.io/agent-skills/skills/dockerize-anything/): Detect your stack, lint your Dockerfile, then write a small, secure one
 - [domain-modeler](https://milad-ahmd.github.io/agent-skills/skills/domain-modeler/): Glossary, aggregates, bounded contexts and events grounded in your code's real names; flags synonym drift
@@ -49,6 +52,7 @@
 - [landing-page-roaster](https://milad-ahmd.github.io/agent-skills/skills/landing-page-roaster/): Honest, funny, scored roast of your landing page plus copy rewrites
 - [launch-post-writer](https://milad-ahmd.github.io/agent-skills/skills/launch-post-writer/): Turn your repo into an X thread, Show HN, LinkedIn and Reddit launch posts
 - [meeting-notes-to-tickets](https://milad-ahmd.github.io/agent-skills/skills/meeting-notes-to-tickets/): Meeting notes into de-duplicated GitHub, Linear or Jira tickets
+- [meeting-wrapped](https://milad-ahmd.github.io/agent-skills/skills/meeting-wrapped/): Your year in meetings from a calendar export: hours, sync costs, focus time left, as a card
 - [merge-conflict-resolver](https://milad-ahmd.github.io/agent-skills/skills/merge-conflict-resolver/): Resolves merge, rebase and cherry-pick conflicts by reading what each side meant, then regenerates lockfiles
 - [migration-wizard](https://milad-ahmd.github.io/agent-skills/skills/migration-wizard/): Safe, incremental codebase migrations: JS→TS, Jest→Vitest, Pages→App Router and more
 - [name-checker](https://milad-ahmd.github.io/agent-skills/skills/name-checker/): Brainstorm product, library or CLI names and check domains, GitHub, npm, PyPI and crates in seconds

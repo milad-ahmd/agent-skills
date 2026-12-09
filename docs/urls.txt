@@ -8,6 +8,7 @@ https://milad-ahmd.github.io/agent-skills/skills/ad-copy-generator/
 https://milad-ahmd.github.io/agent-skills/skills/agent-guardrails/
 https://milad-ahmd.github.io/agent-skills/skills/agent-memory-keeper/
 https://milad-ahmd.github.io/agent-skills/skills/agent-wrapped/
+https://milad-ahmd.github.io/agent-skills/skills/ai-code-census/
 https://milad-ahmd.github.io/agent-skills/skills/ai-slop-detector/
 https://milad-ahmd.github.io/agent-skills/skills/api-to-sdk/
 https://milad-ahmd.github.io/agent-skills/skills/app-store-optimizer/
@@ -16,6 +17,7 @@ https://milad-ahmd.github.io/agent-skills/skills/brand-voice-guide/
 https://milad-ahmd.github.io/agent-skills/skills/bug-detective/
 https://milad-ahmd.github.io/agent-skills/skills/bus-factor/
 https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/
+https://milad-ahmd.github.io/agent-skills/skills/code-rings/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-time-machine/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-valuation/
@@ -29,6 +31,7 @@ https://milad-ahmd.github.io/agent-skills/skills/dead-code-funeral/
 https://milad-ahmd.github.io/agent-skills/skills/demo-recorder/
 https://milad-ahmd.github.io/agent-skills/skills/dependency-doctor/
 https://milad-ahmd.github.io/agent-skills/skills/dependency-weigh-in/
+https://milad-ahmd.github.io/agent-skills/skills/dev-personality/
 https://milad-ahmd.github.io/agent-skills/skills/dev-wrapped/
 https://milad-ahmd.github.io/agent-skills/skills/dockerize-anything/
 https://milad-ahmd.github.io/agent-skills/skills/domain-modeler/
@@ -48,6 +51,7 @@ https://milad-ahmd.github.io/agent-skills/skills/job-matcher/
 https://milad-ahmd.github.io/agent-skills/skills/landing-page-roaster/
 https://milad-ahmd.github.io/agent-skills/skills/launch-post-writer/
 https://milad-ahmd.github.io/agent-skills/skills/meeting-notes-to-tickets/
+https://milad-ahmd.github.io/agent-skills/skills/meeting-wrapped/
 https://milad-ahmd.github.io/agent-skills/skills/merge-conflict-resolver/
 https://milad-ahmd.github.io/agent-skills/skills/migration-wizard/
 https://milad-ahmd.github.io/agent-skills/skills/name-checker/

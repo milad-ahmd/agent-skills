@@ -2,6 +2,13 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-12-10: v5.16 · four more cards: AI share, code age, dev type, meetings
+- 🧬 **ai-code-census** measures how much of a repo came from disclosed AI coding agents. It reads Co-authored-by trailers (Claude, Copilot, Cursor, Codex, Aider, Devin and more), AI bot accounts and "Generated with" markers, then shows the share of commits, lines added and code alive today (`git blame`). Dependabot and other automation are counted apart, and names and emails never appear. Every output says the number is a floor: undisclosed AI use leaves no trace. On real repos it ranged from 0% to 94%.
+- 🌳 **code-rings** draws a repo as tree rings, one per year (or quarter or month for young repos) of code still alive at HEAD. It reports the oldest surviving line and the share older than 1, 3 and 5 years. It honours `.git-blame-ignore-revs`, so a mass reformat doesn't make old code look new. Cards come at 1200x630 or 1080x1080. A 2,400-file repo with 10,000 commits took 16 s.
+- 🧠 **dev-personality** gives a 4-letter coding-style type computed from your code and commits: Tidy/Chaotic (style consistency), Documenter/Silent (comments and docs), Guarded/Wild (tests touched) and Early/Night (commit hours). The 16 types are named in this repo's own system, and the raw metric is shown on every axis. It's for fun, not a psychometric test.
+- 📅 **meeting-wrapped** reads a calendar `.ics` export and reports hours in meetings, the share of the work week, the costliest recurring meetings, the longest meeting-free streak, focus time left and an archetype. Its stdlib RFC 5545 parser handles folded lines, time zones (Windows names included), RRULE with BYDAY, COUNT and UNTIL, EXDATE and moved or cancelled occurrences. Cost appears only with `--rate` and is labelled an estimate. Titles, names and locations never go on the card.
+- All four are in the `fun` pack. 1,794 unit tests in total; 69 skills run a script first.
+
 ## 2026-12-09: v5.15 · 11 new skills: wrapped, roasts, tier lists and a job search pack
 **Fun & viral** (each card is anonymous by default)
 - 🤖 **agent-wrapped**: your year with Claude Code and Codex from local session logs. It shows prompts, active hours, streaks, top tools, models, tokens, interruptions, phrases you typed most ("fix it", "why") and an archetype. Sessions nobody typed into (scheduled tasks, loops) are counted apart. On a real year of logs, 1,068 of 1,258 sessions were automated, and counting them would have shown 795 hours instead of 544. No prompt text, paths or project names ever go on the card.
