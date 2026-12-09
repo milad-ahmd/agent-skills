@@ -1,0 +1,15 @@
+{
+  "skill": "shell-wrapped",
+  "should_trigger": [
+    "Make me a wrapped for my terminal: what commands do I type the most in zsh?",
+    "Analyze my bash history and tell me my top commands, sudo count and how often I typo git as gti",
+    "I want a fun shareable card of my shell history stats, fish shell",
+    "how many times did I run rm -rf this year? check my ~/.zsh_history",
+    "what's my most used command line tool and favourite flag according to my shell history"
+  ],
+  "should_not_trigger": [
+    "Make me a Spotify Wrapped but for my code this year, my repos are in ~/code",
+    "Scan my dotfiles and .env files for leaked secrets before I push",
+    "Roast my last 20 commit messages in this repo"
+  ]
+}
