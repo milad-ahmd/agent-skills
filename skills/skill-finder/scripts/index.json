@@ -1,6 +1,6 @@
 {
  "source": "milad-ahmd/agent-skills",
- "count": 86,
+ "count": 91,
  "skills": [
   {
    "name": "a11y-fixer",
@@ -77,6 +77,17 @@
    "examples": [
     "De-slop this blog post",
     "Does this sound like AI? Make it sound human"
+   ]
+  },
+  {
+   "name": "api-auth-auditor",
+   "emoji": "🛂",
+   "tagline": "Map every API route's auth, roles and rate limits, then flag anonymous writes, IDOR and unthrottled logins",
+   "category": "Security & Maintenance",
+   "description": "Maps every API endpoint's auth, roles and rate limits, then flags broken access control (anonymous writes, IDOR fetching another user's record by id, missing role checks, unthrottled login/OTP). Use when auditing endpoint authorization pre-release.",
+   "examples": [
+    "Which API endpoints have no auth",
+    "Check our API for IDOR before release"
    ]
   },
   {
@@ -165,6 +176,17 @@
    "examples": [
     "How old is this codebase",
     "Draw this repo as tree rings"
+   ]
+  },
+  {
+   "name": "code-vuln-hunter",
+   "emoji": "🪲",
+   "tagline": "Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate",
+   "category": "Security & Maintenance",
+   "description": "Hunts injectable code (SQL or command injection, eval, unsafe deserialization, SSRF, XSS, open redirect, TLS checks off) in Python, JS/TS, C#, Java, PHP and Go, with exploit and fix. Use when asked for a SAST scan or to block insecure code in CI.",
+   "examples": [
+    "Scan this repo for security vulnerabilities",
+    "Block SQL injection in our PRs"
    ]
   },
   {
@@ -443,6 +465,17 @@
    ]
   },
   {
+   "name": "iac-security-check",
+   "emoji": "🏗️",
+   "tagline": "Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets",
+   "category": "Security & Maintenance",
+   "description": "Finds security misconfigurations in infrastructure-as-code pre-deploy (Terraform, Kubernetes, Helm, CloudFormation, compose, Dockerfile) with fixed snippets. Use when asked to audit IaC, harden k8s or Terraform, or find public buckets or open ports.",
+   "examples": [
+    "Audit our Kubernetes manifests for security",
+    "Find public buckets and open ports in our Terraform"
+   ]
+  },
+  {
    "name": "incident-commander",
    "emoji": "🚨",
    "tagline": "Run a production outage from triage to mitigation, status updates and a blameless postmortem",
@@ -572,6 +605,17 @@
    "examples": [
     "Find a name for my new CLI and check what's free",
     "Is \"lumora\" taken on npm and .com?"
+   ]
+  },
+  {
+   "name": "package-vetter",
+   "emoji": "🧪",
+   "tagline": "Vet npm or PyPI packages before install: typosquats, hallucinated names, install scripts, brand-new releases",
+   "category": "Security & Maintenance",
+   "description": "Vets npm or PyPI packages before install: typosquats, hallucinated names, brand-new releases, install scripts, low downloads. Use when an AI suggests a package, before npm or pip install, to ask if one is safe to add, or to gate new deps in a PR.",
+   "examples": [
+    "Is this npm package safe to install",
+    "Check the packages the AI suggested before I install them"
    ]
   },
   {
@@ -893,6 +937,17 @@
    "examples": [
     "Find test gaps in this project and write tests for the top 3",
     "Add tests for src/billing"
+   ]
+  },
+  {
+   "name": "threat-modeler",
+   "emoji": "🗺️",
+   "tagline": "Threat-model a feature before it ships: attack surface from code, data-flow diagram, STRIDE threats and abuse-case tests",
+   "category": "Security & Maintenance",
+   "description": "Threat-models a feature or service before it ships: maps the attack surface from code, draws a trust-boundary data-flow diagram, ranks STRIDE threats. Use when asked for a threat model, STRIDE, security design review or what an attacker could do.",
+   "examples": [
+    "Threat model our new file upload feature",
+    "What could an attacker do to this service"
    ]
   },
   {

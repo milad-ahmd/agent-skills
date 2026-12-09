@@ -5,13 +5,13 @@
     "email": "miladahmadi803@gmail.com"
   },
   "metadata": {
-    "description": "86 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
-    "version": "5.16.0"
+    "description": "91 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
+    "version": "5.17.0"
   },
   "plugins": [
     {
       "name": "all-skills",
-      "description": "All 86 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
+      "description": "All 91 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
       "source": "./",
       "strict": false,
       "skills": [
@@ -22,6 +22,7 @@
         "./skills/agent-wrapped",
         "./skills/ai-code-census",
         "./skills/ai-slop-detector",
+        "./skills/api-auth-auditor",
         "./skills/api-to-sdk",
         "./skills/app-store-optimizer",
         "./skills/architecture-doctor",
@@ -30,6 +31,7 @@
         "./skills/bus-factor",
         "./skills/changelog-from-git",
         "./skills/code-rings",
+        "./skills/code-vuln-hunter",
         "./skills/codebase-explainer",
         "./skills/codebase-time-machine",
         "./skills/codebase-valuation",
@@ -55,6 +57,7 @@
         "./skills/github-portfolio",
         "./skills/github-to-resume",
         "./skills/hook-generator",
+        "./skills/iac-security-check",
         "./skills/incident-commander",
         "./skills/influencer-outreach",
         "./skills/instagram-growth-manager",
@@ -67,6 +70,7 @@
         "./skills/merge-conflict-resolver",
         "./skills/migration-wizard",
         "./skills/name-checker",
+        "./skills/package-vetter",
         "./skills/plan-griller",
         "./skills/pr-reviewer-pro",
         "./skills/pre-commit-setup",
@@ -96,6 +100,7 @@
         "./skills/tech-debt-receipt",
         "./skills/terse-mode",
         "./skills/test-gap-hunter",
+        "./skills/threat-modeler",
         "./skills/tiktok-viral-creator",
         "./skills/ui-taste",
         "./skills/website-security-check",
@@ -200,7 +205,10 @@
         "./skills/domain-modeler",
         "./skills/bus-factor",
         "./skills/website-security-check",
-        "./skills/stack-roast"
+        "./skills/stack-roast",
+        "./skills/threat-modeler",
+        "./skills/api-auth-auditor",
+        "./skills/iac-security-check"
       ]
     },
     {
@@ -235,7 +243,9 @@
         "./skills/domain-modeler",
         "./skills/dead-code-funeral",
         "./skills/copy-paste-detector",
-        "./skills/repo-diet"
+        "./skills/repo-diet",
+        "./skills/code-vuln-hunter",
+        "./skills/package-vetter"
       ]
     },
     {
@@ -293,6 +303,25 @@
         "./skills/resume-rewriter",
         "./skills/resume-hiring-manager",
         "./skills/github-portfolio"
+      ]
+    },
+    {
+      "name": "security-pack",
+      "description": "Catch security problems before they ship: threat models, injectable code with a SARIF CI gate, API auth and IDOR checks, IaC misconfigurations, package vetting before install, leaked secrets, CI workflow and agent-config audits",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/env-secrets-guard",
+        "./skills/gh-actions-auditor",
+        "./skills/prompt-injection-scanner",
+        "./skills/agent-guardrails",
+        "./skills/dependency-doctor",
+        "./skills/website-security-check",
+        "./skills/threat-modeler",
+        "./skills/code-vuln-hunter",
+        "./skills/api-auth-auditor",
+        "./skills/iac-security-check",
+        "./skills/package-vetter"
       ]
     }
   ]
