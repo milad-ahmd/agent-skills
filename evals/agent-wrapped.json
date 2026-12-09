@@ -1,0 +1,15 @@
+{
+  "skill": "agent-wrapped",
+  "should_trigger": [
+    "Make me a Claude Code wrapped for this year",
+    "how many sessions did I run with Claude Code and Codex in 2026, and which tools did the agent use most?",
+    "I want a shareable card of my year with AI coding agents: tokens, prompts, streaks",
+    "how many times did I tell the agent 'still broken' this year? check my Claude Code session logs",
+    "year in review of my AI agent usage: busiest month, models, longest session"
+  ],
+  "should_not_trigger": [
+    "Make me a Spotify Wrapped but for my git commits this year",
+    "Audit my installed agent skills for broken frontmatter and overlapping descriptions",
+    "Cut my AWS bill, the EC2 costs doubled last month"
+  ]
+}
