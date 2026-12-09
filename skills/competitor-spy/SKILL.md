@@ -1,6 +1,6 @@
 ---
 name: competitor-spy
-description: Compares rivals' pricing, social media, ads and customer reviews, with a SWOT. Use when asked for a competitive analysis, to analyze competitors, see which ads rivals run or what they charge, find market gaps, see who else does this, or how to stand out.
+description: Compares rivals' pricing, social media, ads and customer reviews, with a SWOT. Use when asked for a competitive analysis, to analyze competitors, see which ads rivals run or what they charge, find market gaps, see who else does this, or stand out from rival brands.
 ---
 
 # Competitor Spy 🕵️
