@@ -1,0 +1,15 @@
+{
+  "skill": "resume-hiring-manager",
+  "should_trigger": [
+    "Mock interview me for a senior backend role at a fintech startup",
+    "Pretend you're the hiring manager and grill me on my resume",
+    "I have a final-round interview on Friday, can we practise?",
+    "Ask me interview questions one at a time and tell me if I'd get hired",
+    "Rehearse behavioural questions with me using STAR and score each answer"
+  ],
+  "should_not_trigger": [
+    "Audit my resume layout for ATS problems",
+    "Which in-demand skills is my CV missing for machine learning engineer jobs?",
+    "Rewrite my resume bullets with metrics using the XYZ formula"
+  ]
+}

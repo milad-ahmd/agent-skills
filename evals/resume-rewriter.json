@@ -1,0 +1,15 @@
+{
+  "skill": "resume-rewriter",
+  "should_trigger": [
+    "Rewrite my resume bullets using the XYZ formula",
+    "Make these work achievements sound stronger without making stuff up",
+    "Quantify my experience section, every bullet just says 'responsible for'",
+    "Can you punch up the bullets under my last two jobs for a marketing manager role?",
+    "Turn 'helped with the migration to AWS' into something that shows impact"
+  ],
+  "should_not_trigger": [
+    "Why does my CV get rejected by applicant tracking systems?",
+    "What keywords do current job postings for security analysts use that my resume lacks?",
+    "Practise a behavioural interview with me and score my answers"
+  ]
+}

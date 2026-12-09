@@ -1,0 +1,15 @@
+{
+  "skill": "resume-diagnoser",
+  "should_trigger": [
+    "Run an ATS check on my resume, I keep getting auto-rejected",
+    "What's broken in my CV? Applying for senior data analyst roles",
+    "Will applicant tracking systems parse my two-column resume template?",
+    "Audit this resume before I send it out, be brutal",
+    "I've applied to 60 jobs and heard nothing back. Here's my CV, what's wrong with it?"
+  ],
+  "should_not_trigger": [
+    "Which keywords from current backend engineer job posts is my resume missing?",
+    "Rewrite my experience bullets so each one has a metric",
+    "Interview me like a hiring manager for a product manager role and tell me if you'd hire me"
+  ]
+}

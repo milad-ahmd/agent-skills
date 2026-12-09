@@ -1,0 +1,15 @@
+{
+  "skill": "resume-recruiter",
+  "should_trigger": [
+    "Which keywords is my resume missing for DevOps engineer roles?",
+    "What skills are recruiters searching for in 2027 for frontend developers, and do I have them?",
+    "Compare my CV with these three job postings and tell me which terms I don't use",
+    "What tools show up in most data engineer job ads that aren't on my resume?",
+    "Am I missing any in-demand skills for a senior product designer?"
+  ],
+  "should_not_trigger": [
+    "Check my resume for ATS formatting problems like tables and columns",
+    "Turn these duty bullets into achievement bullets with numbers",
+    "Give me a mock interview for a staff engineer position"
+  ]
+}
