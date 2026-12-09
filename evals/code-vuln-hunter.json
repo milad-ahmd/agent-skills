@@ -1,0 +1,15 @@
+{
+  "skill": "code-vuln-hunter",
+  "should_trigger": [
+    "Scan this Flask app for SQL injection and command injection before we merge",
+    "Run a SAST pass over src/ and tell me which findings are actually exploitable",
+    "Is there any eval, pickle.loads or unsafe deserialization of user input in this codebase?",
+    "Add a CI gate that fails the build when someone writes injectable code, and upload SARIF to GitHub code scanning",
+    "Check our C# controllers for SQL injection: FromSqlRaw with string interpolation, and Process.Start fed from request data"
+  ],
+  "should_not_trigger": [
+    "Review PR #91 for bugs, naming and missing tests before I merge",
+    "Check the repo and git history for leaked API keys and a committed .env file",
+    "npm audit reports 14 vulnerable packages, plan the upgrades"
+  ]
+}
