@@ -2,6 +2,26 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-12-09: v5.15 · 11 new skills: wrapped, roasts, tier lists and a job search pack
+**Fun & viral** (each card is anonymous by default)
+- 🤖 **agent-wrapped**: your year with Claude Code and Codex from local session logs. It shows prompts, active hours, streaks, top tools, models, tokens, interruptions, phrases you typed most ("fix it", "why") and an archetype. Sessions nobody typed into (scheduled tasks, loops) are counted apart. On a real year of logs, 1,068 of 1,258 sessions were automated, and counting them would have shown 795 hours instead of 544. No prompt text, paths or project names ever go on the card.
+- 🐚 **shell-wrapped**: your terminal from zsh, bash or fish history. It shows top commands, git subcommands, a typo hall of fame, sudo and `rm -rf` counts, and the hour chart when timestamps exist. Every line is redacted as it's read, and 19 secret shapes are tested: AWS keys, GitHub and OpenAI tokens, JWTs, `KEY=value`, passwords in flags and URLs, and more. The card shows only command names.
+- 🌶️ **stack-roast**: roasts a stack from its manifests (npm, Python, Go, Rust, Ruby, PHP, Dart). It flags libraries doing the same job, deprecated packages (only ones with a cited deprecation notice), mixed lockfiles and `@types` in dependencies. It gives a score with its formula and a card, then says what to remove first. It roasts the stack, never the developer.
+- 🏆 **repo-tier-list**: every public repo of a GitHub user, S to F, as a tier-list image. Each repo is scored on README, license, CI, tests, recent pushes and stars (log-scaled). One tree call per repo, budgeted from the rate-limit header. Repos that weren't checked are scored at the checked repos' rates, and the image footer says how many were checked.
+
+**Security**
+- 🔒 **website-security-check**: grades a site you own, A+ to F. It checks HTTPS and TLS, the certificate's expiry, HSTS, CSP and other headers, cookie flags, security.txt and mixed content. It also checks for exposed `.git`, `.env`, `.DS_Store` and backups: a file counts only with a content signature and a body that differs from a random-path baseline, so a soft 404 doesn't. It sends 25 requests at most, passive only, and asks you to confirm you own the site. Exposed files are reported by size, never their contents. Fixes are given for nginx, Apache, Caddy, Cloudflare, Netlify, Vercel, Express and Next.js.
+
+**Career & job search** (new `job-seeker` pack)
+- 🎯 **job-matcher**: fetches real openings from the official public Greenhouse, Lever and Ashby job-board APIs for companies you name. It ranks them against your resume and lists the gaps per job, with apply, stretch or skip calls and a CSV tracker. It never scrapes LinkedIn or Indeed and never invents jobs or salaries.
+- 📄 **github-to-resume**: an evidence report from your own commits. It shows ownership share, languages, tools you touched, tests and CI you added, and notable commits. It also reads merged PRs to other people's repos. Bullets are written only from that report, and impact numbers it can't know are marked `[ADD NUMBER]`.
+- 🩻 **resume-diagnoser** (`check_resume.py`), 🔎 **resume-recruiter** (`keyword_gap.py`), ✏️ **resume-rewriter** and 🎤 **resume-hiring-manager**: four job-search skills, tidied and published. Two now have scripts: one measures ATS problems, the other ranks keywords from a job posting against your resume. None of them invents experience.
+
+**Also**
+- competitor-spy's description is sharper after an offline trigger-eval regression.
+- `skill-finder`'s index now covers all 82 skills.
+- 1,671 unit tests in total; 65 skills run a script first.
+
 ## 2026-12-08: v5.14 · the creator pack checks its drafts
 Five creator skills now run a script on what the agent wrote, before you film or post it. Each one counts what a model tends to guess.
 - 🎬 **youtube-script-writer · `check_script.py`** reads the spoken words of a draft (the two-column table, or plain text with `[cues]` removed). It reports word count and runtime, plus `slow-open` ("hey guys", "welcome back" in the first 30 seconds), `long-sentence` (over 25 words), `filler`, `unverified` (`[VERIFY]` tags left in) and `undisclosed-sponsor` (a code read out with no disclosure). With `--short`, it also reports `too-long` and `slow-hook`.

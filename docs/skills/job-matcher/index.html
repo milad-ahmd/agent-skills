@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>job-matcher: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Find real open jobs on Greenhouse, Lever and Ashby boards that fit your resume, with gaps per job. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/job-matcher/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="job-matcher: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Find real open jobs on Greenhouse, Lever and Ashby boards that fit your resume, with gaps per job. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/job-matcher/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="job-matcher: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Find real open jobs on Greenhouse, Lever and Ashby boards that fit your resume, with gaps per job. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "job-matcher", "description": "Finds real open jobs that fit a resume on companies' Greenhouse, Lever and Ashby boards, ranked with gaps per job. Use when the user is job hunting, asks which openings or companies to target, or wants live job postings matched to their experience.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/job-matcher", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, job-matcher, Career"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "job-matcher", "item": "https://milad-ahmd.github.io/agent-skills/skills/job-matcher/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Career</a> › job-matcher</p>
+<article><span class="tag">Career</span>
+<h1>🎯 job-matcher</h1><p class="lead">Find real open jobs on Greenhouse, Lever and Ashby boards that fit your resume, with gaps per job. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install job-matcher</h2>
+<pre><code># Claude Code (all 82 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill job-matcher
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- job-matcher</code></pre><p>Included in packs: <code>job-seeker-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Find backend jobs that fit my resume</code></li><li><code>Which of these companies are hiring for my profile</code></li></ul>
+<h2>When it triggers</h2><p>Finds real open jobs that fit a resume on companies&#x27; Greenhouse, Lever and Ashby boards, ranked with gaps per job. Use when the user is job hunting, asks which openings or companies to target, or wants live job postings matched to their experience.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>Job Matcher</h2>
+<p>Real openings from companies&#x27; own job boards, ranked against the user&#x27;s resume, with an honest verdict on each.</p>
+<h3>1. Intake</h3>
+<p>Ask for anything missing:</p>
+<ul><li><strong>Resume</strong> as plain text. If it&#x27;s a PDF or DOCX, convert it first (<code>pdftotext resume.pdf resume.txt</code>, <code>textutil -convert txt resume.docx</code> on macOS, <code>pandoc resume.docx -t plain -o resume.txt</code>, or the pdf/docx skill) and check that the text came through.</li><li><strong>Target role</strong>, including the level if they have one (&quot;senior backend engineer&quot;).</li><li><strong>Location</strong> and whether remote works. Boards write places their own way (&quot;San Francisco, CA&quot;, &quot;London, UK&quot;), often without the country, so pass a comma list of cities as well as the country (<code>--location &quot;Berlin,Munich,Germany&quot;</code>). If few jobs pass the filters (the output says how many), re-run without <code>--location</code> and read the locations.</li><li><strong>Target companies.</strong> Build the list with the user, as <code>ats:slug</code> entries:</li><li>Open each company&#x27;s careers page. The job links reveal the board: <code>boards.greenhouse.io/&lt;slug&gt;</code> or <code>job-boards.greenhouse.io/&lt;slug&gt;</code> → <code>greenhouse:&lt;slug&gt;</code>, <code>jobs.lever.co/&lt;slug&gt;</code> → <code>lever:&lt;slug&gt;</code>, <code>jobs.ashbyhq.com/&lt;slug&gt;</code> → <code>ashby:&lt;slug&gt;</code>.</li><li>Companies on other systems (Workday, SmartRecruiters, iCIMS, their own site) can&#x27;t be fetched. Tell the user, and give them the careers URL to check by hand.</li><li>Never scrape LinkedIn, Indeed, Glassdoor or other job sites. Their terms forbid it. If the user brings a posting from one of those, work from the text they paste.</li></ul>
+<p>Save the list to <code>companies.txt</code>, one entry per line, so the user can edit it.</p>
+<h3>2. Run</h3>
+<pre><code>python3 scripts/find_jobs.py --resume resume.txt --role &quot;backend engineer&quot; \
+  --companies companies.txt --location Berlin --remote --top 15</code></pre>
+<p>Add <code>--json</code> for structured output, <code>--md</code> for a table, or <code>--csv &gt; jobs.csv</code> for a tracker sheet. The CSV comes with empty <code>status</code>, <code>applied_on</code> and <code>notes</code> columns. The script reads only the official public job-board APIs, sends one request at a time, and caches each board for 1 hour (<code>--cache DIR</code>). A wrong slug prints <code>not found (404)</code> and the run carries on. Exit 2 means bad input or no board answered.</p>
+<p>How it scores: title match to the role, the share of the job&#x27;s listed skills the resume covers, location/remote fit, and seniority distance. The weights are a heuristic, set in <code>WEIGHTS</code> at the top of the script. Jobs with no word in common with the role, or in the wrong location, are dropped. It can&#x27;t tell required skills from nice-to-haves, and it only knows the skills in its vocabulary. The full notes are in the script&#x27;s docstring and in [references/sources.md](references/sources.md).</p>
+<h3>3. The top 5</h3>
+<p>Before judging, open each posting (the URL) and read it. The score is only a starting point. For each job:</p>
+<ul><li><strong>Why it fits</strong>: 2–3 specific overlaps between the resume and the posting.</li><li><strong>The gaps</strong>: which missing skills are must-haves and which are nice-to-haves (read the posting to tell), plus any requirement the script can&#x27;t see: years, degree, visa, language, clearance.</li><li><strong>Verdict</strong>: 🟢 <strong>Apply</strong> (meets nearly all must-haves), 🟡 <strong>Stretch</strong> (one or two real gaps, worth a shot with a strong note), or 🔴 <strong>Skip</strong> (a hard requirement is missing, or the level is wrong). Give one line of reasoning.</li></ul>
+<h3>4. Tailor (offer, don&#x27;t push)</h3>
+<p>For each job the user picks, offer 3–5 resume bullets that put the relevant experience first. <strong>Use only facts already in the resume.</strong> Reorder, reword and surface them, but never add a skill, number, employer or project that isn&#x27;t there. If a gap is real, say so. Suggest how to close it (a small project, a course, a cover-letter line), rather than hiding it.</p>
+<h3>5. Track</h3>
+<p>Offer to save the shortlist with <code>--csv &gt; jobs-YYYY-MM-DD.csv</code>, so the user can paste it into a sheet and fill in status as they apply. On a later run, write to a <strong>new dated file</strong>, never over the old one, which may hold the user&#x27;s status and notes. Then compare the URLs, so new postings stand out.</p>
+<h3>Do not</h3>
+<ul><li>Never invent jobs, companies, salaries or dates. Show a salary only when the API returned it. Greenhouse&#x27;s list endpoint has no pay data, so say &quot;not listed&quot; and leave it there.</li><li>Never scrape sites against their terms, log in anywhere, or bypass a board&#x27;s limits.</li><li>Never apply, send an email, or submit anything for the user. They apply themselves.</li><li>Never claim a fit score predicts hiring. It&#x27;s a keyword heuristic.</li></ul></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/job-matcher">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../github-to-resume/"><h3>📄 github-to-resume</h3><p>Turn your real git history and GitHub activity into resume bullets backed by evidence</p></a><a class="card" href="../resume-diagnoser/"><h3>🩻 resume-diagnoser</h3><p>Audit a resume for ATS parsing and recruiter-screen problems, with a script that measures them</p></a><a class="card" href="../resume-hiring-manager/"><h3>🎤 resume-hiring-manager</h3><p>A mock interview with a hiring manager built from your resume, scored, with a hire or no-hire verdict</p></a><a class="card" href="../resume-recruiter/"><h3>🔎 resume-recruiter</h3><p>Find the keywords and skills your resume lacks for a target role, from real job postings</p></a><a class="card" href="../resume-rewriter/"><h3>✏️ resume-rewriter</h3><p>Rewrite resume bullets in XYZ form without inventing facts, asking you for the missing numbers</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-09</div></footer>
+</body></html>

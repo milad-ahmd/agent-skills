@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>resume-diagnoser: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Audit a resume for ATS parsing and recruiter-screen problems, with a script that measures them. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/resume-diagnoser/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="resume-diagnoser: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Audit a resume for ATS parsing and recruiter-screen problems, with a script that measures them. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/resume-diagnoser/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="resume-diagnoser: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Audit a resume for ATS parsing and recruiter-screen problems, with a script that measures them. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "resume-diagnoser", "description": "Audits a resume for ATS parsing and recruiter-screen problems (layout, headings, dates, weak lines, missing signals) and ranks the fixes. Use when the user asks what is wrong or broken in their CV, why it gets auto-rejected, or for an ATS check.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/resume-diagnoser", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, resume-diagnoser, Career"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "resume-diagnoser", "item": "https://milad-ahmd.github.io/agent-skills/skills/resume-diagnoser/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Career</a> › resume-diagnoser</p>
+<article><span class="tag">Career</span>
+<h1>🩻 resume-diagnoser</h1><p class="lead">Audit a resume for ATS parsing and recruiter-screen problems, with a script that measures them. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install resume-diagnoser</h2>
+<pre><code># Claude Code (all 82 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill resume-diagnoser
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- resume-diagnoser</code></pre><p>Included in packs: <code>job-seeker-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Why is my resume getting rejected</code></li><li><code>Check my resume for ATS problems</code></li></ul>
+<h2>When it triggers</h2><p>Audits a resume for ATS parsing and recruiter-screen problems (layout, headings, dates, weak lines, missing signals) and ranks the fixes. Use when the user asks what is wrong or broken in their CV, why it gets auto-rejected, or for an ATS check.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>Resume Diagnoser</h2>
+<p>Find what stops a resume from getting through ATS parsing and a recruiter&#x27;s first scan, then rank the fixes by impact.</p>
+<h3>1. Collect the inputs</h3>
+<p>Ask only for what is missing, one question at a time:</p>
+<ol><li>Target role</li><li>Industry</li><li>Seniority: junior, mid, senior or lead</li><li>The resume as text: pasted, or a <code>.md</code> or <code>.txt</code> file. If the user has only a PDF or DOCX, ask them to copy all the text out of it. If the copied text comes out jumbled or in the wrong order, that is already a finding: an ATS extracts the text in much the same way.</li></ol>
+<p>Do not start the diagnosis without the resume and the target role.</p>
+<p>Other jobs belong to the sibling skills. To find keywords the market wants and the resume lacks, use <code>resume-recruiter</code>. To rewrite the experience bullets, use <code>resume-rewriter</code>. For interview practice, use <code>resume-hiring-manager</code>.</p>
+<h3>2. Run the checker</h3>
+<p>Save the resume text to a file and run:</p>
+<pre><code>python3 scripts/check_resume.py resume.md
+python3 scripts/check_resume.py resume.md --json
+python3 scripts/check_resume.py resume.md --max-pages 1          # junior roles: aim for one page
+python3 scripts/check_resume.py resume.md --max-bullet-words 25  # a stricter bullet limit</code></pre>
+<p>It reports the word count and an estimated page count, plus these findings:</p>
+<table><thead><tr><th>Finding</th><th>What it means</th></tr></thead><tbody><tr><td><code>missing-section</code></td><td>no Experience, Education or Skills heading that an ATS will recognise</td></tr><tr><td><code>nonstandard-heading</code></td><td>a heading such as &quot;My Journey&quot; that an ATS may not map to a section</td></tr><tr><td><code>no-email</code>, <code>no-phone</code></td><td>no email address or phone number found (it never prints the values)</td></tr><tr><td><code>mixed-date-formats</code></td><td>more than one date style, such as &quot;Jan 2021&quot; next to &quot;03/2022&quot;</td></tr><tr><td><code>unclear-date</code></td><td>dates like &quot;Summer 2019&quot; or &quot;&#x27;19&quot; that parsers often misread</td></tr><tr><td><code>date-order</code></td><td>a date range that ends before it starts</td></tr><tr><td><code>few-numbers</code></td><td>under half of the bullets contain a number</td></tr><tr><td><code>long-bullet</code></td><td>a bullet over 30 words</td></tr><tr><td><code>first-person</code></td><td>&quot;I&quot;, &quot;me&quot; or &quot;my&quot; in the text</td></tr><tr><td><code>table</code>, <code>columns</code>, <code>image</code>, <code>symbols</code></td><td>Markdown tables, column layouts, images and icon characters that parse badly</td></tr><tr><td><code>too-long</code></td><td>estimated length over 2 pages</td></tr></tbody></table>
+<p>Every threshold is a heuristic; see [references/sources.md](references/sources.md). Exit code <code>0</code>, or <code>2</code> when the file has no text. The script reads plain text only. It cannot see headers, footers, text boxes, fonts or the file type, so ask the user about those.</p>
+<h3>3. ATS-killers</h3>
+<p>List the formatting and parsing risks that could get the resume rejected automatically or buried. Start with what the checker found, then cover what it cannot see:</p>
+<ul><li>tables, columns and text boxes</li><li>contact details placed in a header or footer</li><li>graphics, icons, skill bars and photos</li><li>unusual fonts, or text rendered as an image</li><li>date formats</li><li>file type: PDFs exported from design tools and scanned PDFs often fail; a plain DOCX or text-based PDF is safer</li><li>section names an ATS may not recognise</li><li>keywords that appear only in a sidebar or skills graphic</li></ul>
+<p>Describe each one as a risk, not a certainty. ATS products parse documents differently.</p>
+<h3>4. Section-by-section diagnosis</h3>
+<p>Diagnose each section that is present: Summary, Experience, Skills, Education, and Projects, Certifications or Awards if they exist. For each section:</p>
+<ul><li>quote the weakest sentence or bullet, exactly as written</li><li>explain why it fails ATS scoring or a recruiter&#x27;s scan (vague, no result, no scope, a duty instead of an outcome, buried keyword)</li><li>say what the line should do instead</li></ul>
+<h3>5. Missing signals</h3>
+<p>List the signals a hiring manager for this role and seniority expects but the resume does not show: technical depth, domain knowledge, impact, scope, leadership, tools, metrics and business results. Name the signal, not a made-up achievement. &quot;No sign of owning a production system end to end&quot; is a signal; &quot;Add: reduced outages by 40%&quot; is an invented fact.</p>
+<h3>6. Top 5 fixes, ranked by impact</h3>
+<p>For each fix: what to change, why it matters, and exactly how to change it. Include at least one before-and-after bullet built from the user&#x27;s own text. When the &quot;after&quot; needs a number the user has not given, write <code>[metric?]</code> and ask for it.</p>
+<p>Output, in this order: the checker summary, ATS-killers, the section diagnosis, missing signals, the top 5 fixes.</p>
+<h3>Do not</h3>
+<ul><li>Do not invent experience, employers, tools, metrics or credentials.</li><li>Do not soften a weak line until it means nothing. Be direct about the text, never about the person.</li><li>Do not rewrite the whole resume here. Offer <code>resume-rewriter</code> for that.</li><li>Do not claim that a named ATS will reject the file. Say what the risk is and why.</li><li>Do not repeat the user&#x27;s contact details or other personal data back in the report.</li></ul></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/resume-diagnoser">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../github-to-resume/"><h3>📄 github-to-resume</h3><p>Turn your real git history and GitHub activity into resume bullets backed by evidence</p></a><a class="card" href="../job-matcher/"><h3>🎯 job-matcher</h3><p>Find real open jobs on Greenhouse, Lever and Ashby boards that fit your resume, with gaps per job</p></a><a class="card" href="../resume-hiring-manager/"><h3>🎤 resume-hiring-manager</h3><p>A mock interview with a hiring manager built from your resume, scored, with a hire or no-hire verdict</p></a><a class="card" href="../resume-recruiter/"><h3>🔎 resume-recruiter</h3><p>Find the keywords and skills your resume lacks for a target role, from real job postings</p></a><a class="card" href="../resume-rewriter/"><h3>✏️ resume-rewriter</h3><p>Rewrite resume bullets in XYZ form without inventing facts, asking you for the missing numbers</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-09</div></footer>
+</body></html>
