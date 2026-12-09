@@ -1,0 +1,15 @@
+{
+  "skill": "threat-modeler",
+  "should_trigger": [
+    "Threat model our new patient export feature before it ships",
+    "Do a STRIDE analysis of this service",
+    "Map the attack surface of this repo and draw a data-flow diagram with trust boundaries",
+    "We're adding file uploads and webhooks. What could an attacker do, and what tests should we write?",
+    "Security design review for the payments API before launch"
+  ],
+  "should_not_trigger": [
+    "Grill me on my plan for the refunds feature and write a spec",
+    "I think I committed my .env file. Check for leaked keys",
+    "Which module should I refactor first? The dependencies are a mess"
+  ]
+}
