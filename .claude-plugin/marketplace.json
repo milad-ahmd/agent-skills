@@ -5,13 +5,13 @@
     "email": "miladahmadi803@gmail.com"
   },
   "metadata": {
-    "description": "82 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
-    "version": "5.15.0"
+    "description": "86 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
+    "version": "5.16.0"
   },
   "plugins": [
     {
       "name": "all-skills",
-      "description": "All 82 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
+      "description": "All 86 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
       "source": "./",
       "strict": false,
       "skills": [
@@ -20,6 +20,7 @@
         "./skills/agent-guardrails",
         "./skills/agent-memory-keeper",
         "./skills/agent-wrapped",
+        "./skills/ai-code-census",
         "./skills/ai-slop-detector",
         "./skills/api-to-sdk",
         "./skills/app-store-optimizer",
@@ -28,6 +29,7 @@
         "./skills/bug-detective",
         "./skills/bus-factor",
         "./skills/changelog-from-git",
+        "./skills/code-rings",
         "./skills/codebase-explainer",
         "./skills/codebase-time-machine",
         "./skills/codebase-valuation",
@@ -41,6 +43,7 @@
         "./skills/demo-recorder",
         "./skills/dependency-doctor",
         "./skills/dependency-weigh-in",
+        "./skills/dev-personality",
         "./skills/dev-wrapped",
         "./skills/dockerize-anything",
         "./skills/domain-modeler",
@@ -60,6 +63,7 @@
         "./skills/landing-page-roaster",
         "./skills/launch-post-writer",
         "./skills/meeting-notes-to-tickets",
+        "./skills/meeting-wrapped",
         "./skills/merge-conflict-resolver",
         "./skills/migration-wizard",
         "./skills/name-checker",
@@ -269,7 +273,11 @@
         "./skills/agent-wrapped",
         "./skills/shell-wrapped",
         "./skills/stack-roast",
-        "./skills/repo-tier-list"
+        "./skills/repo-tier-list",
+        "./skills/ai-code-census",
+        "./skills/code-rings",
+        "./skills/dev-personality",
+        "./skills/meeting-wrapped"
       ]
     },
     {

@@ -80,3 +80,7 @@ resume-diagnoser	🩻	Audit a resume for ATS parsing and recruiter-screen proble
 resume-recruiter	🔎	Find the keywords and skills your resume lacks for a target role, from real job postings	Career	What keywords is my resume missing for this job|Compare my resume with this job description
 resume-rewriter	✏️	Rewrite resume bullets in XYZ form without inventing facts, asking you for the missing numbers	Career	Rewrite my experience bullets|Make my resume bullets show impact
 resume-hiring-manager	🎤	A mock interview with a hiring manager built from your resume, scored, with a hire or no-hire verdict	Career	Interview me for this role|Run a mock interview based on my resume
+ai-code-census	🧬	How much of a repo came from disclosed AI coding agents, from git trailers and blame, as a card	Fun & Viral	How much of this repo was written with AI|What share of our code is AI-assisted
+code-rings	🌳	Your codebase as tree rings: how old the surviving code is, by year, as an image to post	Fun & Viral	How old is this codebase|Draw this repo as tree rings
+dev-personality	🧠	Your 4-letter coding-style type from your real code and commits, with a shareable card	Fun & Viral	What kind of developer am I|Give me my dev personality type
+meeting-wrapped	📅	Your year in meetings from a calendar export: hours, sync costs, focus time left, as a card	Fun & Viral	Wrap up my year in meetings|How much time did I spend in meetings this year

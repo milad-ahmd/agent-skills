@@ -1,6 +1,6 @@
 {
  "source": "milad-ahmd/agent-skills",
- "count": 82,
+ "count": 86,
  "skills": [
   {
    "name": "a11y-fixer",
@@ -55,6 +55,17 @@
    "examples": [
     "Make me a Wrapped for my Claude Code year",
     "How many hours did I spend with coding agents this year"
+   ]
+  },
+  {
+   "name": "ai-code-census",
+   "emoji": "🧬",
+   "tagline": "How much of a repo came from disclosed AI coding agents, from git trailers and blame, as a card",
+   "category": "Fun & Viral",
+   "description": "Measures how much of a repo came from disclosed AI coding agents (Co-authored-by trailers, Copilot, Devin or Claude bot commits) via git blame, with a shareable card. Use when asked what share of the code is AI-assisted or AI-generated.",
+   "examples": [
+    "How much of this repo was written with AI",
+    "What share of our code is AI-assisted"
    ]
   },
   {
@@ -143,6 +154,17 @@
    "examples": [
     "Write release notes since the last tag",
     "Draft the GitHub release for v2.0"
+   ]
+  },
+  {
+   "name": "code-rings",
+   "emoji": "🌳",
+   "tagline": "Your codebase as tree rings: how old the surviving code is, by year, as an image to post",
+   "category": "Fun & Viral",
+   "description": "Draws a repo as tree rings, one ring per year of code still alive at HEAD, each as thick as its share of lines by last-touched date, in an SVG image to post. Use when asked how old a codebase is, how much is legacy, or for a code age chart.",
+   "examples": [
+    "How old is this codebase",
+    "Draw this repo as tree rings"
    ]
   },
   {
@@ -286,6 +308,17 @@
    "examples": [
     "How heavy is my node_modules?",
     "Why is my venv 3 GB and what can I drop?"
+   ]
+  },
+  {
+   "name": "dev-personality",
+   "emoji": "🧠",
+   "tagline": "Your 4-letter coding-style type from your real code and commits, with a shareable card",
+   "category": "Fun & Viral",
+   "description": "Gives a developer a 4-letter coding-style type (Tidy/Chaotic, Documenter/Silent, Guarded/Wild, Early/Night) computed from their code and git history, with a shareable card. Use when asked what kind of coder they are or for a dev personality type.",
+   "examples": [
+    "What kind of developer am I",
+    "Give me my dev personality type"
    ]
   },
   {
@@ -495,6 +528,17 @@
    "examples": [
     "Turn these meeting notes into GitHub issues",
     "Create tickets from this transcript"
+   ]
+  },
+  {
+   "name": "meeting-wrapped",
+   "emoji": "📅",
+   "tagline": "Your year in meetings from a calendar export: hours, sync costs, focus time left, as a card",
+   "category": "Fun & Viral",
+   "description": "Recaps a year of .ics calendar exports: hours in meetings, share of the work week, what recurring syncs cost, focus time left, an archetype and a shareable card. Use when someone wants their calendar recapped, time lost to calls, or sync cost.",
+   "examples": [
+    "Wrap up my year in meetings",
+    "How much time did I spend in meetings this year"
    ]
   },
   {
