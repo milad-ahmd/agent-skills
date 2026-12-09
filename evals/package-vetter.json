@@ -1,0 +1,15 @@
+{
+  "skill": "package-vetter",
+  "should_trigger": [
+    "Claude told me to pip install reqeusts-toolbelt-plus, is that even a real package?",
+    "Before I npm install this left-padder thing, check it isn't a typosquat or malware",
+    "Is it safe to add colorama-utils to our requirements? Never heard of it",
+    "This PR adds five new npm packages. Check none of them are typosquats or published last week",
+    "Does this package run a postinstall script? I want to know before installing it"
+  ],
+  "should_not_trigger": [
+    "npm audit shows 23 vulnerabilities in our dependencies, sort it out",
+    "Why is node_modules 2 GB on disk? Which package is the heaviest?",
+    "Roast our tech stack, we have three date libraries"
+  ]
+}
