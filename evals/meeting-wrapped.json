@@ -1,0 +1,15 @@
+{
+  "skill": "meeting-wrapped",
+  "should_trigger": [
+    "Make me a calendar wrapped from my Google Calendar export",
+    "How many hours did I spend in meetings this year? I exported my calendar as an .ics file",
+    "what did our weekly sync actually cost us in 2026? 8 people, about 90 an hour each",
+    "I want a LinkedIn-ready card of my year in meetings, like spotify wrapped but for my calendar",
+    "am I in back-to-back calls all day? check my outlook calendar export and tell me how much focus time I had left"
+  ],
+  "should_not_trigger": [
+    "Here are my notes from today's standup, turn the action items into Linear tickets",
+    "Make me a Spotify Wrapped but for my code this year",
+    "Build me a 30-day posting schedule for LinkedIn and Instagram"
+  ]
+}
