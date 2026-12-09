@@ -1,0 +1,15 @@
+{
+  "skill": "website-security-check",
+  "should_trigger": [
+    "Check the security headers on my site https://mysite.dev and grade it",
+    "Is my website's HTTPS and SSL certificate set up right? I own example.org",
+    "Give my personal site a security grade with HSTS and CSP fixes for nginx",
+    "Does my web server expose the .git folder or leak its version in headers?",
+    "Make a shareable security grade card for the website I run"
+  ],
+  "should_not_trigger": [
+    "I committed my .env file with API keys, help me clean it up",
+    "Roast my landing page and tell me why it isn't converting",
+    "Harden the permissions in our GitHub Actions workflows"
+  ]
+}
