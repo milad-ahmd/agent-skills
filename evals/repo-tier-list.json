@@ -1,0 +1,15 @@
+{
+  "skill": "repo-tier-list",
+  "should_trigger": [
+    "Make a tier list of my GitHub repos, username ada-dev",
+    "Rank all my repositories from S tier to F tier",
+    "Which of my projects are S tier and which are F tier? github.com/jdoe",
+    "tier list image of every repo in our org, I want to post it",
+    "Put my repos in tiers and tell me how to move the weak ones up"
+  ],
+  "should_not_trigger": [
+    "Roast my GitHub profile and give me a score",
+    "Build me a portfolio website from my GitHub repos",
+    "Make a social preview image for this repository"
+  ]
+}
