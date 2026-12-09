@@ -1,0 +1,15 @@
+{
+  "skill": "api-auth-auditor",
+  "should_trigger": [
+    "Which of our API endpoints can be called without logging in? I want the full list before we ship.",
+    "Someone forgot @UseGuards on a delete route last sprint. Check every NestJS controller for endpoints missing a guard or a roles check.",
+    "Can user A fetch user B's invoices just by changing the id in /invoices/:id? Look for IDOR across the whole backend.",
+    "Our ASP.NET Core API uses a custom HasPermission attribute. Find actions that only have [Authorize] and no permission, and any that are anonymous.",
+    "Do the login, signup, password reset and OTP endpoints have rate limiting? Give me a route inventory showing who can call what."
+  ],
+  "should_not_trigger": [
+    "Generate a typed TypeScript client from our OpenAPI spec so the frontend stops hand-writing fetch calls.",
+    "Grade the security headers and SSL certificate on https://example.com and tell me what nginx config to add.",
+    "Audit our GitHub Actions workflows for pull_request_target and unpinned third-party actions."
+  ]
+}
