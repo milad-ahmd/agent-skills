@@ -1,0 +1,15 @@
+{
+  "skill": "dev-personality",
+  "should_trigger": [
+    "What kind of coder am I? Give me a dev personality type from my repos in ~/code",
+    "Make me a 4-letter developer type card based on my coding style",
+    "Am I a tidy or chaotic programmer? Check my code and tell me my type",
+    "personality test for developers but computed from my git history, do I write tests and comments?",
+    "I want a shareable coding-style type for LinkedIn: documenter or silent, guarded or wild"
+  ],
+  "should_not_trigger": [
+    "Make me a Spotify Wrapped of my year in code with streaks and busiest month",
+    "Roast our commit messages, how many say wip?",
+    "Set up Prettier and ESLint so our code style is consistent"
+  ]
+}
