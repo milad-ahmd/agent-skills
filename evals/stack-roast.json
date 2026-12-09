@@ -1,0 +1,15 @@
+{
+  "skill": "stack-roast",
+  "should_trigger": [
+    "roast our tech stack",
+    "we somehow have moment, dayjs AND date-fns in package.json, roast this and tell me which one to keep",
+    "Is our frontend using too many libraries for the same thing? redux, zustand and jotai are all in there",
+    "give me a brutally honest score of the frameworks and libraries this monorepo picked, something I can post on LinkedIn",
+    "which redundant library should we consolidate first, and how painful is the migration?"
+  ],
+  "should_not_trigger": [
+    "npm audit shows 23 vulnerabilities and half our packages are outdated, sort it out",
+    "how big is our node_modules? make a meme card with the heaviest packages",
+    "roast our commit messages, how many wip commits do we have"
+  ]
+}
