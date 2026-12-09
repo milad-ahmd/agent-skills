@@ -1,0 +1,15 @@
+{
+  "skill": "iac-security-check",
+  "should_trigger": [
+    "Audit our Terraform before we apply it: anything public, unencrypted or open to 0.0.0.0/0?",
+    "Check these Kubernetes manifests for security issues, like containers running as root or privileged pods.",
+    "is my docker-compose safe to deploy? postgres and redis are in there and I think the socket is mounted",
+    "We have a Helm chart and a few k8s yamls in deploy/. Harden them before the security review next week.",
+    "Scan the infra folder for misconfigurations: S3 buckets, security groups, IAM wildcards, RDS exposure."
+  ],
+  "should_not_trigger": [
+    "Containerize this Flask app: write a Dockerfile and a compose file with Postgres and make the image small.",
+    "Pin all the actions in our GitHub workflows to commit SHAs and lock down the token permissions.",
+    "Our AWS bill doubled last month. Look at the Terraform and the cost export and find what to cut."
+  ]
+}
