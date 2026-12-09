@@ -1,0 +1,15 @@
+{
+  "skill": "job-matcher",
+  "should_trigger": [
+    "I'm job hunting, find open backend roles at Stripe, Linear and Spotify that fit my resume",
+    "Which of these companies' openings should I apply to with my CV?",
+    "Here's my resume, match me to live job postings for senior data engineer in Berlin or remote",
+    "find me jobs",
+    "I want to switch companies. What's actually hiring right now that fits my experience, and what am I missing for each?"
+  ],
+  "should_not_trigger": [
+    "Is my idea for a job-board startup worth building?",
+    "Rewrite my resume bullets so they're stronger and quantified",
+    "Check my resume for ATS problems before I send it out"
+  ]
+}
