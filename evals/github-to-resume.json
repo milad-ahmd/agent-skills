@@ -1,0 +1,15 @@
+{
+  "skill": "github-to-resume",
+  "should_trigger": [
+    "Turn my git history into resume bullets with real numbers, my repos are in ~/code",
+    "I'm applying for backend jobs. Look at what I actually committed and write experience bullets in the XYZ format",
+    "What skills can I honestly claim on my resume? Check my commits and tell me what the evidence supports",
+    "write resume bullets from the projects I shipped, using my commits as evidence, don't make up metrics",
+    "I contributed to a few open source projects and have side projects on GitHub (user ada-dev), help me put them on my CV as achievement bullets"
+  ],
+  "should_not_trigger": [
+    "Make me a portfolio website from my GitHub, username ada-dev",
+    "Make me a Spotify Wrapped but for my code this year",
+    "Roast my GitHub profile and give me a score"
+  ]
+}
