@@ -1,0 +1,15 @@
+{
+  "skill": "code-rings",
+  "should_trigger": [
+    "How old is the code in this repo? I want to know how much of it is legacy",
+    "draw my codebase like tree rings, one ring per year",
+    "what percentage of our lines haven't been touched in over 5 years? make it a chart I can post",
+    "Show me the age distribution of the surviving code in ~/work/billing as an image",
+    "is most of our monolith ancient? make me a picture of its age like the rings of a tree trunk"
+  ],
+  "should_not_trigger": [
+    "Tell me the story of this repo from the first commit, like a documentary",
+    "Make me a Spotify Wrapped but for my code this year",
+    "List every TODO and FIXME in the repo and how old each one is"
+  ]
+}
