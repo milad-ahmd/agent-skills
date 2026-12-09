@@ -5,13 +5,13 @@
     "email": "miladahmadi803@gmail.com"
   },
   "metadata": {
-    "description": "71 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
-    "version": "5.14.0"
+    "description": "82 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
+    "version": "5.15.0"
   },
   "plugins": [
     {
       "name": "all-skills",
-      "description": "All 71 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media and fun skills",
+      "description": "All 82 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
       "source": "./",
       "strict": false,
       "skills": [
@@ -19,6 +19,7 @@
         "./skills/ad-copy-generator",
         "./skills/agent-guardrails",
         "./skills/agent-memory-keeper",
+        "./skills/agent-wrapped",
         "./skills/ai-slop-detector",
         "./skills/api-to-sdk",
         "./skills/app-store-optimizer",
@@ -49,11 +50,13 @@
         "./skills/env-secrets-guard",
         "./skills/gh-actions-auditor",
         "./skills/github-portfolio",
+        "./skills/github-to-resume",
         "./skills/hook-generator",
         "./skills/incident-commander",
         "./skills/influencer-outreach",
         "./skills/instagram-growth-manager",
         "./skills/issue-triage",
+        "./skills/job-matcher",
         "./skills/landing-page-roaster",
         "./skills/launch-post-writer",
         "./skills/meeting-notes-to-tickets",
@@ -67,9 +70,15 @@
         "./skills/readme-glow-up",
         "./skills/repo-card",
         "./skills/repo-diet",
+        "./skills/repo-tier-list",
+        "./skills/resume-diagnoser",
+        "./skills/resume-hiring-manager",
+        "./skills/resume-recruiter",
+        "./skills/resume-rewriter",
         "./skills/roast-my-github",
         "./skills/screenshot-to-component",
         "./skills/seo-blog-writer",
+        "./skills/shell-wrapped",
         "./skills/skill-creator-pro",
         "./skills/skill-finder",
         "./skills/skills-doctor",
@@ -77,6 +86,7 @@
         "./skills/social-media-calendar",
         "./skills/social-media-manager",
         "./skills/sql-optimizer",
+        "./skills/stack-roast",
         "./skills/startup-idea-validator",
         "./skills/tdd-loop",
         "./skills/tech-debt-receipt",
@@ -84,6 +94,7 @@
         "./skills/test-gap-hunter",
         "./skills/tiktok-viral-creator",
         "./skills/ui-taste",
+        "./skills/website-security-check",
         "./skills/youtube-script-writer",
         "./skills/youtube-seo-optimizer"
       ]
@@ -107,7 +118,8 @@
         "./skills/ui-taste",
         "./skills/name-checker",
         "./skills/github-portfolio",
-        "./skills/repo-card"
+        "./skills/repo-card",
+        "./skills/website-security-check"
       ]
     },
     {
@@ -182,7 +194,9 @@
         "./skills/agent-guardrails",
         "./skills/issue-triage",
         "./skills/domain-modeler",
-        "./skills/bus-factor"
+        "./skills/bus-factor",
+        "./skills/website-security-check",
+        "./skills/stack-roast"
       ]
     },
     {
@@ -251,7 +265,26 @@
         "./skills/dead-code-funeral",
         "./skills/repo-diet",
         "./skills/copy-paste-detector",
-        "./skills/codebase-valuation"
+        "./skills/codebase-valuation",
+        "./skills/agent-wrapped",
+        "./skills/shell-wrapped",
+        "./skills/stack-roast",
+        "./skills/repo-tier-list"
+      ]
+    },
+    {
+      "name": "job-seeker-pack",
+      "description": "Job search with real data: match open jobs to your resume, resume bullets from your git history, an ATS resume audit, keyword gaps, XYZ bullet rewrites and a mock hiring-manager interview",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/job-matcher",
+        "./skills/github-to-resume",
+        "./skills/resume-diagnoser",
+        "./skills/resume-recruiter",
+        "./skills/resume-rewriter",
+        "./skills/resume-hiring-manager",
+        "./skills/github-portfolio"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
  "source": "milad-ahmd/agent-skills",
- "count": 71,
+ "count": 82,
  "skills": [
   {
    "name": "a11y-fixer",
@@ -44,6 +44,17 @@
    "examples": [
     "Remember that we use pnpm, not npm",
     "Write a handoff, I'm running out of context"
+   ]
+  },
+  {
+   "name": "agent-wrapped",
+   "emoji": "🤖",
+   "tagline": "Your year with AI coding agents from local Claude Code and Codex logs, as a shareable card",
+   "category": "Fun & Viral",
+   "description": "Turns Claude Code and Codex session logs into a Wrapped-style card of work with AI agents: prompts, tools, tokens, models. Use when someone wants a Claude Code wrapped, their year with AI coding agents, or Codex usage stats.",
+   "examples": [
+    "Make me a Wrapped for my Claude Code year",
+    "How many hours did I spend with coding agents this year"
    ]
   },
   {
@@ -95,7 +106,7 @@
    "emoji": "🎨",
    "tagline": "A brand voice, positioning and personas guide, then rewrites copy on-brand",
    "category": "Marketing",
-   "description": "Creates a brand voice guide (positioning, personas, tone, do and don't words) from existing copy, then rewrites content on-brand. Use when asked to define a brand voice or tone, messaging, positioning or personas, or make copy sound like us.",
+   "description": "Creates a brand voice guide (positioning, personas, tone, do and don't words) from existing copy, then rewrites content on-brand. Use when asked to define a brand voice or tone, messaging, positioning or personas, or make copy, ads, emails and replies sound like one brand.",
    "examples": [
     "Create a brand voice guide from our website",
     "Make this post sound like our brand"
@@ -194,7 +205,7 @@
    "emoji": "🕵️",
    "tagline": "Competitor analysis of pricing, messaging, socials, ads and reviews, with a SWOT and opportunities",
    "category": "Marketing",
-   "description": "Compares rivals' pricing, social media, ads and customer reviews, with a SWOT. Use when asked for a competitive analysis, to analyze competitors, see which ads rivals run or what they charge, find market gaps, or compare a brand with others.",
+   "description": "Compares rivals' pricing, social media, ads and customer reviews, with a SWOT. Use when asked for a competitive analysis, to analyze competitors, see which ads rivals run or what they charge, find market gaps, see who else does this, or stand out from rival brands.",
    "examples": [
     "Analyze my top 3 competitors",
     "Find gaps in our competitors' marketing"
@@ -377,6 +388,17 @@
    ]
   },
   {
+   "name": "github-to-resume",
+   "emoji": "📄",
+   "tagline": "Turn your real git history and GitHub activity into resume bullets backed by evidence",
+   "category": "Career",
+   "description": "Turns the user's git commits and public GitHub activity into resume bullets backed by evidence (XYZ form, real counts), a skills list ranked by proof and a one-line summary. Use when mining their repos or commit history for experience bullets.",
+   "examples": [
+    "Write resume bullets from my GitHub",
+    "What did I actually build this year, for my CV"
+   ]
+  },
+  {
    "name": "hook-generator",
    "emoji": "🪝",
    "tagline": "Scroll-stopping hooks for videos, posts, emails and ads, scored and ranked",
@@ -429,6 +451,17 @@
    "examples": [
     "Triage the open issues on our repo",
     "Which bug reports are missing a version or steps to reproduce?"
+   ]
+  },
+  {
+   "name": "job-matcher",
+   "emoji": "🎯",
+   "tagline": "Find real open jobs on Greenhouse, Lever and Ashby boards that fit your resume, with gaps per job",
+   "category": "Career",
+   "description": "Finds real open jobs that fit a resume on companies' Greenhouse, Lever and Ashby boards, ranked with gaps per job. Use when the user is job hunting, asks which openings or companies to target, or wants live job postings matched to their experience.",
+   "examples": [
+    "Find backend jobs that fit my resume",
+    "Which of these companies are hiring for my profile"
    ]
   },
   {
@@ -575,6 +608,61 @@
    ]
   },
   {
+   "name": "repo-tier-list",
+   "emoji": "🏆",
+   "tagline": "Rank every public repo of a GitHub user S to F as a tier-list image, with the cheapest moves up",
+   "category": "Fun & Viral",
+   "description": "Ranks every public repo of a user or org into an S to F tier list image, scored on README, license, CI, tests, recent pushes and stars. Use when asked for a repo tier list, to rank or tier their GitHub repos, or which projects are S tier.",
+   "examples": [
+    "Make a tier list of my GitHub repos",
+    "Which of my repos are S tier"
+   ]
+  },
+  {
+   "name": "resume-diagnoser",
+   "emoji": "🩻",
+   "tagline": "Audit a resume for ATS parsing and recruiter-screen problems, with a script that measures them",
+   "category": "Career",
+   "description": "Audits a resume for ATS parsing and recruiter-screen problems (layout, headings, dates, weak lines, missing signals) and ranks the fixes. Use when the user asks what is wrong or broken in their CV, why it gets auto-rejected, or for an ATS check.",
+   "examples": [
+    "Why is my resume getting rejected",
+    "Check my resume for ATS problems"
+   ]
+  },
+  {
+   "name": "resume-hiring-manager",
+   "emoji": "🎤",
+   "tagline": "A mock interview with a hiring manager built from your resume, scored, with a hire or no-hire verdict",
+   "category": "Career",
+   "description": "Plays the hiring manager in a mock interview built from the candidate's background, with 8 questions, a score after each answer and a hire or no-hire verdict. Use when the user wants to practise or rehearse a job interview.",
+   "examples": [
+    "Interview me for this role",
+    "Run a mock interview based on my resume"
+   ]
+  },
+  {
+   "name": "resume-recruiter",
+   "emoji": "🔎",
+   "tagline": "Find the keywords and skills your resume lacks for a target role, from real job postings",
+   "category": "Career",
+   "description": "Finds the keywords and skills a resume lacks for a target role by ranking terms from current job postings against it. Use when the user asks which keywords, tools or in-demand skills recruiters search for that their CV is missing.",
+   "examples": [
+    "What keywords is my resume missing for this job",
+    "Compare my resume with this job description"
+   ]
+  },
+  {
+   "name": "resume-rewriter",
+   "emoji": "✏️",
+   "tagline": "Rewrite resume bullets in XYZ form without inventing facts, asking you for the missing numbers",
+   "category": "Career",
+   "description": "Rewrites experience bullets in the XYZ form (result, metric, action) without inventing facts, and asks for the numbers it needs. Use when the user asks to rewrite, quantify or strengthen CV bullets or job achievements.",
+   "examples": [
+    "Rewrite my experience bullets",
+    "Make my resume bullets show impact"
+   ]
+  },
+  {
    "name": "roast-my-github",
    "emoji": "🔥",
    "tagline": "Get your GitHub profile roasted with real data, then a scorecard and glow-up plan",
@@ -605,6 +693,17 @@
    "examples": [
     "Write an SEO article for 'best budgeting apps'",
     "Outline a blog post that ranks for X"
+   ]
+  },
+  {
+   "name": "shell-wrapped",
+   "emoji": "🐚",
+   "tagline": "Your terminal year from shell history: top commands, typos, sudo count, with secrets redacted",
+   "category": "Fun & Viral",
+   "description": "Turns zsh, bash or fish history files into terminal habits: top commands, typos like gti, sudo and rm -rf counts, favourite flag, with secrets redacted and a shareable image. Use when asked for shell wrapped, terminal stats, or most-used commands.",
+   "examples": [
+    "Wrap up my terminal history",
+    "What commands do I type the most"
    ]
   },
   {
@@ -667,7 +766,7 @@
    "emoji": "🧠",
    "tagline": "One social media manager for LinkedIn, X, Facebook, Pinterest, Threads, Reddit, Telegram, WhatsApp and Google Business Profile: platforms, KPIs, weekly plans",
    "category": "Social Platforms",
-   "description": "Runs social strategy, KPIs and posting. Use when asked to manage socials, pick platforms, or post, reply or grow a channel on LinkedIn, X, Facebook, Pinterest (Pins, boards), Threads, Reddit, Telegram, WhatsApp or Google Business Profile (Maps).",
+   "description": "Runs social strategy, KPIs and posting. Use when asked to manage socials, pick platforms, or post, reply or grow a channel or profile on LinkedIn (headline, About), X, Facebook, Pinterest (Pins, boards), Threads, Reddit, Telegram, WhatsApp or Google Business Profile (Maps).",
    "examples": [
     "Manage my brand's social media",
     "Rewrite my LinkedIn headline and About",
@@ -684,6 +783,17 @@
    "examples": [
     "Why is this query slow?",
     "Find N+1 queries in this API"
+   ]
+  },
+  {
+   "name": "stack-roast",
+   "emoji": "🌶️",
+   "tagline": "Roast a project's tech stack: libraries doing the same job, deprecated picks, mixed lockfiles",
+   "category": "Fun & Viral",
+   "description": "Roasts a project's tech stack with a score for libraries doing the same job, deprecated picks and mixed lockfiles, then says what to merge first. Use when asked to roast our stack, why we ship three date libraries, or which redundant library to drop.",
+   "examples": [
+    "Roast our tech stack",
+    "Do we have two libraries doing the same thing"
    ]
   },
   {
@@ -761,6 +871,17 @@
    "examples": [
     "Our app looks amateur, fonts and spacing are all over the place",
     "This UI screams AI-generated, make it look less generic"
+   ]
+  },
+  {
+   "name": "website-security-check",
+   "emoji": "🔒",
+   "tagline": "Grade a website you own A+ to F on HTTPS, headers, cookies and exposed files, with exact fixes",
+   "category": "Security & Maintenance",
+   "description": "Grades a website you own A+ to F on HTTPS, TLS certificate, security headers (HSTS, CSP), cookies and exposed files like .git, with a shareable grade card and exact server fixes. Use when asked to check a site's security headers or SSL setup.",
+   "examples": [
+    "Check my website's security headers",
+    "Is my site leaking its .git folder"
    ]
   },
   {
