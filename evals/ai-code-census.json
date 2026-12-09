@@ -1,0 +1,15 @@
+{
+  "skill": "ai-code-census",
+  "should_trigger": [
+    "How much of this repo was written with AI? I want a real number, not a vibe",
+    "What percentage of our codebase came from Claude Code or Copilot commits?",
+    "Count the commits with Co-authored-by Claude or Cursor trailers and tell me the AI share of the current code",
+    "Make a shareable card showing how much of my project is AI-assisted",
+    "Since we started using coding agents, how has the AI-generated share of our code changed month by month?"
+  ],
+  "should_not_trigger": [
+    "Does this blog post sound like ChatGPT wrote it? Make it sound human",
+    "Tell me the story of this repo from the first commit to today, like a documentary",
+    "Make me a Spotify Wrapped for my own commits this year"
+  ]
+}
