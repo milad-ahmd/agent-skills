@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iac-security-check: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/iac-security-check/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="iac-security-check: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/iac-security-check/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="iac-security-check: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "iac-security-check", "description": "Finds security misconfigurations in infrastructure-as-code pre-deploy (Terraform, Kubernetes, Helm, CloudFormation, compose, Dockerfile) with fixed snippets. Use when asked to audit IaC, harden k8s or Terraform, or find public buckets or open ports.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/iac-security-check", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, iac-security-check, Security & Maintenance"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "iac-security-check", "item": "https://milad-ahmd.github.io/agent-skills/skills/iac-security-check/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Security &amp; Maintenance</a> › iac-security-check</p>
+<article><span class="tag">Security &amp; Maintenance</span>
+<h1>🏗️ iac-security-check</h1><p class="lead">Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install iac-security-check</h2>
+<pre><code># Claude Code (all 91 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill iac-security-check
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- iac-security-check</code></pre><p>Included in packs: <code>startup-cto-pack</code>, <code>security-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Audit our Kubernetes manifests for security</code></li><li><code>Find public buckets and open ports in our Terraform</code></li></ul>
+<h2>When it triggers</h2><p>Finds security misconfigurations in infrastructure-as-code pre-deploy (Terraform, Kubernetes, Helm, CloudFormation, compose, Dockerfile) with fixed snippets. Use when asked to audit IaC, harden k8s or Terraform, or find public buckets or open ports.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>IaC Security Check</h2>
+<p>Catch the misconfigurations that turn into breaches (a public bucket, SSH open to the world, a privileged pod, a password in a compose file) while they&#x27;re still a diff, and fix each one with the smallest change that works.</p>
+<p>This is a fast first pass, not a full scanner. For full coverage also run <a href="https://www.checkov.io/" rel="noopener">checkov</a>, <a href="https://trivy.dev/" rel="noopener">trivy config</a> or <a href="https://github.com/aquasecurity/tfsec" rel="noopener">tfsec</a>/<a href="https://kics.io/" rel="noopener">kics</a> if they&#x27;re installed, and say so in the report.</p>
+<h3>1. Scan</h3>
+<pre><code>python3 scripts/iac_check.py                      # walk the repo
+python3 scripts/iac_check.py infra/ k8s/          # only these paths
+python3 scripts/iac_check.py --json               # for tooling
+python3 scripts/iac_check.py --sarif &gt; iac.sarif  # GitHub code scanning
+python3 scripts/iac_check.py --fail-on medium     # stricter gate (default: high)
+python3 scripts/iac_check.py --list-rules</code></pre>
+<p>It reads <code>Dockerfile*</code>, <code><em>.dockerfile</code>, <code>Containerfile</code>, <code>docker-compose</em>.yml</code> and <code>compose*.yml</code>, Kubernetes YAML (multi-document), Helm templates, Terraform <code>.tf</code> and CloudFormation YAML/JSON. Stdlib only. It is read-only and offline, and never prints a secret value.</p>
+<p>Exit codes: <code>0</code> nothing at or above <code>--fail-on</code> · <code>1</code> findings at or above it · <code>2</code> no IaC files found.</p>
+<table><thead><tr><th>Target</th><th>Rules (severity)</th></tr></thead><tbody><tr><td>Dockerfile</td><td><code>docker-root-user</code> (medium) · <code>docker-latest-tag</code> (medium) · <code>docker-no-digest</code> (low) · <code>docker-add-url</code> (medium) · <code>docker-curl-pipe-sh</code> (high) · <code>docker-secret-env</code> (high for ENV, medium for ARG, low for <code>NEXT_PUBLIC_</code>-style client keys) · <code>docker-sudo</code> (medium) · <code>docker-no-healthcheck</code> (info)</td></tr><tr><td>Compose</td><td><code>compose-privileged</code> (high) · <code>compose-docker-socket</code> (high) · <code>compose-host-network</code> (medium) · <code>compose-db-port-exposed</code> (medium: 5432/3306/6379/27017/9200 not bound to 127.0.0.1) · <code>compose-plaintext-secret</code> (medium)</td></tr><tr><td>Kubernetes</td><td><code>k8s-privileged</code>, <code>k8s-host-namespace</code>, <code>k8s-host-path</code>, <code>k8s-dangerous-capabilities</code>, <code>k8s-env-secret-literal</code> (high) · <code>k8s-exposed-db-service</code> (high for LoadBalancer, medium for NodePort) · <code>k8s-privilege-escalation</code>, <code>k8s-run-as-root</code>, <code>k8s-no-memory-limit</code>, <code>k8s-latest-tag</code> (medium) · <code>k8s-writable-rootfs</code>, <code>k8s-capabilities-not-dropped</code>, <code>k8s-sa-token-automount</code> (low)</td></tr><tr><td>Terraform / CloudFormation</td><td><code>tf-provider-credentials</code> (critical) · <code>s3-public-acl</code>, <code>s3-public-access-block</code>, <code>sg-open-ingress</code> (22, 3389 and DB ports from 0.0.0.0/0 or ::/0), <code>rds-public</code>, <code>iam-wildcard</code>, <code>gcs-public</code>, <code>azure-blob-public</code> (high) · <code>rds-unencrypted</code>, <code>k8s-api-public-endpoint</code> (EKS/AKS) (medium) · <code>s3-no-encryption-config</code> (info: S3 encrypts with SSE-S3 by default)</td></tr></tbody></table>
+<p>Every finding has <code>file:line</code>, the resource, the rule, a severity, why it matters, the fixed snippet and a doc link. Sources and which rules are heuristics: [references/sources.md](references/sources.md).</p>
+<p><strong>Limits.</strong> The script has its own small YAML and HCL readers. YAML: no anchors, aliases or tabs. HCL: no expression evaluation. Anything it can&#x27;t read as a literal (<code>var.x</code>, <code>local.x</code>, functions, <code>dynamic</code> blocks, <code>{{ .Values }}</code>) is treated as unknown and not reported. The same goes for pod specs where Helm injects content with <code>toYaml</code>/<code>include</code>. Terraform resources are linked per directory only, with no modules and no state. A clean run is not proof. Files it couldn&#x27;t parse are listed as <code>skipped</code>. Never report those as clean.</p>
+<h3>2. Explain</h3>
+<p>Start with critical and high. For each one, say in a sentence what an attacker gets: &quot;anyone on the internet can try passwords against this Postgres&quot;, &quot;this pod can mount the node&#x27;s disk and read every other pod&#x27;s secrets&quot;. Group the repetitive low/info rules (<code>docker-no-digest</code>, <code>docker-no-healthcheck</code>, <code>k8s-writable-rootfs</code>) into one line each with a count, instead of one item per file.</p>
+<p>Some findings depend on context only the user has, so ask rather than assert:</p>
+<ul><li>Is this compose file dev-only or deployed?</li><li>Is the <code>0.0.0.0/0</code> on purpose (a public web port is fine, SSH isn&#x27;t)?</li><li>Does the app call the Kubernetes API (it needs the service account token)?</li></ul>
+<h3>3. Fix as minimal diffs</h3>
+<p>Show before and after for each change, and keep the user&#x27;s formatting and comments:</p>
+<pre><code>       securityContext:
+-        privileged: true
++        allowPrivilegeEscalation: false
++        runAsNonRoot: true
++        capabilities:
++          drop: [ALL]</code></pre>
+<ul><li>Use the <code>fix</code> snippet from the finding, adapted to the file (names, indentation, the real port or range).</li><li><strong>Never weaken things silently.</strong> Don&#x27;t delete a check, a USER line or an encryption setting to make something &quot;work&quot;. Don&#x27;t add <code># iac-check: ignore</code> without the user agreeing, and always write a reason: <code># iac-check: ignore sg-open-ingress public HTTPS LB, ticket SEC-12</code>. In Terraform <code>// iac-check: ignore …</code> works too. JSON CloudFormation has no comments, so it can&#x27;t be suppressed inline.</li><li><strong>Ask before anything that can break prod:</strong></li><li>network exposure: closing a security group, <code>publicly_accessible</code>, Service type, EKS/AKS endpoint access, compose ports;</li><li>non-root or read-only root filesystem on an image that may need to write or bind to port 80;</li><li>memory limits, because a limit that&#x27;s too low gets the pod OOM-killed.</li></ul>
+<p>  Offer the safe path: add the allowed range first, or run with <code>--dry-run=server</code>/<code>terraform plan</code> and review.</p>
+<ul><li><strong>RDS encryption</strong> can only be set when the instance is created. On an existing database it means snapshot, copy encrypted, restore. Say so; don&#x27;t just flip the flag.</li><li><strong>Secrets:</strong> move the value out, to <code>${VAR}</code> from an uncommitted <code>.env</code>, a <code>secretKeyRef</code>, build <code>--mount=type=secret</code> or the provider&#x27;s env/profile. Then tell the user the old value is in git history and must be rotated. Use <code>env-secrets-guard</code> if it&#x27;s installed.</li><li><strong>Digests:</strong> never invent one. Use <code>docker buildx imagetools inspect &lt;image:tag&gt;</code> or leave <code>&lt;digest&gt;</code> for the user.</li></ul>
+<h3>4. Re-run</h3>
+<p>Run the script again and show before and after counts by severity. Anything left should be suppressed with a reason or explained.</p>
+<h3>5. CI</h3>
+<pre><code># .github/workflows/iac.yml
+name: iac
+on: [pull_request]
+permissions: { contents: read, security-events: write }
+jobs:
+  iac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@&lt;sha&gt; # v4
+      - run: python3 path/to/iac_check.py --sarif &gt; iac.sarif || true
+      - uses: github/codeql-action/upload-sarif@&lt;sha&gt; # v3
+        with: { sarif_file: iac.sarif }
+      - run: python3 path/to/iac_check.py --fail-on high</code></pre>
+<p>Pin the actions to real SHAs (<code>gh-actions-auditor</code> can resolve them).</p>
+<h3>Rules</h3>
+<ul><li>Read-only until the user approves a change. Don&#x27;t run <code>terraform apply</code>, <code>kubectl apply</code>, <code>helm upgrade</code> or <code>docker compose up</code>.</li><li>Never print, log or paste secret values, including in diffs. Show the variable name and <code>&lt;redacted&gt;</code>.</li><li>Don&#x27;t commit or push without explicit confirmation.</li><li>Say clearly that this complements checkov/trivy/tfsec and doesn&#x27;t replace them.</li></ul></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/iac-security-check">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../agent-guardrails/"><h3>🚧 agent-guardrails</h3><p>A tested hook that stops your agent force pushing main, rm -rf outside the project, reading .env or curl | bash</p></a><a class="card" href="../api-auth-auditor/"><h3>🛂 api-auth-auditor</h3><p>Map every API route&#x27;s auth, roles and rate limits, then flag anonymous writes, IDOR and unthrottled logins</p></a><a class="card" href="../code-vuln-hunter/"><h3>🪲 code-vuln-hunter</h3><p>Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate</p></a><a class="card" href="../dependency-doctor/"><h3>🩺 dependency-doctor</h3><p>Audit vulnerable, outdated and unused packages with a safe upgrade plan</p></a><a class="card" href="../env-secrets-guard/"><h3>🔐 env-secrets-guard</h3><p>Find leaked API keys and secrets before they hit GitHub</p></a><a class="card" href="../gh-actions-auditor/"><h3>🛡️ gh-actions-auditor</h3><p>Find pwn requests, script injection and unpinned actions in GitHub Actions, then fix them</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-10</div></footer>
+</body></html>

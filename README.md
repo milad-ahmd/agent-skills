@@ -2,17 +2,17 @@
 
 # 🧰 Agent Skills
 
-### 86 tested skills that make Claude Code, Cursor, Codex and Cline do real work
+### 91 tested skills that make Claude Code, Cursor, Codex and Cline do real work
 
 Review PRs · resolve merge conflicts · find dead code · block dangerous commands · roast your GitHub · write launch posts
 
 [![Stars](https://img.shields.io/github/stars/milad-ahmd/agent-skills?style=social)](https://github.com/milad-ahmd/agent-skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![Skills](https://img.shields.io/badge/skills-86-orange)
-![Unit tests](https://img.shields.io/badge/unit%20tests-1794-blue)
+![Skills](https://img.shields.io/badge/skills-91-orange)
+![Unit tests](https://img.shields.io/badge/unit%20tests-2014-blue)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 
-[Install](#-install-in-10-seconds) · [Start here](#-start-with-these-three) · [All 86 skills](#-all-86-skills) · [🌐 Website](https://milad-ahmd.github.io/agent-skills/) · [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new)
+[Install](#-install-in-10-seconds) · [Start here](#-start-with-these-three) · [All 91 skills](#-all-91-skills) · [🌐 Website](https://milad-ahmd.github.io/agent-skills/) · [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new)
 
 <img src="assets/demo-install.gif" alt="Installing agent-skills with one command" width="760"/>
 
@@ -26,8 +26,8 @@ Review PRs · resolve merge conflicts · find dead code · block dangerous comma
 
 Most skills are a prompt. These do the homework first.
 
-- ⚙️ **Real data, not guesses.** 69 skills run a script before the agent writes anything: your git history, your files, the GitHub API. The agent works from what is actually there.
-- 🧪 **Tested like code.** 1,794 unit tests run on every push, every `SKILL.md` is linted in strict mode, and trigger evals check that each skill loads for its own prompts and not for its neighbours'.
+- ⚙️ **Real data, not guesses.** 74 skills run a script before the agent writes anything: your git history, your files, the GitHub API. The agent works from what is actually there.
+- 🧪 **Tested like code.** 2,014 unit tests run on every push, every `SKILL.md` is linted in strict mode, and trigger evals check that each skill loads for its own prompts and not for its neighbours'.
 - 🛑 **Safe by default.** The scripts never change your code unless you pass a flag for it, and anything that pushes, deletes, posts or rewrites history waits for your OK.
 - 🕶️ **Anonymous by default.** Shareable cards and reports leave out names, emails and file paths unless you ask for them.
 
@@ -39,7 +39,7 @@ Most skills are a prompt. These do the homework first.
 /plugin install developer-pack --marketplace milad-ahmd/agent-skills
 ```
 
-Other packs: `startup-cto-pack`, `indie-hacker-pack`, `fun-pack`, `creator-pack`, `marketer-pack`, `skill-builder-pack`, `local-business-pack`, `job-seeker-pack`, or `all-skills` for all 86.
+Other packs: `startup-cto-pack`, `indie-hacker-pack`, `fun-pack`, `creator-pack`, `marketer-pack`, `skill-builder-pack`, `local-business-pack`, `job-seeker-pack`, `security-pack`, or `all-skills` for all 91.
 
 > **Why a pack?** Claude Code shows the model every installed skill's description on each turn, in a listing capped at 1% of the context window. When the listing is over the cap, the least-used skills keep only their names, so Claude is less likely to pick them on its own ([docs](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short)). Install the skills you use, and run `/doctor` to see what the listing costs. `skills-doctor` reports the same total for any skills folder.
 
@@ -72,6 +72,7 @@ Claude Code packs (on older versions, run `/plugin marketplace add milad-ahmd/ag
 /plugin install marketer-pack --marketplace milad-ahmd/agent-skills
 /plugin install local-business-pack --marketplace milad-ahmd/agent-skills
 /plugin install job-seeker-pack --marketplace milad-ahmd/agent-skills
+/plugin install security-pack --marketplace milad-ahmd/agent-skills
 ```
 
 One skill with `npx skills`:
@@ -110,6 +111,7 @@ Run `install.sh --list` to see every skill and pack.
 | `skill-builder` | Skill authors | skill-finder, skill-creator-pro, skills-doctor, agent-memory-keeper, prompt-injection-scanner |
 | `fun` | Everyone | roast-my-github, commit-roast, dev-wrapped, tech-debt-receipt, bus-factor, dependency-weigh-in, dead-code-funeral, repo-diet, copy-paste-detector, codebase-valuation, codebase-time-machine, landing-page-roaster, ai-slop-detector, agent-wrapped, shell-wrapped, stack-roast, repo-tier-list, ai-code-census, code-rings, dev-personality, meeting-wrapped |
 | `job-seeker` | Anyone job hunting | real open jobs matched to your resume, resume bullets from your git history, an ATS audit, keyword gaps, bullet rewrites, a mock interview |
+| `security` | Anyone shipping code | threat models, injectable code with a CI gate, API auth and IDOR checks, IaC misconfigurations, package vetting before install, leaked secrets, CI workflows, agent configs, website headers |
 
 ---
 
@@ -143,7 +145,7 @@ Try: *"Tell me the story of this codebase"*
 |---|---|
 | <img src="assets/demo-env-secrets-guard.gif" width="420" alt="env-secrets-guard scanning a repo and listing a leaked key with its file and line"/> | <img src="assets/demo-skills-doctor.gif" width="420" alt="skills-doctor linting a skills folder and reporting errors, warnings and overlaps"/> |
 
-## 📚 All 86 skills
+## 📚 All 91 skills
 
 ⚙️ = ships a script that collects real data (git history, API results, files) before the agent writes anything.
 
@@ -218,6 +220,11 @@ Try: *"Tell me the story of this codebase"*
 | 🪤 [**prompt-injection-scanner**](skills/prompt-injection-scanner) ⚙️ | Scans skills, CLAUDE.md, hooks and MCP configs for hidden instructions, exfiltration and unsafe settings | *"Check the skills I just installed for anything malicious"* |
 | 🚧 [**agent-guardrails**](skills/agent-guardrails) ⚙️ | A tested Claude Code hook (also Cursor and Codex) that denies or asks before force pushes to main, `rm -rf` outside the project, reading `.env` and keys, `curl \| bash` and `DROP TABLE` | *"Stop Claude Code from force pushing to main"* |
 | 🔒 [**website-security-check**](skills/website-security-check) ⚙️ | Grades a site you own A+ to F on HTTPS, certificate, security headers, cookies and exposed `.git` or `.env` files, using a few passive requests, with fixes for nginx, Caddy, Cloudflare, Vercel, Netlify and Next.js | *"Check my website's security headers"* |
+| 🗺️ [**threat-modeler**](skills/threat-modeler) ⚙️ | Threat-models a feature before it ships: maps routes, uploads, outbound calls, data stores and auth from the code, draws the data flow with trust boundaries, ranks STRIDE threats and writes abuse-case tests | *"Threat model our new file upload feature"* |
+| 🪲 [**code-vuln-hunter**](skills/code-vuln-hunter) ⚙️ | Finds SQL and command injection, eval, unsafe deserialization, SSRF, XSS and TLS checks turned off in Python, JS/TS, C#, Java, PHP and Go, on the whole repo or only your diff, with SARIF for GitHub code scanning | *"Scan this repo for security vulnerabilities"* |
+| 🛂 [**api-auth-auditor**](skills/api-auth-auditor) ⚙️ | Lists every API route with its auth, roles and rate limits, then flags anonymous writes, likely IDOR, admin routes without role checks and unthrottled logins (Express, Next.js, NestJS, FastAPI, Django, Flask, ASP.NET, Spring) | *"Which API endpoints have no auth?"* |
+| 🏗️ [**iac-security-check**](skills/iac-security-check) ⚙️ | Catches root containers, privileged pods, public buckets, `0.0.0.0/0` rules, exposed database ports and plaintext secrets in Terraform, Kubernetes, Helm, compose and Dockerfiles before deploy, with fixed snippets | *"Audit our Kubernetes manifests for security"* |
+| 🧪 [**package-vetter**](skills/package-vetter) ⚙️ | Vets npm and PyPI packages before install: typosquats, names that don't exist (AI-hallucinated), brand-new releases, install scripts, no source repo. Optional hook asks before `npm install` or `pip install` of a risky one | *"Is this npm package safe to install?"* |
 
 ### 🐳 DevOps & Backend
 | Skill | What it does | Try saying |
@@ -320,11 +327,11 @@ A skill is a folder with a `SKILL.md` file: YAML frontmatter (`name`, `descripti
 
 - **Linted on every push** with [skills-doctor](skills/skills-doctor): frontmatter, trigger language, overlapping descriptions, missing scripts, leaked secrets. Lint your own skills in CI with the [Skills Doctor Action](https://github.com/milad-ahmd/skills-doctor#-use-it-in-ci).
 - **Trigger evals** in [`evals/`](evals): every skill has prompts that should load it and prompts that belong to a neighbor. CI runs a free offline check on every push; `python3 scripts/run_trigger_evals.py --live` runs them against Claude Code itself.
-- **Unit tests** for every skill script (1,794 at v5.16), run in CI on every push.
+- **Unit tests** for every skill script (2,014 at v5.17), run in CI on every push.
 
 ## 🗺️ Roadmap
 
-All 86 skills have shipped ([changelog](CHANGELOG.md)). Next up is your idea:
+All 91 skills have shipped ([changelog](CHANGELOG.md)). Next up is your idea:
 
 👉 [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 

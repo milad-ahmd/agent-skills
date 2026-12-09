@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>code-vuln-hunter: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="code-vuln-hunter: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="code-vuln-hunter: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "code-vuln-hunter", "description": "Hunts injectable code (SQL or command injection, eval, unsafe deserialization, SSRF, XSS, open redirect, TLS checks off) in Python, JS/TS, C#, Java, PHP and Go, with exploit and fix. Use when asked for a SAST scan or to block insecure code in CI.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/code-vuln-hunter", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, code-vuln-hunter, Security & Maintenance"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "code-vuln-hunter", "item": "https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Security &amp; Maintenance</a> › code-vuln-hunter</p>
+<article><span class="tag">Security &amp; Maintenance</span>
+<h1>🪲 code-vuln-hunter</h1><p class="lead">Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install code-vuln-hunter</h2>
+<pre><code># Claude Code (all 91 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill code-vuln-hunter
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- code-vuln-hunter</code></pre><p>Included in packs: <code>developer-pack</code>, <code>security-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Scan this repo for security vulnerabilities</code></li><li><code>Block SQL injection in our PRs</code></li></ul>
+<h2>When it triggers</h2><p>Hunts injectable code (SQL or command injection, eval, unsafe deserialization, SSRF, XSS, open redirect, TLS checks off) in Python, JS/TS, C#, Java, PHP and Go, with exploit and fix. Use when asked for a SAST scan or to block insecure code in CI.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>Code Vuln Hunter</h2>
+<p>Find the lines an attacker could inject into before they merge. For each one, say in a line how it gets exploited, and give the fix for that language and framework.</p>
+<h3>1. Run</h3>
+<pre><code>python3 scripts/hunt.py                          # whole repo (or pass a path)
+python3 scripts/hunt.py --diff origin/main       # only lines changed since the merge-base: the PR gate
+python3 scripts/hunt.py --json                   # for tooling
+python3 scripts/hunt.py --sarif &gt; hunt.sarif     # SARIF 2.1.0 for GitHub code scanning
+python3 scripts/hunt.py --fail-on medium         # exit 1 at or above this severity (default: high)
+python3 scripts/hunt.py --all                    # also show low-confidence findings (hidden by default, count printed)</code></pre>
+<p>Exit codes: <code>0</code> nothing at or above <code>--fail-on</code> · <code>1</code> findings at or above it · <code>2</code> bad input (missing path, not a git repo, unknown base). The script needs only Python 3.9+ (stdlib) and is read-only: it never runs, imports or edits what it scans.</p>
+<table><thead><tr><th>Rule</th><th>Severity</th><th>Languages</th></tr></thead><tbody><tr><td><code>command-injection</code></td><td>critical</td><td><code>shell=True</code> / <code>os.system</code> with built strings, <code>exec(\</code>…${x}\<code>)</code>, <code>Process.Start</code>, <code>Runtime.exec</code>, PHP <code>system($x)</code>, Go <code>sh -c</code></td></tr><tr><td><code>code-injection</code></td><td>critical</td><td><code>eval</code>/<code>exec</code>, <code>new Function</code>, PHP <code>eval</code>/<code>assert</code> on variables</td></tr><tr><td><code>sql-injection</code></td><td>high</td><td><code>execute(f&quot;…&quot;)</code>, <code>+</code>, <code>%</code>, <code>.format</code>, template literals, <code>$&quot;…&quot;</code>, <code>Sprintf</code> into a query call. Also the two-step form <code>sql = &quot;…&quot; + id</code> then <code>Query(sql)</code></td></tr><tr><td><code>unsafe-deserialization</code></td><td>high</td><td><code>pickle</code>, <code>yaml.load</code> without <code>SafeLoader</code>, <code>BinaryFormatter</code>, <code>TypeNameHandling.All</code>, <code>ObjectInputStream</code>, PHP <code>unserialize</code></td></tr><tr><td><code>path-traversal</code>, <code>ssrf</code>, <code>ssti</code></td><td>high</td><td>request data reaching <code>open()</code>/<code>send_file</code>/<code>fs.*</code>, <code>requests.get</code>/<code>fetch</code>/<code>axios</code>, <code>render_template_string</code></td></tr><tr><td><code>jwt-unverified</code>, <code>weak-password-hash</code>, <code>hardcoded-secret-key</code></td><td>high</td><td><code>verify_signature: False</code> / <code>&#x27;none&#x27;</code>, MD5/SHA-1 near a password, literal <code>SECRET_KEY</code> or session secret</td></tr><tr><td><code>xss</code>, <code>open-redirect</code>, <code>insecure-random</code>, <code>cors-wildcard-credentials</code>, <code>tls-verify-disabled</code>, <code>debug-enabled</code>, <code>allowed-hosts-wildcard</code></td><td>medium</td><td><code>innerHTML</code>/<code>dangerouslySetInnerHTML</code>/<code>Markup()</code>, <code>redirect(req.query…)</code>, <code>Math.random()</code> for tokens, <code>origin:&#x27;<em>&#x27;</code> + credentials, <code>verify=False</code>/<code>rejectUnauthorized:false</code>/<code>InsecureSkipVerify</code>, <code>DEBUG=True</code>, <code>ALLOWED_HOSTS=[&#x27;</em>&#x27;]</code></td></tr><tr><td><code>insecure-cookie</code></td><td>low</td><td>cookies set in code without <code>Secure</code>/<code>HttpOnly</code></td></tr></tbody></table>
+<p><strong>How it decides.</strong> Python is parsed with <code>ast</code>. Inside one function it follows values from <code>request.args/form/json/…</code>, route parameters, <code>sys.argv</code> and <code>input()</code> through assignments to the sink, and resolves import aliases. Request data gives high confidence, route parameters medium, argv/input low. A sanitiser on the way (<code>int()</code>, <code>secure_filename</code>, <code>shlex.quote</code>, …) clears it. The other languages use regexes over the code with comments blanked out. For PHP SQL it also checks where each pasted variable was last assigned in the enclosing function. <code>$_GET</code>/<code>getQueryParams()</code> there means high confidence. A cast, an escape, a literal or a DB row value means low confidence. A function parameter stays medium, because the caller is unknown. <strong>Confidence is a heuristic label</strong>, not a measured rate. Low-confidence findings are left out of every output format and the <code>--fail-on</code> gate unless you pass <code>--all</code>; the run prints how many it hid. In a fresh random sample of 25 real findings, all 3 high-confidence ones were real vulnerabilities, while none of the 16 medium ones was exploitable as written (11 were risky patterns worth fixing, 5 false positives). So report high findings as vulnerabilities, and medium ones as patterns to check: trace the value to its source before calling one exploitable. Snippets are cut to 160 characters, and string literals that look like secrets are masked to their first 4 characters plus <code>****</code>.</p>
+<h3>2. Triage (before anyone fixes anything)</h3>
+<p>Read the code around every critical and high finding. Then put each one in one of three buckets and say why:</p>
+<ul><li><strong>Exploitable</strong>: untrusted input reaches the sink. Name the entry point: &quot;<code>GET /items?sort=</code> → <code>ORDER BY {sort}</code>&quot;.</li><li><strong>Pattern, not exploitable</strong>: the built string only holds constants, allow-listed identifiers or already-validated ints. Usually still worth parameterising. Say what makes it safe.</li><li><strong>False positive</strong>: the match is wrong (a method named <code>eval</code>, vendored or minified code, a test fixture).</li></ul>
+<p>Never drop a finding silently. List the false positives with one-line reasons, and offer a suppression for each:</p>
+<ul><li>Inline, on the line or the comment line above: <code># vuln-hunter: ignore sql-injection table name comes from CATALOG</code>. The reason is required. Without one, the comment is ignored.</li><li>By path in <code>.vuln-hunter-ignore</code> at the repo root: <code>static/vendor/* code-injection xss</code> (one glob, then optional rule ids).</li></ul>
+<p>The report always prints how many findings were suppressed, so suppressions stay visible.</p>
+<h3>3. Fix the top findings</h3>
+<p>Work from most to least severe, exploitable ones first. For each:</p>
+<ol><li>Make the <strong>smallest diff</strong> that uses the fix the finding prints: parameters, an argument list instead of a shell, <code>safe_load</code>, an allow-list. Don&#x27;t refactor the module around it.</li><li>Add <strong>one regression test</strong> that sends the attack value (<code>&#x27; OR 1=1 --</code>, <code>; id</code>, <code>../../etc/passwd</code>, <code>http://169.254.169.254/</code>) and asserts it is treated as data: no extra rows, no second command, a 400, a refused host.</li><li>Show the diff and the test, and apply them only with the user&#x27;s OK.</li></ol>
+<h3>4. Re-run</h3>
+<p>Run the same command again and show the counts before and after. Anything still open should be a decision with a stated reason.</p>
+<h3>5. Gate PRs in CI (optional)</h3>
+<p>Copy <code>scripts/hunt.py</code> into the repo (for example <code>tools/hunt.py</code>) and add this workflow. Actions are pinned to commit SHAs, as <code>gh-actions-auditor</code> recommends. Those SHAs were resolved in December 2026, so re-resolve them before use (<code>gh api repos/OWNER/REPO/tags</code>), and never invent one.</p>
+<pre><code>name: code-vuln-hunter
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # upload SARIF
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0              # --diff needs the merge-base
+          persist-credentials: false
+      - name: Scan changed lines
+        id: hunt
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set +e
+          python3 tools/hunt.py --diff &quot;origin/$BASE_REF&quot; --sarif --fail-on high &gt; vuln-hunter.sarif
+          echo &quot;code=$?&quot; &gt;&gt; &quot;$GITHUB_OUTPUT&quot;
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        if: always() &amp;&amp; steps.hunt.outputs.code != &#x27;2&#x27;
+        continue-on-error: true       # the Gate step decides pass/fail, not the upload
+        with:
+          sarif_file: vuln-hunter.sarif
+          category: code-vuln-hunter
+      - name: Gate
+        if: steps.hunt.outputs.code != &#x27;0&#x27;
+        run: exit 1</code></pre>
+<p>The SARIF upload runs even when the gate fails, and a failed upload (for example, code scanning not enabled for the repo) does not hide the gate result.</p>
+<h3>Limits (say these out loud)</h3>
+<ul><li><strong>Pattern scanning misses logic flaws</strong>: missing authorization checks, IDOR, broken multi-step flows, race conditions, business rules. A clean run is not a security review. For those, suggest <code>threat-modeler</code> (what can go wrong, by design) and <code>api-auth-auditor</code> (which routes lack auth or ownership checks).</li><li>Python taint is per function and ignores statement order. It does not follow values across functions or files.</li><li>Other languages are regex-based. The two-step SQL check uses the nearest earlier assignment of the same name in the file, not real scopes. A matching string literal (<code>&#x27;eval(x)&#x27;</code>) can trigger a rule, and an apostrophe in JSX text or a regex literal can confuse the comment blanker.</li><li>Files over 1 MB, files with syntax errors or undecodable text, and minified JS (average line over 200 characters) are skipped. The run lists them.</li><li><code>--diff</code> compares the working tree to the merge-base. Untracked files are not included (<code>git add -N</code> them first).</li><li>It does not cover dependencies (<code>dependency-doctor</code>), leaked keys (<code>env-secrets-guard</code>), workflow files (<code>gh-actions-auditor</code>) or a general code review (<code>pr-reviewer-pro</code>).</li></ul>
+<h3>Rules</h3>
+<ul><li>Never paste secret values. Keep the masked snippet the script prints.</li><li>Never commit, push or edit code without the user&#x27;s OK. Propose diffs first.</li><li>Every dropped finding gets a written reason. Every fix gets a regression test.</li></ul>
+<p>Sources for every rule (CWE, OWASP Top 10 2021, OWASP Cheat Sheets, SARIF 2.1.0): <code>references/sources.md</code>.</p></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/code-vuln-hunter">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../agent-guardrails/"><h3>🚧 agent-guardrails</h3><p>A tested hook that stops your agent force pushing main, rm -rf outside the project, reading .env or curl | bash</p></a><a class="card" href="../api-auth-auditor/"><h3>🛂 api-auth-auditor</h3><p>Map every API route&#x27;s auth, roles and rate limits, then flag anonymous writes, IDOR and unthrottled logins</p></a><a class="card" href="../dependency-doctor/"><h3>🩺 dependency-doctor</h3><p>Audit vulnerable, outdated and unused packages with a safe upgrade plan</p></a><a class="card" href="../env-secrets-guard/"><h3>🔐 env-secrets-guard</h3><p>Find leaked API keys and secrets before they hit GitHub</p></a><a class="card" href="../gh-actions-auditor/"><h3>🛡️ gh-actions-auditor</h3><p>Find pwn requests, script injection and unpinned actions in GitHub Actions, then fix them</p></a><a class="card" href="../iac-security-check/"><h3>🏗️ iac-security-check</h3><p>Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-10</div></footer>
+</body></html>

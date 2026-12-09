@@ -10,6 +10,7 @@ https://milad-ahmd.github.io/agent-skills/skills/agent-memory-keeper/
 https://milad-ahmd.github.io/agent-skills/skills/agent-wrapped/
 https://milad-ahmd.github.io/agent-skills/skills/ai-code-census/
 https://milad-ahmd.github.io/agent-skills/skills/ai-slop-detector/
+https://milad-ahmd.github.io/agent-skills/skills/api-auth-auditor/
 https://milad-ahmd.github.io/agent-skills/skills/api-to-sdk/
 https://milad-ahmd.github.io/agent-skills/skills/app-store-optimizer/
 https://milad-ahmd.github.io/agent-skills/skills/architecture-doctor/
@@ -18,6 +19,7 @@ https://milad-ahmd.github.io/agent-skills/skills/bug-detective/
 https://milad-ahmd.github.io/agent-skills/skills/bus-factor/
 https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/
 https://milad-ahmd.github.io/agent-skills/skills/code-rings/
+https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-time-machine/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-valuation/
@@ -43,6 +45,7 @@ https://milad-ahmd.github.io/agent-skills/skills/gh-actions-auditor/
 https://milad-ahmd.github.io/agent-skills/skills/github-portfolio/
 https://milad-ahmd.github.io/agent-skills/skills/github-to-resume/
 https://milad-ahmd.github.io/agent-skills/skills/hook-generator/
+https://milad-ahmd.github.io/agent-skills/skills/iac-security-check/
 https://milad-ahmd.github.io/agent-skills/skills/incident-commander/
 https://milad-ahmd.github.io/agent-skills/skills/influencer-outreach/
 https://milad-ahmd.github.io/agent-skills/skills/instagram-growth-manager/
@@ -55,6 +58,7 @@ https://milad-ahmd.github.io/agent-skills/skills/meeting-wrapped/
 https://milad-ahmd.github.io/agent-skills/skills/merge-conflict-resolver/
 https://milad-ahmd.github.io/agent-skills/skills/migration-wizard/
 https://milad-ahmd.github.io/agent-skills/skills/name-checker/
+https://milad-ahmd.github.io/agent-skills/skills/package-vetter/
 https://milad-ahmd.github.io/agent-skills/skills/plan-griller/
 https://milad-ahmd.github.io/agent-skills/skills/pr-reviewer-pro/
 https://milad-ahmd.github.io/agent-skills/skills/pre-commit-setup/
@@ -84,6 +88,7 @@ https://milad-ahmd.github.io/agent-skills/skills/tdd-loop/
 https://milad-ahmd.github.io/agent-skills/skills/tech-debt-receipt/
 https://milad-ahmd.github.io/agent-skills/skills/terse-mode/
 https://milad-ahmd.github.io/agent-skills/skills/test-gap-hunter/
+https://milad-ahmd.github.io/agent-skills/skills/threat-modeler/
 https://milad-ahmd.github.io/agent-skills/skills/tiktok-viral-creator/
 https://milad-ahmd.github.io/agent-skills/skills/ui-taste/
 https://milad-ahmd.github.io/agent-skills/skills/website-security-check/

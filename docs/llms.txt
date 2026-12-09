@@ -1,6 +1,6 @@
 # Agent Skills by Milad Ahmadi
 
-> 86 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
+> 91 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
 
 ## Skills
 
@@ -11,6 +11,7 @@
 - [agent-wrapped](https://milad-ahmd.github.io/agent-skills/skills/agent-wrapped/): Your year with AI coding agents from local Claude Code and Codex logs, as a shareable card
 - [ai-code-census](https://milad-ahmd.github.io/agent-skills/skills/ai-code-census/): How much of a repo came from disclosed AI coding agents, from git trailers and blame, as a card
 - [ai-slop-detector](https://milad-ahmd.github.io/agent-skills/skills/ai-slop-detector/): Score text for AI-sounding writing and rewrite it to sound human, keeping the author's voice
+- [api-auth-auditor](https://milad-ahmd.github.io/agent-skills/skills/api-auth-auditor/): Map every API route's auth, roles and rate limits, then flag anonymous writes, IDOR and unthrottled logins
 - [api-to-sdk](https://milad-ahmd.github.io/agent-skills/skills/api-to-sdk/): Typed, idiomatic client SDK from an OpenAPI spec or your backend routes
 - [app-store-optimizer](https://milad-ahmd.github.io/agent-skills/skills/app-store-optimizer/): App Store and Google Play ASO: keywords, titles, screenshot captions, review replies, A/B tests
 - [architecture-doctor](https://milad-ahmd.github.io/agent-skills/skills/architecture-doctor/): Ranks coupling, cycles, god files and hidden coupling by git churn, then plans small safe refactors
@@ -19,6 +20,7 @@
 - [bus-factor](https://milad-ahmd.github.io/agent-skills/skills/bus-factor/): Finds the code only one person knows, scores your bus factor, and plans the handover
 - [changelog-from-git](https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/): Polished release notes and CHANGELOG entries from git history
 - [code-rings](https://milad-ahmd.github.io/agent-skills/skills/code-rings/): Your codebase as tree rings: how old the surviving code is, by year, as an image to post
+- [code-vuln-hunter](https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/): Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate
 - [codebase-explainer](https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/): Onboarding guide built from a real import graph: entry points, hubs, cycles, Mermaid and an interactive map
 - [codebase-time-machine](https://milad-ahmd.github.io/agent-skills/skills/codebase-time-machine/): The story of your repo from git history, as a documentary: eras, cast, plot twists, cursed files
 - [codebase-valuation](https://milad-ahmd.github.io/agent-skills/skills/codebase-valuation/): What a repo would cost to build from scratch (COCOMO), next to what git shows really happened
@@ -44,6 +46,7 @@
 - [github-portfolio](https://milad-ahmd.github.io/agent-skills/skills/github-portfolio/): One-page portfolio site from your real GitHub repos, honest project write-ups, ready for GitHub Pages
 - [github-to-resume](https://milad-ahmd.github.io/agent-skills/skills/github-to-resume/): Turn your real git history and GitHub activity into resume bullets backed by evidence
 - [hook-generator](https://milad-ahmd.github.io/agent-skills/skills/hook-generator/): Scroll-stopping hooks for videos, posts, emails and ads, scored and ranked
+- [iac-security-check](https://milad-ahmd.github.io/agent-skills/skills/iac-security-check/): Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets
 - [incident-commander](https://milad-ahmd.github.io/agent-skills/skills/incident-commander/): Run a production outage from triage to mitigation, status updates and a blameless postmortem
 - [influencer-outreach](https://milad-ahmd.github.io/agent-skills/skills/influencer-outreach/): Influencer and UGC campaigns: vetting, outreach DMs, briefs and tracking
 - [instagram-growth-manager](https://milad-ahmd.github.io/agent-skills/skills/instagram-growth-manager/): Grow and manage Instagram with bio audits, Reels scripts, carousels, captions, hashtags and growth reviews
@@ -56,6 +59,7 @@
 - [merge-conflict-resolver](https://milad-ahmd.github.io/agent-skills/skills/merge-conflict-resolver/): Resolves merge, rebase and cherry-pick conflicts by reading what each side meant, then regenerates lockfiles
 - [migration-wizard](https://milad-ahmd.github.io/agent-skills/skills/migration-wizard/): Safe, incremental codebase migrations: JS→TS, Jest→Vitest, Pages→App Router and more
 - [name-checker](https://milad-ahmd.github.io/agent-skills/skills/name-checker/): Brainstorm product, library or CLI names and check domains, GitHub, npm, PyPI and crates in seconds
+- [package-vetter](https://milad-ahmd.github.io/agent-skills/skills/package-vetter/): Vet npm or PyPI packages before install: typosquats, hallucinated names, install scripts, brand-new releases
 - [plan-griller](https://milad-ahmd.github.io/agent-skills/skills/plan-griller/): Grill you on a feature plan against your real code, then write a testable SPEC.md
 - [pr-reviewer-pro](https://milad-ahmd.github.io/agent-skills/skills/pr-reviewer-pro/): Senior-engineer PR reviews with severity levels, file:line evidence and suggested fixes
 - [pre-commit-setup](https://milad-ahmd.github.io/agent-skills/skills/pre-commit-setup/): Fast git hooks from the tools you already use: pre-commit, husky + lint-staged or lefthook, mirrored in CI
@@ -85,6 +89,7 @@
 - [tech-debt-receipt](https://milad-ahmd.github.io/agent-skills/skills/tech-debt-receipt/): Every TODO, FIXME, hack and lint suppression, aged with git blame and printed as a receipt, plus a payoff plan
 - [terse-mode](https://milad-ahmd.github.io/agent-skills/skills/terse-mode/): Shorter, denser agent replies that never cut code, commands, numbers or safety warnings
 - [test-gap-hunter](https://milad-ahmd.github.io/agent-skills/skills/test-gap-hunter/): Find the riskiest untested code and write real tests for it
+- [threat-modeler](https://milad-ahmd.github.io/agent-skills/skills/threat-modeler/): Threat-model a feature before it ships: attack surface from code, data-flow diagram, STRIDE threats and abuse-case tests
 - [tiktok-viral-creator](https://milad-ahmd.github.io/agent-skills/skills/tiktok-viral-creator/): TikTok ideas, 2-second hooks, shot-by-shot scripts and retention analysis
 - [ui-taste](https://milad-ahmd.github.io/agent-skills/skills/ui-taste/): Scores your CSS and Tailwind for one-off sizes, near-duplicate colours and off-grid spacing, then consolidates them into tokens
 - [website-security-check](https://milad-ahmd.github.io/agent-skills/skills/website-security-check/): Grade a website you own A+ to F on HTTPS, headers, cookies and exposed files, with exact fixes

@@ -37,14 +37,14 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var
 <article><span class="tag">Security &amp; Maintenance</span>
 <h1>🩺 dependency-doctor</h1><p class="lead">Audit vulnerable, outdated and unused packages with a safe upgrade plan. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
 <h2>Install dependency-doctor</h2>
-<pre><code># Claude Code (all 86 skills)
+<pre><code># Claude Code (all 91 skills)
 /plugin install all-skills --marketplace milad-ahmd/agent-skills
 
 # Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
 npx skills add milad-ahmd/agent-skills --skill dependency-doctor
 
 # Shell installer
-curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- dependency-doctor</code></pre><p>Included in packs: <code>startup-cto-pack</code>, <code>developer-pack</code></p>
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- dependency-doctor</code></pre><p>Included in packs: <code>startup-cto-pack</code>, <code>developer-pack</code>, <code>security-pack</code></p>
 <h2>What to say to your agent</h2><ul><li><code>Check my dependencies</code></li><li><code>Plan the upgrade to React 19</code></li></ul>
 <h2>When it triggers</h2><p>Audits dependencies for vulnerable, outdated or unused packages and imports not listed in package.json or go.mod, and plans safe upgrades. Use when asked to update dependencies, fix npm or pip audit warnings, sort Dependabot PRs, or sync a lockfile.</p>
 <h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>Dependency Doctor</h2>
@@ -84,6 +84,6 @@ python3 scripts/dep_audit.py --json          # every dependency with its locked 
 <h3>Not this skill</h3>
 <p>How much disk node_modules or a venv takes belongs to dependency-weigh-in. Leaked keys in the repo belong to env-secrets-guard. Unpinned actions in CI workflows belong to gh-actions-auditor.</p></div>
 <p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/dependency-doctor">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
-<h2>Related skills</h2><div class="grid"><a class="card" href="../agent-guardrails/"><h3>🚧 agent-guardrails</h3><p>A tested hook that stops your agent force pushing main, rm -rf outside the project, reading .env or curl | bash</p></a><a class="card" href="../env-secrets-guard/"><h3>🔐 env-secrets-guard</h3><p>Find leaked API keys and secrets before they hit GitHub</p></a><a class="card" href="../gh-actions-auditor/"><h3>🛡️ gh-actions-auditor</h3><p>Find pwn requests, script injection and unpinned actions in GitHub Actions, then fix them</p></a><a class="card" href="../prompt-injection-scanner/"><h3>🪤 prompt-injection-scanner</h3><p>Scan skills, CLAUDE.md, hooks and MCP configs for prompt injection and hidden instructions</p></a><a class="card" href="../website-security-check/"><h3>🔒 website-security-check</h3><p>Grade a website you own A+ to F on HTTPS, headers, cookies and exposed files, with exact fixes</p></a></div></article></main>
-<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-09</div></footer>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../agent-guardrails/"><h3>🚧 agent-guardrails</h3><p>A tested hook that stops your agent force pushing main, rm -rf outside the project, reading .env or curl | bash</p></a><a class="card" href="../api-auth-auditor/"><h3>🛂 api-auth-auditor</h3><p>Map every API route&#x27;s auth, roles and rate limits, then flag anonymous writes, IDOR and unthrottled logins</p></a><a class="card" href="../code-vuln-hunter/"><h3>🪲 code-vuln-hunter</h3><p>Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate</p></a><a class="card" href="../env-secrets-guard/"><h3>🔐 env-secrets-guard</h3><p>Find leaked API keys and secrets before they hit GitHub</p></a><a class="card" href="../gh-actions-auditor/"><h3>🛡️ gh-actions-auditor</h3><p>Find pwn requests, script injection and unpinned actions in GitHub Actions, then fix them</p></a><a class="card" href="../iac-security-check/"><h3>🏗️ iac-security-check</h3><p>Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-10</div></footer>
 </body></html>
