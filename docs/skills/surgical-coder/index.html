@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>surgical-coder: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Keeps a coding agent&#x27;s changes small and on-task, and scores each diff for scope creep. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/surgical-coder/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="surgical-coder: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Keeps a coding agent&#x27;s changes small and on-task, and scores each diff for scope creep. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/surgical-coder/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="surgical-coder: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Keeps a coding agent&#x27;s changes small and on-task, and scores each diff for scope creep. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "surgical-coder", "description": "Keeps agent edits surgical for the session (goal, assumptions, done checks, smallest change, receipt) and scores the change for scope creep. Use when the user wants minimal edits, only what's needed, no scope creep or says the agent over-engineers.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/surgical-coder", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, surgical-coder, Agent Productivity"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "surgical-coder", "item": "https://milad-ahmd.github.io/agent-skills/skills/surgical-coder/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Agent Productivity</a> › surgical-coder</p>
+<article><span class="tag">Agent Productivity</span>
+<h1>🔪 surgical-coder</h1><p class="lead">Keeps a coding agent&#x27;s changes small and on-task, and scores each diff for scope creep. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install surgical-coder</h2>
+<pre><code># Claude Code (all 95 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill surgical-coder
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- surgical-coder</code></pre><p>Included in packs: <code>developer-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Keep your changes minimal</code></li><li><code>How much scope creep is in this diff</code></li></ul>
+<h2>When it triggers</h2><p>Keeps agent edits surgical for the session (goal, assumptions, done checks, smallest change, receipt) and scores the change for scope creep. Use when the user wants minimal edits, only what&#x27;s needed, no scope creep or says the agent over-engineers.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>Surgical Coder</h2>
+<p>Change what the task needs and nothing else. These six rules apply to every coding task for the rest of the session, until the user says <code>surgical off</code>. Confirm with one line (<code>Surgical: on.</code>) and start.</p>
+<h3>The rules</h3>
+<ol><li><strong>Say what you&#x27;re solving.</strong> One line: the goal as you understand it. Under it, the assumptions you are making (which file, which behaviour, which version). Ask only about an assumption that would change the code if it were wrong. Everything else, state and proceed.</li><li><strong>Decide what &quot;done&quot; means before editing.</strong> Write the checks you will run: a test name, a command, a request and its expected response, a page to load. If no check is possible, say so now, not at the end.</li><li><strong>Make the narrowest change that fully works.</strong> No features, options, flags, parameters, abstractions, helper layers or &quot;while I&#x27;m here&quot; fixes that weren&#x27;t asked for. Don&#x27;t rename, reorder, reformat or re-comment code you didn&#x27;t need to touch. Copy the patterns already in the file: its error handling, naming, imports, test style. When the same defect shows up in several places, repair it where it originates, not at each symptom.</li><li><strong>Touch only the files the task needs.</strong> A file outside that set needs a reason you can state in one line. Something else you noticed goes in the receipt as a suggestion, not in the diff.</li><li><strong>Run the checks from rule 2 and report them honestly.</strong> Say which checks you ran and what they printed, and which you couldn&#x27;t run and why. &quot;Should work&quot; is not a result.</li><li><strong>End with a two-line receipt.</strong></li></ol>
+<p>   ``<code>text    Changed: src/cart.py (round totals with Decimal, +3/-2), tests/test_cart.py (one case). Ran: pytest tests/test_cart.py, 14 passed.    Skipped: did not fix the same float rounding in invoice.py (not asked); did not run the e2e suite (needs Stripe keys).    </code>``</p>
+<p>Small is measured against the task, not against zero. A diff that leaves the build red, or quietly drops an input check, a permission test or a requirement the user stated, isn&#x27;t surgical; it&#x27;s unfinished. Whatever the change forces elsewhere belongs in the same diff.</p>
+<h3>Overreach vs surgical</h3>
+<p>Task: &quot;<code>total([0.1, 0.2, 0.3])</code> returns 0.6000000000000001. Make it return 0.6.&quot;</p>
+<p>Overreach (4 files, a new class, a new dependency, a broken caller):</p>
+<pre><code>- def total(items):
+-     s = 0
+-     for i in items:
+-         s += i
+-     return s
++ class TotalCalculator:                      # new abstraction
++     def __init__(self, precision: int = 2, strategy: str = &quot;decimal&quot;):   # options nobody asked for
++         ...
++ def calculate_total(items, precision=2):   # renamed public function, callers now broken
++     return TotalCalculator(precision).run(items)
++ config/rounding.yaml                       # new config file
++ requirements.txt: + money==1.3             # new dependency
+  (plus quote style and indentation changed across the whole file)</code></pre>
+<p>Surgical (one file, +4/-3, plus one test case):</p>
+<pre><code>+ from decimal import Decimal
+  def total(items):
+-     s = 0
++     s = Decimal(&quot;0&quot;)
+      for i in items:
+-         s += i
+-     return s
++         s += Decimal(str(i))
++     return float(s)</code></pre>
+<p>A second shape of overreach: asked to fix a typo in an error message, the agent also &quot;tidies&quot; the imports, converts <code>%</code> formatting to f-strings and adds type hints to the module. The fix is one line; everything else goes in the receipt as an offer.</p>
+<h3>Measure the change</h3>
+<p><code>scripts/scope_meter.py</code> scores the current change for scope creep. It only reads git, never writes.</p>
+<pre><code>python3 scripts/scope_meter.py                                   # working tree + untracked files vs HEAD
+python3 scripts/scope_meter.py --task &quot;fix float total&quot; --allow &quot;src/cart.py,tests/*&quot;
+python3 scripts/scope_meter.py --staged                          # only what&#x27;s staged
+python3 scripts/scope_meter.py --base origin/main                # working tree vs a ref
+python3 scripts/scope_meter.py --range HEAD~1..HEAD              # one commit; A...B uses the merge base
+python3 scripts/scope_meter.py --md                              # table to paste into the PR
+python3 scripts/scope_meter.py --receipt                         # &quot;Changed:&quot; and &quot;Scope:&quot; lines; you write &quot;Skipped:&quot;
+python3 scripts/scope_meter.py --json --svg scope.svg            # machine output and a 600x200 badge
+python3 scripts/scope_meter.py --fail-above 40                   # exit 1 above 40, for CI</code></pre>
+<p>It counts: files touched, files outside <code>--allow</code> (globs or folders, comma list or repeated), lines added and removed (test and lock files not counted), new and deleted files, whitespace-only lines and files (<code>git diff</code> vs <code>git diff -w</code>), definitions renamed in place, new dependencies in <code>package.json</code>, <code>requirements*.txt</code>, <code>pyproject.toml</code>, <code>go.mod</code>, <code>Cargo.toml</code> and <code>*.csproj</code>, new config or flag files, new classes, interfaces and factories, comment-only lines, and whether any test file was touched.</p>
+<p>The score is 0–100 from the <code>WEIGHTS</code> dict at the top of the script (points per unit, free allowance, cap for each signal). Verdicts: up to 15 <code>surgical</code>, up to 40 <code>a bit wide</code>, above that <code>scope creep</code>. <code>--task</code> waives a signal the task asked for, so &quot;rename X to Y&quot; does not score renamed definitions. Every number is a heuristic ([references/sources.md](references/sources.md)): read the top offenders, not just the score. A large, correct feature scores high, and a one-line wrong fix scores 0.</p>
+<p>Exit codes: <code>0</code> report written · <code>1</code> score above <code>--fail-above</code> · <code>2</code> not a git repo, unknown ref or bad arguments.</p>
+<p>When you run it yourself after a task, quote the score in the receipt and explain any offender you kept on purpose (a dependency the user approved, a file the fix had to touch).</p>
+<h3>Optional: receipt on every stop (Claude Code)</h3>
+<p>Only set this up if the user asks. Copy the script into the project and add a <code>Stop</code> hook to <code>.claude/settings.json</code> (shared with the team) or <code>.claude/settings.local.json</code> (this user only). Merge it into any existing <code>hooks</code> object; don&#x27;t replace it.</p>
+<pre><code>mkdir -p .claude/hooks &amp;&amp; cp scripts/scope_meter.py .claude/hooks/scope_meter.py</code></pre>
+<pre><code>{
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 \&quot;${CLAUDE_PROJECT_DIR}\&quot;/.claude/hooks/scope_meter.py --hook&quot; }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>With <code>--hook</code> it reads the hook input from stdin, uses its <code>cwd</code>, and prints <code>{&quot;systemMessage&quot;: &quot;&lt;receipt&gt;&quot;}</code>, which Claude Code shows to the user. The receipt covers everything uncommitted against HEAD, not only the last turn&#x27;s edits. It always exits 0, even on a bad flag, and never returns <code>decision: &quot;block&quot;</code>, so it can&#x27;t keep the agent running or loop. Outside a git repo, or with nothing changed, it prints nothing. Add <code>--allow</code> or <code>--task</code> to the command if the project has a fixed scope. Stop hooks take no <code>matcher</code>.</p>
+<h3>What not to do</h3>
+<ul><li>Don&#x27;t ask about every assumption. One load-bearing question beats five cautious ones.</li><li>Don&#x27;t shrink the diff by skipping work the task needs: broken callers, the failing test, the migration.</li><li>Don&#x27;t sneak in a refactor because the score is low, and don&#x27;t split a creep across commits to hide it.</li><li>Don&#x27;t claim a check passed that you didn&#x27;t run.</li><li>Don&#x27;t install the hook unless the user asked for it.</li></ul></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/surgical-coder">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../agent-memory-keeper/"><h3>🧠 agent-memory-keeper</h3><p>Project memory (MEMORY.md) plus session handoffs (HANDOFF.md) so the next session picks up where this one stopped</p></a><a class="card" href="../claude-md-doctor/"><h3>🩺 claude-md-doctor</h3><p>Lint CLAUDE.md and AGENTS.md for token cost, dead paths, duplicates, contradictions and fluff, then rewrite it tighter</p></a><a class="card" href="../skill-creator-pro/"><h3>🛠️ skill-creator-pro</h3><p>Turn any workflow into a well-written SKILL.md, with a linter to validate it</p></a><a class="card" href="../skill-finder/"><h3>🧭 skill-finder</h3><p>Describe a task, get the right existing skill with why it fits, and install it only on your OK</p></a><a class="card" href="../skills-doctor/"><h3>🩺 skills-doctor</h3><p>Audit your installed skills for broken frontmatter, vague triggers, conflicts and leaked secrets</p></a><a class="card" href="../terse-mode/"><h3>✂️ terse-mode</h3><p>Shorter, denser agent replies that never cut code, commands, numbers or safety warnings</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-11</div></footer>
+</body></html>

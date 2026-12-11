@@ -1,6 +1,6 @@
 # Agent Skills by Milad Ahmadi
 
-> 91 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
+> 95 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
 
 ## Skills
 
@@ -19,6 +19,7 @@
 - [bug-detective](https://milad-ahmd.github.io/agent-skills/skills/bug-detective/): Debug by reproducing first, logging hypotheses and auto-bisecting the commit that broke it
 - [bus-factor](https://milad-ahmd.github.io/agent-skills/skills/bus-factor/): Finds the code only one person knows, scores your bus factor, and plans the handover
 - [changelog-from-git](https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/): Polished release notes and CHANGELOG entries from git history
+- [claude-md-doctor](https://milad-ahmd.github.io/agent-skills/skills/claude-md-doctor/): Lint CLAUDE.md and AGENTS.md for token cost, dead paths, duplicates, contradictions and fluff, then rewrite it tighter
 - [code-rings](https://milad-ahmd.github.io/agent-skills/skills/code-rings/): Your codebase as tree rings: how old the surviving code is, by year, as an image to post
 - [code-vuln-hunter](https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/): Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate
 - [codebase-explainer](https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/): Onboarding guide built from a real import graph: entry points, hubs, cycles, Mermaid and an interactive map
@@ -36,6 +37,7 @@
 - [dependency-weigh-in](https://milad-ahmd.github.io/agent-skills/skills/dependency-weigh-in/): Weigh node_modules, venvs and Go modules in floppy disks and Doom copies, then find what to slim
 - [dev-personality](https://milad-ahmd.github.io/agent-skills/skills/dev-personality/): Your 4-letter coding-style type from your real code and commits, with a shareable card
 - [dev-wrapped](https://milad-ahmd.github.io/agent-skills/skills/dev-wrapped/): Your year in code from your own git history: streaks, hours, languages, an archetype and a shareable card
+- [distinctive-frontend](https://milad-ahmd.github.io/agent-skills/skills/distinctive-frontend/): Build a new UI with a committed design direction, and flag the generic AI look in the code
 - [dockerize-anything](https://milad-ahmd.github.io/agent-skills/skills/dockerize-anything/): Detect your stack, lint your Dockerfile, then write a small, secure one
 - [domain-modeler](https://milad-ahmd.github.io/agent-skills/skills/domain-modeler/): Glossary, aggregates, bounded contexts and events grounded in your code's real names; flags synonym drift
 - [durable-agent-workflows](https://milad-ahmd.github.io/agent-skills/skills/durable-agent-workflows/): Resume a crashed Python agent job where it stopped, without re-paying finished model calls
@@ -72,6 +74,7 @@
 - [resume-hiring-manager](https://milad-ahmd.github.io/agent-skills/skills/resume-hiring-manager/): A mock interview with a hiring manager built from your resume, scored, with a hire or no-hire verdict
 - [resume-recruiter](https://milad-ahmd.github.io/agent-skills/skills/resume-recruiter/): Find the keywords and skills your resume lacks for a target role, from real job postings
 - [resume-rewriter](https://milad-ahmd.github.io/agent-skills/skills/resume-rewriter/): Rewrite resume bullets in XYZ form without inventing facts, asking you for the missing numbers
+- [roast-my-code](https://milad-ahmd.github.io/agent-skills/skills/roast-my-code/): Roast a file or repo with real metrics: complexity, giant functions, naming crimes, then the fix plan and a card
 - [roast-my-github](https://milad-ahmd.github.io/agent-skills/skills/roast-my-github/): Get your GitHub profile roasted with real data, then a scorecard and glow-up plan
 - [screenshot-to-component](https://milad-ahmd.github.io/agent-skills/skills/screenshot-to-component/): Screenshot or mockup to a component built with your design system
 - [seo-blog-writer](https://milad-ahmd.github.io/agent-skills/skills/seo-blog-writer/): SEO blog posts that rank: intent research, outline, meta tags, FAQ and schema
@@ -85,6 +88,7 @@
 - [sql-optimizer](https://milad-ahmd.github.io/agent-skills/skills/sql-optimizer/): Explain slow SQL queries and get index and rewrite fixes
 - [stack-roast](https://milad-ahmd.github.io/agent-skills/skills/stack-roast/): Roast a project's tech stack: libraries doing the same job, deprecated picks, mixed lockfiles
 - [startup-idea-validator](https://milad-ahmd.github.io/agent-skills/skills/startup-idea-validator/): Stress-test a startup idea with a VC, customer and competitor panel, cheap experiments and a verdict
+- [surgical-coder](https://milad-ahmd.github.io/agent-skills/skills/surgical-coder/): Keeps a coding agent's changes small and on-task, and scores each diff for scope creep
 - [tdd-loop](https://milad-ahmd.github.io/agent-skills/skills/tdd-loop/): One behaviour at a time, red-green-refactor, with a guard that blocks editing or skipping tests to get green
 - [tech-debt-receipt](https://milad-ahmd.github.io/agent-skills/skills/tech-debt-receipt/): Every TODO, FIXME, hack and lint suppression, aged with git blame and printed as a receipt, plus a payoff plan
 - [terse-mode](https://milad-ahmd.github.io/agent-skills/skills/terse-mode/): Shorter, denser agent replies that never cut code, commands, numbers or safety warnings

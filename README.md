@@ -2,17 +2,17 @@
 
 # 🧰 Agent Skills
 
-### 91 tested skills that make Claude Code, Cursor, Codex and Cline do real work
+### 95 tested skills that make Claude Code, Cursor, Codex and Cline do real work
 
 Review PRs · resolve merge conflicts · find dead code · block dangerous commands · roast your GitHub · write launch posts
 
 [![Stars](https://img.shields.io/github/stars/milad-ahmd/agent-skills?style=social)](https://github.com/milad-ahmd/agent-skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![Skills](https://img.shields.io/badge/skills-91-orange)
-![Unit tests](https://img.shields.io/badge/unit%20tests-2014-blue)
+![Skills](https://img.shields.io/badge/skills-95-orange)
+![Unit tests](https://img.shields.io/badge/unit%20tests-2177-blue)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 
-[Install](#-install-in-10-seconds) · [Start here](#-start-with-these-three) · [All 91 skills](#-all-91-skills) · [🌐 Website](https://milad-ahmd.github.io/agent-skills/) · [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new)
+[Install](#-install-in-10-seconds) · [Start here](#-start-with-these-three) · [All 95 skills](#-all-95-skills) · [🌐 Website](https://milad-ahmd.github.io/agent-skills/) · [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new)
 
 <img src="assets/demo-install.gif" alt="Installing agent-skills with one command" width="760"/>
 
@@ -26,8 +26,8 @@ Review PRs · resolve merge conflicts · find dead code · block dangerous comma
 
 Most skills are a prompt. These do the homework first.
 
-- ⚙️ **Real data, not guesses.** 74 skills run a script before the agent writes anything: your git history, your files, the GitHub API. The agent works from what is actually there.
-- 🧪 **Tested like code.** 2,014 unit tests run on every push, every `SKILL.md` is linted in strict mode, and trigger evals check that each skill loads for its own prompts and not for its neighbours'.
+- ⚙️ **Real data, not guesses.** 78 skills run a script before the agent writes anything: your git history, your files, the GitHub API. The agent works from what is actually there.
+- 🧪 **Tested like code.** 2,177 unit tests run on every push, every `SKILL.md` is linted in strict mode, and trigger evals check that each skill loads for its own prompts and not for its neighbours'.
 - 🛑 **Safe by default.** The scripts never change your code unless you pass a flag for it, and anything that pushes, deletes, posts or rewrites history waits for your OK.
 - 🕶️ **Anonymous by default.** Shareable cards and reports leave out names, emails and file paths unless you ask for them.
 
@@ -39,7 +39,7 @@ Most skills are a prompt. These do the homework first.
 /plugin install developer-pack --marketplace milad-ahmd/agent-skills
 ```
 
-Other packs: `startup-cto-pack`, `indie-hacker-pack`, `fun-pack`, `creator-pack`, `marketer-pack`, `skill-builder-pack`, `local-business-pack`, `job-seeker-pack`, `security-pack`, or `all-skills` for all 91.
+Other packs: `startup-cto-pack`, `indie-hacker-pack`, `fun-pack`, `creator-pack`, `marketer-pack`, `skill-builder-pack`, `local-business-pack`, `job-seeker-pack`, `security-pack`, or `all-skills` for all 95.
 
 > **Why a pack?** Claude Code shows the model every installed skill's description on each turn, in a listing capped at 1% of the context window. When the listing is over the cap, the least-used skills keep only their names, so Claude is less likely to pick them on its own ([docs](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short)). Install the skills you use, and run `/doctor` to see what the listing costs. `skills-doctor` reports the same total for any skills folder.
 
@@ -145,7 +145,7 @@ Try: *"Tell me the story of this codebase"*
 |---|---|
 | <img src="assets/demo-env-secrets-guard.gif" width="420" alt="env-secrets-guard scanning a repo and listing a leaked key with its file and line"/> | <img src="assets/demo-skills-doctor.gif" width="420" alt="skills-doctor linting a skills folder and reporting errors, warnings and overlaps"/> |
 
-## 📚 All 91 skills
+## 📚 All 95 skills
 
 ⚙️ = ships a script that collects real data (git history, API results, files) before the agent writes anything.
 
@@ -171,6 +171,7 @@ Try: *"Tell me the story of this codebase"*
 | 🌶️ [**stack-roast**](skills/stack-roast) ⚙️ | Roasts your stack from its manifests: three state managers, two date libraries, deprecated picks, mixed lockfiles, with a score card and what to remove first | *"Roast our tech stack"* |
 | 🏆 [**repo-tier-list**](skills/repo-tier-list) ⚙️ | Every public repo of a GitHub user ranked S to F as a tier-list image, from README, license, CI, tests, recent pushes and stars, plus the cheapest moves up a tier | *"Make a tier list of my GitHub repos"* |
 | 🧬 [**ai-code-census**](skills/ai-code-census) ⚙️ | How much of a repo came from disclosed AI coding agents (Claude, Copilot, Cursor, Codex, Aider, Devin co-author trailers and bot commits), by commit, lines added and code alive today, with a card that always says undisclosed AI leaves no trace | *"How much of this repo was written with AI?"* |
+| 🌶️ [**roast-my-code**](skills/roast-my-code) ⚙️ | Roasts a file or repo with real numbers (cyclomatic complexity, 700-line functions, nesting, magic numbers, `data2` and `tmp` names), crowns its worst function, then plans the refactor. The card shows numbers, never your code | *"Roast my code"* |
 | 🌳 [**code-rings**](skills/code-rings) ⚙️ | Your codebase as tree rings: one ring per year of code still alive, as thick as its share of lines, plus the oldest surviving line and how much is older than 1, 3 and 5 years | *"Draw this repo as tree rings"* |
 | 🧠 [**dev-personality**](skills/dev-personality) ⚙️ | A 4-letter coding-style type (Tidy or Chaotic, Documenter or Silent, Guarded or Wild, Early or Night) computed from your code and commits, with the raw numbers so you can argue with it | *"What kind of developer am I?"* |
 | 📅 [**meeting-wrapped**](skills/meeting-wrapped) ⚙️ | Your year in meetings from a calendar .ics export: hours, share of the work week, what each recurring sync cost, focus time left and an archetype. No titles or names on the card | *"Wrap up my year in meetings"* |
@@ -201,6 +202,7 @@ Try: *"Tell me the story of this codebase"*
 | Skill | What it does | Try saying |
 |---|---|---|
 | 💅 [**ui-taste**](skills/ui-taste) ⚙️ | Scores CSS and Tailwind 0-100 for one-off font sizes, near-duplicate colours, off-grid spacing and weak contrast, then folds them into tokens without a redesign | *"Our app looks amateur, tidy it up"* |
+| 🎨 [**distinctive-frontend**](skills/distinctive-frontend) ⚙️ | Builds new UI around a chosen design direction (8 included, with Google Fonts pairings and contrast-checked palettes), then flags the default AI look: Inter only, purple gradients, the centred hero, three-card grids, emoji icons, low contrast | *"Design a landing page that doesn't look AI-made"* |
 | 🖼️ [**screenshot-to-component**](skills/screenshot-to-component) | Screenshot → component in *your* design system | *"Build this screenshot as a component"* |
 | ♿ [**a11y-fixer**](skills/a11y-fixer) ⚙️ | Scans HTML, JSX, Vue and Svelte for WCAG 2.2 failures, then fixes them in code | *"Make this app accessible"* |
 
@@ -259,6 +261,8 @@ Try: *"Tell me the story of this codebase"*
 | 🩺 [**skills-doctor**](skills/skills-doctor) ⚙️ | Audit your installed skills for broken frontmatter, vague triggers, conflicts and leaked secrets, and see what their descriptions cost in Claude Code's skill listing | *"Check my installed skills"* |
 | 🧭 [**skill-finder**](skills/skill-finder) ⚙️ | Describe a task and get the right existing skill, why it fits and how to install it, from this collection or the wider skills.sh registry | *"Is there a skill for turning meeting notes into tickets?"* |
 | ✂️ [**terse-mode**](skills/terse-mode) ⚙️ | Shorter, denser replies that cut preamble, recaps and filler but never code, commands, numbers or safety warnings | *"terse on"* |
+| 🔪 [**surgical-coder**](skills/surgical-coder) ⚙️ | Rules that keep a coding agent on task (state assumptions, define done, change only what's needed, verify, end with a receipt), plus a scope-creep meter that scores the diff for unrelated files, reformatting and new dependencies |  *"Keep your changes minimal and tell me what you skipped"* |
+| 🩺 [**claude-md-doctor**](skills/claude-md-doctor) ⚙️ | Audits CLAUDE.md, AGENTS.md, Cursor and Copilot rules for the tokens they cost every turn, dead paths and scripts, duplicates, contradictions, stale versions and fluff, then rewrites them tighter with your OK | *"Audit my CLAUDE.md"* |
 
 ## 🛠️ Ops & Growth
 
@@ -327,11 +331,11 @@ A skill is a folder with a `SKILL.md` file: YAML frontmatter (`name`, `descripti
 
 - **Linted on every push** with [skills-doctor](skills/skills-doctor): frontmatter, trigger language, overlapping descriptions, missing scripts, leaked secrets. Lint your own skills in CI with the [Skills Doctor Action](https://github.com/milad-ahmd/skills-doctor#-use-it-in-ci).
 - **Trigger evals** in [`evals/`](evals): every skill has prompts that should load it and prompts that belong to a neighbor. CI runs a free offline check on every push; `python3 scripts/run_trigger_evals.py --live` runs them against Claude Code itself.
-- **Unit tests** for every skill script (2,014 at v5.17), run in CI on every push.
+- **Unit tests** for every skill script (2,177 at v5.18), run in CI on every push.
 
 ## 🗺️ Roadmap
 
-All 91 skills have shipped ([changelog](CHANGELOG.md)). Next up is your idea:
+All 95 skills have shipped ([changelog](CHANGELOG.md)). Next up is your idea:
 
 👉 [Request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
