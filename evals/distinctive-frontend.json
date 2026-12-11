@@ -1,0 +1,15 @@
+{
+  "skill": "distinctive-frontend",
+  "should_trigger": [
+    "Build the marketing site for our ceramics studio from scratch. I don't want it to look like every other template out there",
+    "We're starting a new Next.js app for a jazz festival. Pick a visual direction first, fonts and colours, before you write components",
+    "every frontend you generate has Inter, a purple gradient and three feature cards. give me something with an actual point of view for this new dashboard",
+    "Propose three different art directions for a new indie bookshop homepage, then build the one I pick",
+    "Before we ship the new pricing page, check the code for the default AI look: centred hero, emoji icons, glass on everything"
+  ],
+  "should_not_trigger": [
+    "Our existing app has eleven font sizes and six near-identical greys. Consolidate them into tokens without changing the look",
+    "Roast our homepage, the headline is vague and nobody clicks the signup button",
+    "Here's a screenshot of a settings screen from Figma, build it as a React component with our Button and Card"
+  ]
+}
