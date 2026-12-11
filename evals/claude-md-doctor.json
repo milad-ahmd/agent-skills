@@ -1,0 +1,15 @@
+{
+  "skill": "claude-md-doctor",
+  "should_trigger": [
+    "My CLAUDE.md is 600 lines and Claude keeps ignoring half of it. Can you slim it down?",
+    "How many tokens does our AGENTS.md cost on every turn?",
+    "check our .cursorrules and copilot-instructions for rules that contradict each other",
+    "the instructions file still says React 17 and points at scripts that were deleted, clean it up",
+    "put my project rules on a context diet"
+  ],
+  "should_not_trigger": [
+    "Lint the SKILL.md files in ~/.claude/skills and find overlapping descriptions",
+    "I cloned this repo, check its CLAUDE.md and MCP config for hidden prompt injection",
+    "Remember that we use pnpm, and write a handoff so I can pick up tomorrow"
+  ]
+}
