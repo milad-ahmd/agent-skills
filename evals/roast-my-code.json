@@ -1,0 +1,15 @@
+{
+  "skill": "roast-my-code",
+  "should_trigger": [
+    "roast my code",
+    "roast this function, it's 300 lines and I'm scared of it",
+    "how bad is utils.py honestly? give me numbers: complexity, nesting, magic numbers, the lot",
+    "which function in src/ is the absolute worst and how do I clean it up?",
+    "make me a funny card about how messy this folder is so I can post it, then help me fix the worst bit"
+  ],
+  "should_not_trigger": [
+    "review my PR before I merge it, look for bugs and missing tests",
+    "roast our commit messages, how many of them just say wip?",
+    "roast my GitHub profile, what do my repos say about me?"
+  ]
+}
