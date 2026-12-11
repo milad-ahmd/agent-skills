@@ -1,6 +1,6 @@
 {
  "source": "milad-ahmd/agent-skills",
- "count": 91,
+ "count": 95,
  "skills": [
   {
    "name": "a11y-fixer",
@@ -165,6 +165,17 @@
    "examples": [
     "Write release notes since the last tag",
     "Draft the GitHub release for v2.0"
+   ]
+  },
+  {
+   "name": "claude-md-doctor",
+   "emoji": "🩺",
+   "tagline": "Lint CLAUDE.md and AGENTS.md for token cost, dead paths, duplicates, contradictions and fluff, then rewrite it tighter",
+   "category": "Agent Productivity",
+   "description": "Trims CLAUDE.md, AGENTS.md and Cursor or Copilot rules files by token cost per turn, dead paths, and duplicate, contradictory or vague rules. Use when instruction files grow long or get ignored, or for a context diet.",
+   "examples": [
+    "Audit my CLAUDE.md",
+    "Why is my AGENTS.md so long"
    ]
   },
   {
@@ -352,6 +363,17 @@
    "examples": [
     "Make me a Spotify Wrapped for my code this year",
     "How many commits did I make in 2026 and when do I code?"
+   ]
+  },
+  {
+   "name": "distinctive-frontend",
+   "emoji": "🎨",
+   "tagline": "Build a new UI with a committed design direction, and flag the generic AI look in the code",
+   "category": "Frontend",
+   "description": "Commits to a bold visual direction before building a new frontend (type pairing, palette, signature detail), then flags the default AI look in the code. Use when starting a new page, app or site that shouldn't look like a stock template.",
+   "examples": [
+    "Design a landing page that doesn't look AI-made",
+    "Check this UI for the generic AI look"
    ]
   },
   {
@@ -751,6 +773,17 @@
    ]
   },
   {
+   "name": "roast-my-code",
+   "emoji": "🌶️",
+   "tagline": "Roast a file or repo with real metrics: complexity, giant functions, naming crimes, then the fix plan and a card",
+   "category": "Fun & Viral",
+   "description": "Roasts a file, folder or function with real metrics (function length, cyclomatic complexity, nesting, magic numbers, naming crimes), crowns its worst function, then plans the fix. Use when asked to roast my code, this file or this function.",
+   "examples": [
+    "Roast my code",
+    "Roast this file"
+   ]
+  },
+  {
    "name": "roast-my-github",
    "emoji": "🔥",
    "tagline": "Get your GitHub profile roasted with real data, then a scorecard and glow-up plan",
@@ -893,6 +926,17 @@
    "examples": [
     "Validate my startup idea: ...",
     "What could kill this idea?"
+   ]
+  },
+  {
+   "name": "surgical-coder",
+   "emoji": "🔪",
+   "tagline": "Keeps a coding agent's changes small and on-task, and scores each diff for scope creep",
+   "category": "Agent Productivity",
+   "description": "Keeps agent edits surgical for the session (goal, assumptions, done checks, smallest change, receipt) and scores the change for scope creep. Use when the user wants minimal edits, only what's needed, no scope creep or says the agent over-engineers.",
+   "examples": [
+    "Keep your changes minimal",
+    "How much scope creep is in this diff"
    ]
   },
   {

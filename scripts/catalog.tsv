@@ -89,3 +89,7 @@ code-vuln-hunter	🪲	Find injectable code (SQL, command, eval, SSRF, XSS, unsaf
 api-auth-auditor	🛂	Map every API route's auth, roles and rate limits, then flag anonymous writes, IDOR and unthrottled logins	Security & Maintenance	Which API endpoints have no auth|Check our API for IDOR before release
 iac-security-check	🏗️	Catch insecure Terraform, Kubernetes, Helm, compose and Dockerfile settings before deploy, with fixed snippets	Security & Maintenance	Audit our Kubernetes manifests for security|Find public buckets and open ports in our Terraform
 package-vetter	🧪	Vet npm or PyPI packages before install: typosquats, hallucinated names, install scripts, brand-new releases	Security & Maintenance	Is this npm package safe to install|Check the packages the AI suggested before I install them
+surgical-coder	🔪	Keeps a coding agent's changes small and on-task, and scores each diff for scope creep	Agent Productivity	Keep your changes minimal|How much scope creep is in this diff
+roast-my-code	🌶️	Roast a file or repo with real metrics: complexity, giant functions, naming crimes, then the fix plan and a card	Fun & Viral	Roast my code|Roast this file
+claude-md-doctor	🩺	Lint CLAUDE.md and AGENTS.md for token cost, dead paths, duplicates, contradictions and fluff, then rewrite it tighter	Agent Productivity	Audit my CLAUDE.md|Why is my AGENTS.md so long
+distinctive-frontend	🎨	Build a new UI with a committed design direction, and flag the generic AI look in the code	Frontend	Design a landing page that doesn't look AI-made|Check this UI for the generic AI look
