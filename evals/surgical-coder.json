@@ -1,0 +1,15 @@
+{
+  "skill": "surgical-coder",
+  "should_trigger": [
+    "Fix the null check in parseUser and nothing else. Minimal edits, no scope creep please.",
+    "last time a one line fix turned into a new class, a config file and two new packages. don't do that again on this bug",
+    "Only change what's needed to make the date parser handle ISO weeks. Don't touch formatting or rename stuff.",
+    "Before you merge your branch, score how much scope creep is in the change against what I asked for",
+    "For this session keep every diff tiny and tell me exactly what you changed and what you skipped at the end"
+  ],
+  "should_not_trigger": [
+    "Let's build the shopping cart test-first: red, green, refactor, one test at a time.",
+    "Your answers are way too wordy, cut the fluff and just give me the commands.",
+    "Review PR #318 for bugs, security holes and missing tests and post comments on GitHub."
+  ]
+}
