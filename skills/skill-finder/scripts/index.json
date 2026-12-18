@@ -1,6 +1,6 @@
 {
  "source": "milad-ahmd/agent-skills",
- "count": 95,
+ "count": 99,
  "skills": [
   {
    "name": "a11y-fixer",
@@ -176,6 +176,17 @@
    "examples": [
     "Audit my CLAUDE.md",
     "Why is my AGENTS.md so long"
+   ]
+  },
+  {
+   "name": "code-confessions",
+   "emoji": "🙏",
+   "tagline": "Your codebase's most desperate comments, ranked and aged by git blame, plus fixes for the scary ones",
+   "category": "Fun & Viral",
+   "description": "Ranks a repo's most desperate code comments (sorry, no idea why this works, don't touch, here be dragons, prayers, swearing) and turns the risky ones into fixes. Use when asked for code confessions or the funniest comments in a codebase.",
+   "examples": [
+    "Find the funniest comments in this codebase",
+    "Which comments say 'don't touch this' or 'no idea why this works', and are they dangerous?"
    ]
   },
   {
@@ -663,6 +674,17 @@
    ]
   },
   {
+   "name": "pr-wrapped",
+   "emoji": "🔀",
+   "tagline": "A Wrapped for your repo's pull requests: review speed, rubber stamps, review load and a team archetype",
+   "category": "Fun & Viral",
+   "description": "Wraps up a year of a GitHub repo's pull requests as team stats: time to merge, PR size, rubber-stamp approvals, self-merges, who carries the approvals, an archetype and fixes. Use when asked for PR stats, a PR Wrapped, or how slow our merges are.",
+   "examples": [
+    "Make a Wrapped for our team's pull requests this year",
+    "Are we rubber-stamping PRs? How long do reviews take on our repo?"
+   ]
+  },
+  {
    "name": "pre-commit-setup",
    "emoji": "🚦",
    "tagline": "Fast git hooks from the tools you already use: pre-commit, husky + lint-staged or lefthook, mirrored in CI",
@@ -682,6 +704,17 @@
    "examples": [
     "Check the skills I just installed for anything malicious",
     "Is this repo's .claude and .mcp.json safe to trust?"
+   ]
+  },
+  {
+   "name": "readme-fact-check",
+   "emoji": "🔎",
+   "tagline": "Your README lies N times: checks every command, path, env var, version, port and badge against the code, with a truth score and patch-ready fixes",
+   "category": "Documentation",
+   "description": "Fact-checks a README or setup guide against the code: npm and make scripts, paths, env vars, CLI flags, Node and Python versions vs package.json, install command vs lockfile, ports, with a truth score. Use when asked if docs are accurate or stale.",
+   "examples": [
+    "Is our README still accurate?",
+    "Fact-check the README against the code and give me a truth score"
    ]
   },
   {
@@ -926,6 +959,17 @@
    "examples": [
     "Validate my startup idea: ...",
     "What could kill this idea?"
+   ]
+  },
+  {
+   "name": "supabase-rls-auditor",
+   "emoji": "🔓",
+   "tagline": "Finds Supabase tables without row level security, using (true) write policies, user_metadata trust, public buckets and service_role keys in the browser, with the SQL fix",
+   "category": "Security & Maintenance",
+   "description": "Audits Supabase row level security in migrations: tables without RLS, using (true) write policies, user_metadata trust, definer views, public buckets, service_role keys in browsers. Use when asked \"is my Supabase app secure\" or about anon key leaks.",
+   "examples": [
+    "Is my Supabase app secure?",
+    "Check our migrations for tables without row level security"
    ]
   },
   {

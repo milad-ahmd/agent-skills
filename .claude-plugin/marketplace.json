@@ -5,13 +5,13 @@
     "email": "miladahmadi803@gmail.com"
   },
   "metadata": {
-    "description": "95 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
-    "version": "5.18.0"
+    "description": "99 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
+    "version": "5.19.0"
   },
   "plugins": [
     {
       "name": "all-skills",
-      "description": "All 95 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
+      "description": "All 99 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
       "source": "./",
       "strict": false,
       "skills": [
@@ -31,6 +31,7 @@
         "./skills/bus-factor",
         "./skills/changelog-from-git",
         "./skills/claude-md-doctor",
+        "./skills/code-confessions",
         "./skills/code-rings",
         "./skills/code-vuln-hunter",
         "./skills/codebase-explainer",
@@ -75,8 +76,10 @@
         "./skills/package-vetter",
         "./skills/plan-griller",
         "./skills/pr-reviewer-pro",
+        "./skills/pr-wrapped",
         "./skills/pre-commit-setup",
         "./skills/prompt-injection-scanner",
+        "./skills/readme-fact-check",
         "./skills/readme-glow-up",
         "./skills/repo-card",
         "./skills/repo-diet",
@@ -99,6 +102,7 @@
         "./skills/sql-optimizer",
         "./skills/stack-roast",
         "./skills/startup-idea-validator",
+        "./skills/supabase-rls-auditor",
         "./skills/surgical-coder",
         "./skills/tdd-loop",
         "./skills/tech-debt-receipt",
@@ -133,7 +137,9 @@
         "./skills/github-portfolio",
         "./skills/repo-card",
         "./skills/website-security-check",
-        "./skills/distinctive-frontend"
+        "./skills/distinctive-frontend",
+        "./skills/readme-fact-check",
+        "./skills/supabase-rls-auditor"
       ]
     },
     {
@@ -213,7 +219,9 @@
         "./skills/stack-roast",
         "./skills/threat-modeler",
         "./skills/api-auth-auditor",
-        "./skills/iac-security-check"
+        "./skills/iac-security-check",
+        "./skills/pr-wrapped",
+        "./skills/supabase-rls-auditor"
       ]
     },
     {
@@ -252,7 +260,8 @@
         "./skills/code-vuln-hunter",
         "./skills/package-vetter",
         "./skills/surgical-coder",
-        "./skills/claude-md-doctor"
+        "./skills/claude-md-doctor",
+        "./skills/readme-fact-check"
       ]
     },
     {
@@ -296,7 +305,9 @@
         "./skills/code-rings",
         "./skills/dev-personality",
         "./skills/meeting-wrapped",
-        "./skills/roast-my-code"
+        "./skills/roast-my-code",
+        "./skills/code-confessions",
+        "./skills/pr-wrapped"
       ]
     },
     {
@@ -330,7 +341,8 @@
         "./skills/code-vuln-hunter",
         "./skills/api-auth-auditor",
         "./skills/iac-security-check",
-        "./skills/package-vetter"
+        "./skills/package-vetter",
+        "./skills/supabase-rls-auditor"
       ]
     }
   ]
