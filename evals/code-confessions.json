@@ -1,0 +1,17 @@
+{
+  "skill": "code-confessions",
+  "should_trigger": [
+    "find the funniest comments in this codebase",
+    "what are the most desperate comments our devs left? I want the 'sorry' and 'no idea why this works' ones",
+    "scan the repo for comments like 'don't touch this' or 'here be dragons' and tell me which ones are actually dangerous",
+    "make a shareable card of the best code confessions in our monorepo, swear words censored please",
+    "our old PHP app is full of apologies and prayers in the comments. rank them, then help me fix the scary code behind them"
+  ],
+  "should_not_trigger": [
+    "how many TODOs and FIXMEs are in this repo and how old are they?",
+    "roast this function, it's 400 lines and I'm scared of it",
+    "roast our commit messages, half of them just say 'fix'",
+    "find every eslint-disable and noqa comment and tell me which ones hide real problems",
+    "add docstrings and helpful comments to the functions in utils.py"
+  ]
+}

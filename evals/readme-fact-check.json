@@ -1,0 +1,17 @@
+{
+  "skill": "readme-fact-check",
+  "should_trigger": [
+    "Is our README still accurate? I think half the commands in it don't exist anymore",
+    "Fact-check the README against the code",
+    "Check whether the npm scripts, make targets and env vars in our docs match what the repo actually has",
+    "How many times does my README lie? Give me a truth score I can share",
+    "The setup guide says Node 16 and npm install, but I'm not sure that's true anymore. Verify the docs against package.json and the lockfile."
+  ],
+  "should_not_trigger": [
+    "Rewrite our README so it looks professional and gets more GitHub stars",
+    "Find the broken links and anchors in our README's table of contents",
+    "Explain how this codebase works and where requests flow",
+    "Check the repo for leaked API keys and a committed .env file before we open-source it",
+    "Write a CONTRIBUTING.md for this project"
+  ]
+}

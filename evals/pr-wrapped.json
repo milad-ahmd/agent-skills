@@ -1,0 +1,17 @@
+{
+  "skill": "pr-wrapped",
+  "should_trigger": [
+    "Make a Spotify Wrapped for our team's pull requests on acme/api this year",
+    "How long do PRs wait for a first review in our repo, and what's our median time to merge?",
+    "Are we rubber-stamping PRs? Check how many big PRs got approved within minutes with no comments",
+    "Give me a year in review of our repo's PRs: biggest PR, longest-open one, who does most of the reviews, and a shareable card",
+    "One person seems to review everything on our team. Pull the GitHub PR stats and tell me how lopsided the review load is"
+  ],
+  "should_not_trigger": [
+    "Make me a GitHub wrapped of my own commits this year: streaks, languages, night owl stats",
+    "Review PR #482 on acme/api and leave comments on the risky parts",
+    "What's the bus factor of this repo? Which files does only one person know?",
+    "Check my changes on this branch before I open a pull request",
+    "Triage the open GitHub issues on acme/api and label the duplicates"
+  ]
+}

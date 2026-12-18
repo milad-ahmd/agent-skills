@@ -1,0 +1,17 @@
+{
+  "skill": "supabase-rls-auditor",
+  "should_trigger": [
+    "is my Supabase app secure? I built it with Lovable and I'm not sure the tables are locked down",
+    "Check our supabase/migrations for tables that don't have row level security enabled.",
+    "Can someone with just the anon key read everyone's profiles? Go through our RLS policies.",
+    "I think a few of our policies are using (true) on update and delete. Find them and write the SQL to fix them.",
+    "Did we accidentally ship the service_role key to the browser? Also look for views and storage buckets that expose data."
+  ],
+  "should_not_trigger": [
+    "Which of our Express endpoints can be called without a JWT? Map every route and its middleware.",
+    "I committed my .env with a Stripe key last week. Scan git history for leaked secrets and help me rotate.",
+    "This Postgres query on the orders table takes 4 seconds. Here's the EXPLAIN ANALYZE, what index do I need?",
+    "Audit our Terraform for public S3 buckets and security groups open to 0.0.0.0/0.",
+    "Grade the security headers and TLS setup on our production domain."
+  ]
+}
