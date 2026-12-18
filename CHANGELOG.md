@@ -2,6 +2,14 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-12-19: v5.19 · four new skills
+Four new skills, each run on real code before release.
+- 🙏 **code-confessions**: finds the most desperate comments in a codebase ("sorry", "no idea why this works", "don't touch", "here be dragons"), scores them, ages each with git blame, and lists them. Comments that point at real risk become a fix list. Plain TODO/FIXME markers stay with tech-debt-receipt. Swearing is censored and authors, emails and @handles are hidden unless you ask. On the Python standard library, the top three picks were all real confessions.
+- 🔀 **pr-wrapped**: a year of a repo's pull requests from `gh`: median and p90 time to first review and to merge, rubber-stamp rate, merges with no outside review, weekend and late-night merges, review load per reviewer and a team archetype, then process fixes. Bots are excluded. If the rate limit cuts a fetch short, the report says how much it covered. Five public repos gave three different archetypes.
+- 🔎 **readme-fact-check**: checks README and docs claims against the repo: npm/pnpm/yarn scripts, make targets, paths, env vars read but not documented, version pins, the install command vs the lockfile, workflow badges and ports. Each finding has a confidence level; you get a truth score and a patch that `git apply` accepts. Every high-confidence finding from 8 real repos was checked by hand, and all were real.
+- 🔓 **supabase-rls-auditor**: replays Supabase migrations in order and judges the final schema. It flags tables without RLS, write policies with `using (true)`, policies that trust `user_metadata`, security definer views and functions without `search_path`, public buckets, and `service_role` keys in browser code or committed. Each finding comes with the SQL fix. It is static only. Tested on three public Supabase apps; every finding was checked by hand.
+- 2,376 unit tests in total; 82 skills run a script first.
+
 ## 2026-12-11: v5.18 · ideas from the skills people share most
 The most-shared agent skills right now are behaviour rules for coding agents, design-taste skills, and roast cards. These four are this repo's own take, each with a script, tests and a real run.
 - 🔪 **surgical-coder**: six rules for the session. State the goal and assumptions, define done as checks, make the narrowest change, touch only the files you need, verify honestly, and end with a two-line receipt. `scope_meter.py` scores a diff 0 to 100 for scope creep: files outside `--allow`, whitespace-only churn, renames, new dependencies (manifests are parsed, so version bumps don't count) and new abstractions. Works on the working tree, `--staged`, `--base` or `--range`, with an opt-in Stop hook that prints the receipt. It measures size and spread, not correctness.

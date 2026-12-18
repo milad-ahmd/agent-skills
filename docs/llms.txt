@@ -1,6 +1,6 @@
 # Agent Skills by Milad Ahmadi
 
-> 95 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
+> 99 open-source Agent Skills (SKILL.md) for Claude Code, Cursor, Codex, Cline and other AI agents. Install: `/plugin install all-skills --marketplace milad-ahmd/agent-skills` or `npx skills add milad-ahmd/agent-skills`.
 
 ## Skills
 
@@ -20,6 +20,7 @@
 - [bus-factor](https://milad-ahmd.github.io/agent-skills/skills/bus-factor/): Finds the code only one person knows, scores your bus factor, and plans the handover
 - [changelog-from-git](https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/): Polished release notes and CHANGELOG entries from git history
 - [claude-md-doctor](https://milad-ahmd.github.io/agent-skills/skills/claude-md-doctor/): Lint CLAUDE.md and AGENTS.md for token cost, dead paths, duplicates, contradictions and fluff, then rewrite it tighter
+- [code-confessions](https://milad-ahmd.github.io/agent-skills/skills/code-confessions/): Your codebase's most desperate comments, ranked and aged by git blame, plus fixes for the scary ones
 - [code-rings](https://milad-ahmd.github.io/agent-skills/skills/code-rings/): Your codebase as tree rings: how old the surviving code is, by year, as an image to post
 - [code-vuln-hunter](https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/): Find injectable code (SQL, command, eval, SSRF, XSS, unsafe deserialization) before merge, with fixes and a SARIF CI gate
 - [codebase-explainer](https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/): Onboarding guide built from a real import graph: entry points, hubs, cycles, Mermaid and an interactive map
@@ -64,8 +65,10 @@
 - [package-vetter](https://milad-ahmd.github.io/agent-skills/skills/package-vetter/): Vet npm or PyPI packages before install: typosquats, hallucinated names, install scripts, brand-new releases
 - [plan-griller](https://milad-ahmd.github.io/agent-skills/skills/plan-griller/): Grill you on a feature plan against your real code, then write a testable SPEC.md
 - [pr-reviewer-pro](https://milad-ahmd.github.io/agent-skills/skills/pr-reviewer-pro/): Senior-engineer PR reviews with severity levels, file:line evidence and suggested fixes
+- [pr-wrapped](https://milad-ahmd.github.io/agent-skills/skills/pr-wrapped/): A Wrapped for your repo's pull requests: review speed, rubber stamps, review load and a team archetype
 - [pre-commit-setup](https://milad-ahmd.github.io/agent-skills/skills/pre-commit-setup/): Fast git hooks from the tools you already use: pre-commit, husky + lint-staged or lefthook, mirrored in CI
 - [prompt-injection-scanner](https://milad-ahmd.github.io/agent-skills/skills/prompt-injection-scanner/): Scan skills, CLAUDE.md, hooks and MCP configs for prompt injection and hidden instructions
+- [readme-fact-check](https://milad-ahmd.github.io/agent-skills/skills/readme-fact-check/): Your README lies N times: checks every command, path, env var, version, port and badge against the code, with a truth score and patch-ready fixes
 - [readme-glow-up](https://milad-ahmd.github.io/agent-skills/skills/readme-glow-up/): Audit broken links and anchors, then turn your README into a star magnet
 - [repo-card](https://milad-ahmd.github.io/agent-skills/skills/repo-card/): Build a real-data social preview card (OG image) so your repo link looks good when shared
 - [repo-diet](https://milad-ahmd.github.io/agent-skills/skills/repo-diet/): Finds why a repo is heavy to clone: biggest blobs in history, committed junk, LFS candidates, a safe slim-down plan
@@ -88,6 +91,7 @@
 - [sql-optimizer](https://milad-ahmd.github.io/agent-skills/skills/sql-optimizer/): Explain slow SQL queries and get index and rewrite fixes
 - [stack-roast](https://milad-ahmd.github.io/agent-skills/skills/stack-roast/): Roast a project's tech stack: libraries doing the same job, deprecated picks, mixed lockfiles
 - [startup-idea-validator](https://milad-ahmd.github.io/agent-skills/skills/startup-idea-validator/): Stress-test a startup idea with a VC, customer and competitor panel, cheap experiments and a verdict
+- [supabase-rls-auditor](https://milad-ahmd.github.io/agent-skills/skills/supabase-rls-auditor/): Finds Supabase tables without row level security, using (true) write policies, user_metadata trust, public buckets and service_role keys in the browser, with the SQL fix
 - [surgical-coder](https://milad-ahmd.github.io/agent-skills/skills/surgical-coder/): Keeps a coding agent's changes small and on-task, and scores each diff for scope creep
 - [tdd-loop](https://milad-ahmd.github.io/agent-skills/skills/tdd-loop/): One behaviour at a time, red-green-refactor, with a guard that blocks editing or skipping tests to get green
 - [tech-debt-receipt](https://milad-ahmd.github.io/agent-skills/skills/tech-debt-receipt/): Every TODO, FIXME, hack and lint suppression, aged with git blame and printed as a receipt, plus a payoff plan

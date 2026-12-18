@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>readme-fact-check: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Your README lies N times: checks every command, path, env var, version, port and badge against the code, with a truth score and patch-ready fixes. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/readme-fact-check/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="readme-fact-check: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Your README lies N times: checks every command, path, env var, version, port and badge against the code, with a truth score and patch-ready fixes. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/readme-fact-check/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="readme-fact-check: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Your README lies N times: checks every command, path, env var, version, port and badge against the code, with a truth score and patch-ready fixes. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "readme-fact-check", "description": "Fact-checks a README or setup guide against the code: npm and make scripts, paths, env vars, CLI flags, Node and Python versions vs package.json, install command vs lockfile, ports, with a truth score. Use when asked if docs are accurate or stale.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/readme-fact-check", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, readme-fact-check, Documentation"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "readme-fact-check", "item": "https://milad-ahmd.github.io/agent-skills/skills/readme-fact-check/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Documentation</a> › readme-fact-check</p>
+<article><span class="tag">Documentation</span>
+<h1>🔎 readme-fact-check</h1><p class="lead">Your README lies N times: checks every command, path, env var, version, port and badge against the code, with a truth score and patch-ready fixes. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install readme-fact-check</h2>
+<pre><code># Claude Code (all 99 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill readme-fact-check
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- readme-fact-check</code></pre><p>Included in packs: <code>indie-hacker-pack</code>, <code>developer-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Is our README still accurate?</code></li><li><code>Fact-check the README against the code and give me a truth score</code></li></ul>
+<h2>When it triggers</h2><p>Fact-checks a README or setup guide against the code: npm and make scripts, paths, env vars, CLI flags, Node and Python versions vs package.json, install command vs lockfile, ports, with a truth score. Use when asked if docs are accurate or stale.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>README Fact-Check</h2>
+<p>&quot;Your README lies N times.&quot; Find every claim in the docs that the repo contradicts, show the evidence, and fix the docs only with the user&#x27;s yes. This skill checks facts. It does not restyle the README.</p>
+<h3>1. Run the script</h3>
+<pre><code>python3 scripts/fact_check.py /path/to/repo                    # text report, README GitHub would show
+python3 scripts/fact_check.py . --docs                         # also CONTRIBUTING.md and docs/*.md
+python3 scripts/fact_check.py . --readme docs/install.md       # one specific doc
+python3 scripts/fact_check.py . --json                         # every finding, for follow-ups
+python3 scripts/fact_check.py . --md                           # markdown table
+python3 scripts/fact_check.py . --fix-suggestions &gt; fix.patch  # git apply-able diff + manual fixes as # comments
+python3 scripts/fact_check.py . --svg truth.svg                # 1200x630 card, dark theme
+python3 scripts/fact_check.py . --svg truth.svg --square --theme light --no-credit</code></pre>
+<p>Offline and read-only: it never runs, installs or fetches anything. It skips node_modules, vendor, dist, build, .git, virtualenvs and agent worktrees.</p>
+<table><thead><tr><th>Check</th><th>A lie looks like</th><th>Top confidence</th></tr></thead><tbody><tr><td>install</td><td><code>npm install</code> but the only lockfile is <code>pnpm-lock.yaml</code> (or <code>packageManager</code> says so); <code>poetry install</code> with no Poetry project; <code>pip install -r</code> a missing file</td><td>high</td></tr><tr><td>scripts</td><td><code>npm run x</code> / <code>pnpm x</code> / <code>yarn x</code> / <code>bun run x</code> with no <code>x</code> in any <code>package.json</code>, workspaces included</td><td>high (implicit <code>yarn x</code>: medium)</td></tr><tr><td>make</td><td><code>make x</code> with no <code>x</code> target; <code>make</code> with no Makefile (CMake and autotools excepted)</td><td>high (Makefile with <code>include</code> or <code>%</code> rules: medium)</td></tr><tr><td>commands</td><td><code>python -m pkg</code>, <code>python tools/x.py</code>, <code>node x.js</code>, <code>bash x.sh</code>, <code>./x</code>, <code>cp SRC</code> naming something absent</td><td>high (file found elsewhere: medium)</td></tr><tr><td>versions</td><td>&quot;Node 18+&quot; when <code>engines.node</code> is <code>&gt;=20</code>; &quot;Python 3.9+&quot; when <code>requires-python</code> is <code>&gt;=3.11</code>; pins in <code>.nvmrc</code> / <code>.python-version</code></td><td>high (pins: medium)</td></tr><tr><td>paths</td><td>a path in inline code that does not exist (case-sensitive, like GitHub)</td><td>high (moved: medium, bare file name: low)</td></tr><tr><td>badges</td><td>a workflow badge for this repo pointing at a missing <code>.github/workflows/</code> file; Travis or CircleCI badge with no config</td><td>high</td></tr><tr><td>flags</td><td><code>--flag</code> passed to the repo&#x27;s own CLI that appears nowhere in its source</td><td>medium</td></tr><tr><td>ports</td><td><code>localhost:4000</code> when the port appears nowhere and the code defaults to another one</td><td>medium</td></tr><tr><td>env</td><td>vars the code reads that no doc, <code>.env</code> example or compose file mentions (one finding); documented vars that nothing reads</td><td>medium</td></tr></tbody></table>
+<p>Score: <code>100 x (claims - weighted findings) / claims</code>, minus 5 per high and 2 per medium finding (at most 50 off). &quot;Lies&quot; counts high and medium findings; low ones are worth a look. With no checkable claims the score is <code>n/a</code>, not 100.</p>
+<p>Exit codes: <code>0</code> checked, no high-confidence lie · <code>1</code> at least one high-confidence lie · <code>2</code> no README, bad path, or the card could not be written.</p>
+<p>What it cannot see: external URLs and badge images, markdown link and anchor targets, commands inside docker or on a server (absolute paths), and prose claims about behaviour. Say so in the summary. Sources for every rule are in <code>references/sources.md</code>.</p>
+<p>Not this skill: broken links and anchors, or rewriting a README to get stars, is <code>readme-glow-up</code>. Leaked keys or a committed <code>.env</code> is <code>env-secrets-guard</code>. Explaining how the code works is <code>codebase-explainer</code>.</p>
+<h3>2. Verify before you call anything a lie</h3>
+<p>The script is precise, not perfect. For each high and medium finding, open the evidence it names before reporting it:</p>
+<ol><li>Read the doc line in context. A command after <code>cd web</code> in the paragraph above, or one meant to run inside a container, is not a lie.</li><li>Open the repo side: the <code>package.json</code>, Makefile, workflow folder or source file. Confirm the name really is missing, or really differs.</li><li>Drop findings that do not survive, and tell the user which ones you dropped and why.</li></ol>
+<p>Label low-confidence findings as &quot;worth a look&quot;, never as lies. Never invent a finding the script did not report, and never invent the fix: if the true command, path or version is not in the repo, say it is unknown.</p>
+<h3>3. Report</h3>
+<ol><li>The score and lie count, exactly as printed, then the verdict line.</li><li>The verified lies, ranked as the script ranks them (confidence, then check). For each: the stale claim with <code>file:line</code>, the evidence, and the fix.</li><li>The low-confidence notes, briefly, as worth a look.</li><li>What was not checked.</li></ol>
+<pre><code>README truth score 62/100, 7 lies.
+1. README.md:23 says `npm install`, but the only lockfile is pnpm-lock.yaml. Fix: `pnpm install`.
+2. README.md:31 runs `npm run start:dev`; package.json has `dev`, not `start:dev`. Fix: `npm run dev`.</code></pre>
+<h3>4. Fix the docs, with approval</h3>
+<p>Show the patch first: <code>--fix-suggestions</code> prints a unified diff of the unambiguous fixes (a close-match script or target, the lockfile&#x27;s manager, the declared minimum version, a single code default port, a single moved path) and the rest as <code>#</code> comments. Ask before applying anything. Then:</p>
+<ul><li>Apply the approved hunks (<code>git apply fix.patch</code>) or make the edits by hand.</li><li>Write the manual fixes from the evidence. For undocumented env vars, add them to the <code>.env</code> example with empty values and a one-line comment each. Never copy a value from a real <code>.env</code>.</li><li>Change only the stale facts. Keep the author&#x27;s wording, structure and tone.</li><li>Run the script again. The fixed lies must be gone and the score higher. Report the before and after.</li></ul>
+<p>If the code is what is wrong (a documented flag that should exist), say so and leave the decision to the user.</p>
+<h3>5. Card (optional)</h3>
+<p>The card shows the score, the lie count, lies per check and the claims checked. It never shows paths, script names, env var names or doc text, so it is safe to post. Caption, with one number:</p>
+<pre><code>My README&#x27;s truth score was 62/100: it lied 7 times. Now it&#x27;s 100.</code></pre>
+<h3>Do not</h3>
+<ul><li>Call a finding a lie before you have read its evidence.</li><li>Present low-confidence findings as lies, or change a number the script printed.</li><li>Edit the README, <code>.env</code> example or code without the user&#x27;s yes.</li><li>Put values from <code>.env</code> files, or secrets, into a report, patch or card.</li></ul></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/readme-fact-check">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../codebase-explainer/"><h3>🗺️ codebase-explainer</h3><p>Onboarding guide built from a real import graph: entry points, hubs, cycles, Mermaid and an interactive map</p></a><a class="card" href="../readme-glow-up/"><h3>✨ readme-glow-up</h3><p>Audit broken links and anchors, then turn your README into a star magnet</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-19</div></footer>
+</body></html>

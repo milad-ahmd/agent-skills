@@ -19,6 +19,7 @@ https://milad-ahmd.github.io/agent-skills/skills/bug-detective/
 https://milad-ahmd.github.io/agent-skills/skills/bus-factor/
 https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/
 https://milad-ahmd.github.io/agent-skills/skills/claude-md-doctor/
+https://milad-ahmd.github.io/agent-skills/skills/code-confessions/
 https://milad-ahmd.github.io/agent-skills/skills/code-rings/
 https://milad-ahmd.github.io/agent-skills/skills/code-vuln-hunter/
 https://milad-ahmd.github.io/agent-skills/skills/codebase-explainer/
@@ -63,8 +64,10 @@ https://milad-ahmd.github.io/agent-skills/skills/name-checker/
 https://milad-ahmd.github.io/agent-skills/skills/package-vetter/
 https://milad-ahmd.github.io/agent-skills/skills/plan-griller/
 https://milad-ahmd.github.io/agent-skills/skills/pr-reviewer-pro/
+https://milad-ahmd.github.io/agent-skills/skills/pr-wrapped/
 https://milad-ahmd.github.io/agent-skills/skills/pre-commit-setup/
 https://milad-ahmd.github.io/agent-skills/skills/prompt-injection-scanner/
+https://milad-ahmd.github.io/agent-skills/skills/readme-fact-check/
 https://milad-ahmd.github.io/agent-skills/skills/readme-glow-up/
 https://milad-ahmd.github.io/agent-skills/skills/repo-card/
 https://milad-ahmd.github.io/agent-skills/skills/repo-diet/
@@ -87,6 +90,7 @@ https://milad-ahmd.github.io/agent-skills/skills/social-media-manager/
 https://milad-ahmd.github.io/agent-skills/skills/sql-optimizer/
 https://milad-ahmd.github.io/agent-skills/skills/stack-roast/
 https://milad-ahmd.github.io/agent-skills/skills/startup-idea-validator/
+https://milad-ahmd.github.io/agent-skills/skills/supabase-rls-auditor/
 https://milad-ahmd.github.io/agent-skills/skills/surgical-coder/
 https://milad-ahmd.github.io/agent-skills/skills/tdd-loop/
 https://milad-ahmd.github.io/agent-skills/skills/tech-debt-receipt/
