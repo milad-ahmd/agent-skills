@@ -1,13 +1,13 @@
 {
  "source": "milad-ahmd/agent-skills",
- "count": 99,
+ "count": 103,
  "skills": [
   {
    "name": "a11y-fixer",
    "emoji": "♿",
    "tagline": "Scan HTML, JSX, Vue and Svelte for WCAG 2.2 failures, then fix them",
    "category": "Frontend",
-   "description": "Fixes WCAG 2.2 AA issues in UI components (alt text, labels, contrast, ARIA, nameless buttons, keyboard, focus). Use when asked for an accessibility audit, a11y fixes, WCAG compliance, keyboard-only or screen-reader support, or an a11y CI check.",
+   "description": "Fixes WCAG 2.2 AA issues in UI (alt text, form field labels, contrast, ARIA, nameless buttons, keyboard, focus). Use when asked for an accessibility audit, a11y fixes, WCAG compliance, screen-reader (VoiceOver) or keyboard support, or a11y CI checks.",
    "examples": [
     "Audit this app for accessibility and fix the issues",
     "Make the signup form screen-reader friendly"
@@ -165,6 +165,17 @@
    "examples": [
     "Write release notes since the last tag",
     "Draft the GitHub release for v2.0"
+   ]
+  },
+  {
+   "name": "ci-receipt",
+   "emoji": "💸",
+   "tagline": "Your CI cost $X this month: a GitHub Actions receipt of minutes, waste, flaky jobs and the cheapest fixes",
+   "category": "Fun & Viral",
+   "description": "Prints a GitHub Actions bill as a receipt: billable CI minutes and dollars per workflow and runner, wasted minutes, slowest and flaky jobs, queue time, cheapest fixes. Use when asked what our CI costs, why Actions is slow, or which jobs are flaky.",
+   "examples": [
+    "How much is our GitHub Actions CI costing us per month?",
+    "Which of our CI jobs are flaky and how many minutes do re-runs waste?"
    ]
   },
   {
@@ -586,6 +597,17 @@
    ]
   },
   {
+   "name": "license-audit",
+   "emoji": "⚖️",
+   "tagline": "Can we ship this? Every dependency's license vs how you ship (SaaS, app, library), plus NOTICE file and SBOM",
+   "category": "Security & Maintenance",
+   "description": "Checks whether anything a project or library depends on (GPL, AGPL, LGPL, unknown terms) conflicts with how it ships or with its own permissive terms, then writes an SBOM and NOTICE. Use when asked if our dependencies are safe to use commercially.",
+   "examples": [
+    "Do we have any GPL or AGPL dependencies in our SaaS?",
+    "Generate a NOTICE file and SBOM CSV for our app"
+   ]
+  },
+  {
    "name": "meeting-notes-to-tickets",
    "emoji": "📋",
    "tagline": "Meeting notes into de-duplicated GitHub, Linear or Jira tickets",
@@ -649,6 +671,17 @@
    "examples": [
     "Is this npm package safe to install",
     "Check the packages the AI suggested before I install them"
+   ]
+  },
+  {
+   "name": "page-weight-roast",
+   "emoji": "🏋️",
+   "tagline": "Weighs your page vs the HTTP Archive median: MB, requests, trackers, a roast, fixes with bytes saved",
+   "category": "Fun & Viral",
+   "description": "Weighs a public web page (page weight, size in MB, requests, third-party scripts, trackers) against the HTTP Archive median: score, roast, fixes with bytes saved, share card. Use when asked why a page is heavy, bloated or loads too many scripts.",
+   "examples": [
+    "Why is my site so slow? Weigh https://mysite.com",
+    "How many third-party scripts and trackers does my landing page load?"
    ]
   },
   {
@@ -722,7 +755,7 @@
    "emoji": "✨",
    "tagline": "Audit broken links and anchors, then turn your README into a star magnet",
    "category": "Documentation",
-   "description": "Rewrites a repo's README into a polished, star-worthy page with badges, a demo section and quickstart, fixing broken links and anchors. Use when asked to improve, rewrite or glow up a README, or make a repo's GitHub front page look professional.",
+   "description": "Rewrites a repo's README into a polished, star-worthy page with badges (license, CI), a demo section and quickstart, fixing broken links. Use when asked to improve, rewrite or glow up a README, or make a repo's GitHub front page look professional.",
    "examples": [
     "Glow up the README of this repo",
     "Rewrite my README with badges and a quickstart"
@@ -1047,6 +1080,17 @@
    "examples": [
     "Give me 10 TikTok ideas for my fitness app",
     "Script a 30s TikTok about this feature"
+   ]
+  },
+  {
+   "name": "typo-hunter",
+   "emoji": "🔤",
+   "tagline": "Finds misspellings in UI strings, i18n, docs and names ('recieve' ×12), then fixes the prose safely",
+   "category": "Testing & Quality",
+   "description": "Finds typos and misspellings in a codebase (spell check code) in UI strings, i18n files, docs, comments and names like recieveData, ranks them by visibility and fixes the prose safely. Use when asked to spell check a repo or find typos.",
+   "examples": [
+    "Spell check this repo",
+    "Find the typos in our UI strings and i18n files"
    ]
   },
   {

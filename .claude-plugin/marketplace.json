@@ -5,13 +5,13 @@
     "email": "miladahmadi803@gmail.com"
   },
   "metadata": {
-    "description": "99 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
-    "version": "5.19.0"
+    "description": "103 Agent Skills: roast-my-github, a dead code funeral, repo diets, commit roasts, bus factor, dev wrapped, a tech debt receipt, an AI slop detector, a bisecting bug detective, merge conflict resolver, agent guardrails, TDD loop, issue triage, domain modeling, pre-commit hooks, durable agent workflows, architecture doctor, UI taste lint, Playwright e2e tests, spec grilling and a social media manager",
+    "version": "5.20.0"
   },
   "plugins": [
     {
       "name": "all-skills",
-      "description": "All 99 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
+      "description": "All 103 skills: developer workflows, debugging, TDD, merge conflicts, architecture, security scanners and guardrails, marketing, social media career, fun and viral skills",
       "source": "./",
       "strict": false,
       "skills": [
@@ -30,6 +30,7 @@
         "./skills/bug-detective",
         "./skills/bus-factor",
         "./skills/changelog-from-git",
+        "./skills/ci-receipt",
         "./skills/claude-md-doctor",
         "./skills/code-confessions",
         "./skills/code-rings",
@@ -68,12 +69,14 @@
         "./skills/job-matcher",
         "./skills/landing-page-roaster",
         "./skills/launch-post-writer",
+        "./skills/license-audit",
         "./skills/meeting-notes-to-tickets",
         "./skills/meeting-wrapped",
         "./skills/merge-conflict-resolver",
         "./skills/migration-wizard",
         "./skills/name-checker",
         "./skills/package-vetter",
+        "./skills/page-weight-roast",
         "./skills/plan-griller",
         "./skills/pr-reviewer-pro",
         "./skills/pr-wrapped",
@@ -110,6 +113,7 @@
         "./skills/test-gap-hunter",
         "./skills/threat-modeler",
         "./skills/tiktok-viral-creator",
+        "./skills/typo-hunter",
         "./skills/ui-taste",
         "./skills/website-security-check",
         "./skills/youtube-script-writer",
@@ -139,7 +143,8 @@
         "./skills/website-security-check",
         "./skills/distinctive-frontend",
         "./skills/readme-fact-check",
-        "./skills/supabase-rls-auditor"
+        "./skills/supabase-rls-auditor",
+        "./skills/page-weight-roast"
       ]
     },
     {
@@ -221,7 +226,9 @@
         "./skills/api-auth-auditor",
         "./skills/iac-security-check",
         "./skills/pr-wrapped",
-        "./skills/supabase-rls-auditor"
+        "./skills/supabase-rls-auditor",
+        "./skills/ci-receipt",
+        "./skills/license-audit"
       ]
     },
     {
@@ -261,7 +268,9 @@
         "./skills/package-vetter",
         "./skills/surgical-coder",
         "./skills/claude-md-doctor",
-        "./skills/readme-fact-check"
+        "./skills/readme-fact-check",
+        "./skills/ci-receipt",
+        "./skills/typo-hunter"
       ]
     },
     {
@@ -307,7 +316,9 @@
         "./skills/meeting-wrapped",
         "./skills/roast-my-code",
         "./skills/code-confessions",
-        "./skills/pr-wrapped"
+        "./skills/pr-wrapped",
+        "./skills/page-weight-roast",
+        "./skills/ci-receipt"
       ]
     },
     {
@@ -342,7 +353,8 @@
         "./skills/api-auth-auditor",
         "./skills/iac-security-check",
         "./skills/package-vetter",
-        "./skills/supabase-rls-auditor"
+        "./skills/supabase-rls-auditor",
+        "./skills/license-audit"
       ]
     }
   ]
