@@ -1,6 +1,6 @@
 ---
 name: readme-glow-up
-description: Rewrites a repo's README into a polished, star-worthy page with badges, a demo section and quickstart, fixing broken links and anchors. Use when asked to improve, rewrite or glow up a README, or make a repo's GitHub front page look professional.
+description: Rewrites a repo's README into a polished, star-worthy page with badges (license, CI), a demo section and quickstart, fixing broken links. Use when asked to improve, rewrite or glow up a README, or make a repo's GitHub front page look professional.
 ---
 
 # README Glow-Up

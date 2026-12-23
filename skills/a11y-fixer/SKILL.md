@@ -1,6 +1,6 @@
 ---
 name: a11y-fixer
-description: Fixes WCAG 2.2 AA issues in UI components (alt text, labels, contrast, ARIA, nameless buttons, keyboard, focus). Use when asked for an accessibility audit, a11y fixes, WCAG compliance, keyboard-only or screen-reader support, or an a11y CI check.
+description: Fixes WCAG 2.2 AA issues in UI (alt text, form field labels, contrast, ARIA, nameless buttons, keyboard, focus). Use when asked for an accessibility audit, a11y fixes, WCAG compliance, screen-reader (VoiceOver) or keyboard support, or a11y CI checks.
 ---
 
 # A11y Fixer
