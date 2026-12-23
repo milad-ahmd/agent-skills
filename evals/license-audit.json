@@ -1,0 +1,17 @@
+{
+  "skill": "license-audit",
+  "should_trigger": [
+    "Can we use all our npm dependencies commercially? We sell this as a desktop app",
+    "Do we have any GPL or AGPL packages in our SaaS backend?",
+    "Legal wants a NOTICE file listing every third-party license we ship",
+    "Generate an SBOM CSV with name, version and license for each dependency",
+    "Our library is MIT. Does anything it depends on make that a problem?"
+  ],
+  "should_not_trigger": [
+    "Before I pip install this package an AI suggested, is it a typosquat?",
+    "npm audit says 12 vulnerabilities, which upgrades are safe?",
+    "Which packages in package.json are we not even importing anymore?",
+    "How much would adding lodash cost us in bundle size and install weight?",
+    "Add an MIT LICENSE file and a license badge to our README"
+  ]
+}

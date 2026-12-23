@@ -1,0 +1,17 @@
+{
+  "skill": "page-weight-roast",
+  "should_trigger": [
+    "Why is my site so slow? It's https://mybakery.com, can you check how heavy the homepage is?",
+    "How big is my landing page in MB and how many requests does it make compared to a normal site?",
+    "I think our marketing site loads way too many scripts and trackers. Count the third parties and tell me what to cut",
+    "Roast my homepage's page weight and make a card I can post showing the MB and request count",
+    "Here's a HAR file I exported from DevTools for our React app, what's making the page so heavy?"
+  ],
+  "should_not_trigger": [
+    "Roast my landing page copy and tell me why visitors aren't signing up",
+    "Check my site's security headers and SSL certificate and give it a grade",
+    "Our UI looks generic and the spacing is all over the place, tidy up the CSS tokens",
+    "Run an accessibility audit on our homepage and fix the missing alt text",
+    "Rewrite the hero headline and CTA on my homepage so it converts better"
+  ]
+}

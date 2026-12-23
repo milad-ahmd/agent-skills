@@ -1,0 +1,17 @@
+{
+  "skill": "ci-receipt",
+  "should_trigger": [
+    "How much is our GitHub Actions CI costing us per month on acme/api? Break it down by workflow",
+    "Our CI feels slow. Which GitHub Actions jobs take the longest and how long do they sit in the queue?",
+    "Find the flaky jobs in our Actions runs: things that fail and then pass when someone hits re-run",
+    "How many CI minutes are we wasting on cancelled runs and duplicate push plus pull_request builds?",
+    "Make me a receipt of our GitHub Actions bill with the cheapest ways to cut minutes, like concurrency groups or moving macOS jobs"
+  ],
+  "should_not_trigger": [
+    "Audit our .github/workflows for pull_request_target and script injection and pin every action to a SHA",
+    "Our AWS and OpenAI bills doubled last month. Find the waste in the billing export",
+    "How long do PRs wait for a first review in our repo, and who does most of the approvals?",
+    "Print a receipt of all the TODO and FIXME comments in this repo, aged by git blame",
+    "Set up a GitHub Actions workflow that runs pytest and deploys to Fly.io on merge"
+  ]
+}

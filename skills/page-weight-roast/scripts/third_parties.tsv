@@ -1,0 +1,141 @@
+# domain	category	name
+# Self-written, deliberately small map of common third-party hosts. A host matches a row when it equals the
+# domain or ends with "." + domain; the longest matching domain wins. Unlisted third parties count as "other".
+google-analytics.com	analytics	Google Analytics
+analytics.google.com	analytics	Google Analytics
+segment.com	analytics	Segment
+segment.io	analytics	Segment
+mixpanel.com	analytics	Mixpanel
+mxpnl.com	analytics	Mixpanel
+amplitude.com	analytics	Amplitude
+heap.io	analytics	Heap
+heapanalytics.com	analytics	Heap
+posthog.com	analytics	PostHog
+plausible.io	analytics	Plausible
+usefathom.com	analytics	Fathom
+matomo.cloud	analytics	Matomo
+stats.wp.com	analytics	WordPress.com Stats
+cloudflareinsights.com	analytics	Cloudflare Web Analytics
+vercel-insights.com	analytics	Vercel Analytics
+newrelic.com	analytics	New Relic
+nr-data.net	analytics	New Relic
+sentry.io	analytics	Sentry
+sentry-cdn.com	analytics	Sentry
+datadoghq-browser-agent.com	analytics	Datadog RUM
+browser-intake-datadoghq.com	analytics	Datadog RUM
+chartbeat.com	analytics	Chartbeat
+chartbeat.net	analytics	Chartbeat
+scorecardresearch.com	analytics	Comscore
+parsely.com	analytics	Parse.ly
+parse.ly	analytics	Parse.ly
+hs-analytics.net	analytics	HubSpot
+hs-scripts.com	analytics	HubSpot
+hubspot.com	analytics	HubSpot
+googletagmanager.com	tag-manager	Google Tag Manager
+tiqcdn.com	tag-manager	Tealium
+tealiumiq.com	tag-manager	Tealium
+adobedtm.com	tag-manager	Adobe Launch
+ensighten.com	tag-manager	Ensighten
+doubleclick.net	ads	Google Ads (DoubleClick)
+googlesyndication.com	ads	Google AdSense
+googleadservices.com	ads	Google Ads
+adservice.google.com	ads	Google Ads
+amazon-adsystem.com	ads	Amazon Ads
+adnxs.com	ads	Xandr
+criteo.com	ads	Criteo
+criteo.net	ads	Criteo
+taboola.com	ads	Taboola
+outbrain.com	ads	Outbrain
+rubiconproject.com	ads	Magnite
+pubmatic.com	ads	PubMatic
+adsrvr.org	ads	The Trade Desk
+casalemedia.com	ads	Index Exchange
+openx.net	ads	OpenX
+3lift.com	ads	TripleLift
+moatads.com	ads	Moat
+demdex.net	ads	Adobe Audience Manager
+quantserve.com	ads	Quantcast
+connect.facebook.net	ads	Meta Pixel / SDK
+bat.bing.com	ads	Microsoft Ads
+ads-twitter.com	ads	X (Twitter) Ads
+snap.licdn.com	ads	LinkedIn Insight
+px.ads.linkedin.com	ads	LinkedIn Insight
+analytics.tiktok.com	ads	TikTok Pixel
+redditstatic.com	ads	Reddit Pixel
+intercom.io	chat	Intercom
+intercomcdn.com	chat	Intercom
+drift.com	chat	Drift
+driftt.com	chat	Drift
+crisp.chat	chat	Crisp
+tawk.to	chat	tawk.to
+zdassets.com	chat	Zendesk
+zopim.com	chat	Zendesk Chat
+livechatinc.com	chat	LiveChat
+usemessages.com	chat	HubSpot Chat
+tidio.co	chat	Tidio
+olark.com	chat	Olark
+freshchat.com	chat	Freshchat
+gorgias.chat	chat	Gorgias
+helpscout.net	chat	Help Scout Beacon
+optimizely.com	ab-testing	Optimizely
+visualwebsiteoptimizer.com	ab-testing	VWO
+vwo.com	ab-testing	VWO
+abtasty.com	ab-testing	AB Tasty
+launchdarkly.com	ab-testing	LaunchDarkly
+kameleoon.eu	ab-testing	Kameleoon
+convertexperiments.com	ab-testing	Convert
+split.io	ab-testing	Split
+hotjar.com	session-replay	Hotjar
+hotjar.io	session-replay	Hotjar
+clarity.ms	session-replay	Microsoft Clarity
+fullstory.com	session-replay	FullStory
+logrocket.io	session-replay	LogRocket
+lr-ingest.io	session-replay	LogRocket
+lr-in-prod.com	session-replay	LogRocket
+mouseflow.com	session-replay	Mouseflow
+smartlook.com	session-replay	Smartlook
+contentsquare.net	session-replay	Contentsquare
+quantummetric.com	session-replay	Quantum Metric
+inspectlet.com	session-replay	Inspectlet
+luckyorange.com	session-replay	Lucky Orange
+platform.twitter.com	social	X (Twitter) embed
+syndication.twitter.com	social	X (Twitter) embed
+facebook.com	social	Facebook
+youtube.com	social	YouTube
+youtube-nocookie.com	social	YouTube
+ytimg.com	social	YouTube
+instagram.com	social	Instagram
+cdninstagram.com	social	Instagram
+tiktok.com	social	TikTok
+vimeo.com	social	Vimeo
+vimeocdn.com	social	Vimeo
+platform.linkedin.com	social	LinkedIn
+pinterest.com	social	Pinterest
+pinimg.com	social	Pinterest
+disqus.com	social	Disqus
+disquscdn.com	social	Disqus
+addthis.com	social	AddThis
+sharethis.com	social	ShareThis
+fonts.googleapis.com	fonts-cdn	Google Fonts
+fonts.gstatic.com	fonts-cdn	Google Fonts
+gstatic.com	fonts-cdn	Google static CDN
+ajax.googleapis.com	fonts-cdn	Google Hosted Libraries
+typekit.net	fonts-cdn	Adobe Fonts
+fontawesome.com	fonts-cdn	Font Awesome
+cdnjs.cloudflare.com	fonts-cdn	cdnjs
+jsdelivr.net	fonts-cdn	jsDelivr
+unpkg.com	fonts-cdn	unpkg
+code.jquery.com	fonts-cdn	jQuery CDN
+bootstrapcdn.com	fonts-cdn	BootstrapCDN
+cookielaw.org	consent	OneTrust
+onetrust.com	consent	OneTrust
+cookiebot.com	consent	Cookiebot
+consensu.org	consent	IAB consent (CMP)
+usercentrics.eu	consent	Usercentrics
+trustarc.com	consent	TrustArc
+termly.io	consent	Termly
+iubenda.com	consent	iubenda
+didomi.io	consent	Didomi
+googletagservices.com	ads	Google Publisher Tag
+doubleverify.com	ads	DoubleVerify
+adsafeprotected.com	ads	Integral Ad Science

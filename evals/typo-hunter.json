@@ -1,0 +1,17 @@
+{
+  "skill": "typo-hunter",
+  "should_trigger": [
+    "spell check this repo, I keep seeing 'recieve' everywhere",
+    "find all the typos in our UI strings and i18n files before the launch",
+    "are there misspelled variable names in this codebase? things like adress or lenght",
+    "run a typo hunt on the docs and comments and fix the safe ones",
+    "make a shareable card of how many typos our monorepo has and which one is the worst"
+  ],
+  "should_not_trigger": [
+    "this blog post sounds like ChatGPT wrote it, make it sound human",
+    "roast this file, the variable names are data2, tmp and foo",
+    "check if our README setup steps still match package.json",
+    "our buttons have no labels and the contrast is bad, fix the accessibility",
+    "rewrite this paragraph so it flows better and fix the grammar"
+  ]
+}
