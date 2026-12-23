@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>typo-hunter: Free Agent Skill for Claude Code, Cursor &amp; Codex</title><meta name="description" content="Finds misspellings in UI strings, i18n, docs and names (&#x27;recieve&#x27; ×12), then fixes the prose safely. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<link rel="canonical" href="https://milad-ahmd.github.io/agent-skills/skills/typo-hunter/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="typo-hunter: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta property="og:description" content="Finds misspellings in UI strings, i18n, docs and names (&#x27;recieve&#x27; ×12), then fixes the prose safely. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline.">
+<meta property="og:url" content="https://milad-ahmd.github.io/agent-skills/skills/typo-hunter/"><meta property="og:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png"><meta property="og:site_name" content="Agent Skills by Milad Ahmadi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="typo-hunter: Free Agent Skill for Claude Code, Cursor &amp; Codex"><meta name="twitter:description" content="Finds misspellings in UI strings, i18n, docs and names (&#x27;recieve&#x27; ×12), then fixes the prose safely. Free open-source SKILL.md for Claude Code, Cursor, Codex and Cline."><meta name="twitter:image" content="https://milad-ahmd.github.io/agent-skills/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--fg:#e8e9ee;--dim:#9aa0ad;--acc:#8b5cf6;--acc2:#22d3ee;--line:#262a36;--pre:#0b0d12;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7fb;--card:#fff;--fg:#15171e;--dim:#5b6170;--acc:#7c3aed;--acc2:#0e7490;--line:#e1e3ea;--pre:#f0f1f6;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--fg);font-size:18px}.nav a{margin-left:16px;color:var(--dim)}
+.hero{padding:56px 0 28px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--dim);font-size:19px;max-width:760px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;margin:4px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:14px}
+h2{margin-top:44px}.tag{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.demo{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crumbs{color:var(--dim);font-size:14px;margin:20px 0 0}article{max-width:820px}
+article h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.lead{font-size:19px;color:var(--dim)}
+.skillmd h2,.skillmd h3{margin-top:28px}.skillmd table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}
+.skillmd td,.skillmd th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0;color:var(--dim);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "typo-hunter", "description": "Finds typos and misspellings in a codebase (spell check code) in UI strings, i18n files, docs, comments and names like recieveData, ranks them by visibility and fixes the prose safely. Use when asked to spell check a repo or find typos.", "codeRepository": "https://github.com/milad-ahmd/agent-skills/tree/main/skills/typo-hunter", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Milad Ahmadi", "url": "https://github.com/milad-ahmd"}, "keywords": "agent skill, SKILL.md, claude code skill, cursor, codex, typo-hunter, Testing & Quality"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agent Skills", "item": "https://milad-ahmd.github.io/agent-skills/"}, {"@type": "ListItem", "position": 2, "name": "typo-hunter", "item": "https://milad-ahmd.github.io/agent-skills/skills/typo-hunter/"}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../../">🧰 Agent Skills</a>
+<nav class="nav"><a href="../../#skills">Skills</a><a href="../../roast/">Roast 🔥</a><a href="../../guides/">Guides</a><a href="../../#packs">Packs</a><a href="../../#install">Install</a><a href="https://github.com/milad-ahmd/agent-skills">GitHub ⭐</a></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../">Agent Skills</a> › <a href="../../#skills">Testing &amp; Quality</a> › typo-hunter</p>
+<article><span class="tag">Testing &amp; Quality</span>
+<h1>🔤 typo-hunter</h1><p class="lead">Finds misspellings in UI strings, i18n, docs and names (&#x27;recieve&#x27; ×12), then fixes the prose safely. A free, open-source Agent Skill for Claude Code, Cline, Cursor, Codex and 75+ AI agents.</p>
+<h2>Install typo-hunter</h2>
+<pre><code># Claude Code (all 103 skills)
+/plugin install all-skills --marketplace milad-ahmd/agent-skills
+
+# Cursor, Codex, Cline, Windsurf, Copilot + 75 more agents
+npx skills add milad-ahmd/agent-skills --skill typo-hunter
+
+# Shell installer
+curl -fsSL https://raw.githubusercontent.com/milad-ahmd/agent-skills/main/install.sh | bash -s -- typo-hunter</code></pre><p>Included in packs: <code>developer-pack</code></p>
+<h2>What to say to your agent</h2><ul><li><code>Spell check this repo</code></li><li><code>Find the typos in our UI strings and i18n files</code></li></ul>
+<h2>When it triggers</h2><p>Finds typos and misspellings in a codebase (spell check code) in UI strings, i18n files, docs, comments and names like recieveData, ranks them by visibility and fixes the prose safely. Use when asked to spell check a repo or find typos.</p>
+<h2>Full skill instructions (SKILL.md)</h2><div class="skillmd"><h2>Typo Hunter</h2>
+<p>&quot;47 typos in your codebase, <code>recieve</code> x12.&quot; This skill finds real misspellings where people see them: button text, error messages, i18n values, the README, then names and comments. It ranks them by visibility, names the most repeated one, fixes the prose that is safe to fix, and leaves every rename to the user&#x27;s yes.</p>
+<h3>1. Run the script</h3>
+<pre><code>python3 scripts/typo_hunt.py                          # current repo, top 15
+python3 scripts/typo_hunt.py path/to/repo --top 30
+python3 scripts/typo_hunt.py . --json                 # every occurrence, renames, fix plan
+python3 scripts/typo_hunt.py . --md                   # markdown table + fix plan
+python3 scripts/typo_hunt.py . --exclude &#x27;docs/legacy/*&#x27;
+python3 scripts/typo_hunt.py . --svg typos.svg        # 1200x630 card, dark theme
+python3 scripts/typo_hunt.py . --svg typos.svg --square --theme light --no-credit
+python3 scripts/typo_hunt.py . --svg typos.svg --show-paths   # file names on the card: only if asked
+python3 scripts/typo_hunt.py . --fix                  # only after the user says yes (step 4)</code></pre>
+<p>Offline, stdlib only, read-only without <code>--fix</code>. Inside git it scans <code>git ls-files</code> (so <code>.gitignore</code> holds); outside git it walks the folder. It skips node_modules, vendor, external, dist, build, fixtures, dot-folders, lockfiles, minified and generated files, and files over 2 MB.</p>
+<p><strong>Precision first.</strong> Only words in the bundled dictionary (<code>scripts/misspellings.tsv</code>, about 470 hand-picked misspellings, each with one correction) are reported. It never guesses from a general word list. That means it misses rare typos, but almost everything it reports is real. The script never reports:</p>
+<ul><li>URLs, e-mails, hashes, base64, paths, <code>@handles</code> or CLI flags;</li><li>code spans, placeholders (<code>{name}</code>, <code>{{name}}</code>, <code>%{name}</code>) or code fences that are not prose (<code>js</code>, <code>bash</code>);</li><li>camelCase or snake_case words inside prose (they are names, not words);</li><li>non-English files such as <code>fr.json</code>, <code>devise.ia.yml</code>, <code>README.de.md</code> or <code>docs/es/</code>;</li><li>words listed in <code>.typo-hunter-allow</code> at the scan root (one or more per line, <code>#</code> comments).</li></ul>
+<table><thead><tr><th>Visibility</th><th>Where</th><th><code>--fix</code>?</th></tr></thead><tbody><tr><td>ui (4)</td><td>i18n values, string literals in source, text in HTML/JSX/Vue templates</td><td>i18n values only</td></tr><tr><td>docs (3)</td><td>markdown and rst prose (front matter, fences, inline code and link targets skipped)</td><td>yes</td></tr><tr><td>identifier (2)</td><td>one part of a name: <code>recieveData</code>, <code>adress_line</code>, <code>RECIEVE_TIMEOUT</code>, i18n keys</td><td>never</td></tr><tr><td>comment (1)</td><td>code comments, Python docstrings, strings in test files</td><td>comments yes; docstrings and test strings no</td></tr></tbody></table>
+<p><strong>Count rule:</strong> every prose occurrence counts once. A misspelled identifier counts once, however often it is referenced; its references are listed with the rename. Names imported from a third-party package (<code>import { ArrowHorizonal } from &quot;icon-lib&quot;</code>) are listed as &quot;not yours&quot; and not counted.</p>
+<p>Exit codes: <code>0</code> report printed, even if clean · <code>1</code> the SVG could not be written · <code>2</code> path missing or nothing scannable.</p>
+<h3>2. Check before you report</h3>
+<p>Open the top three findings in their files. If one is a false positive (a proper noun, a word in another language, a deliberate spelling in test data), say so, leave it out, and suggest adding it to <code>.typo-hunter-allow</code>. If the report is clean, say so plainly: &quot;0 typos in 412 files. Nothing for the dictionary to complain about.&quot; Never invent typos, and never &quot;find&quot; one the script did not report.</p>
+<h3>3. Report</h3>
+<ol><li>The headline exactly as printed: count, distinct words, files scanned, worst word and its count, verdict.</li><li>The top typos in script order (visibility first, then count): <code>wrong -&gt; right</code>, the count, where it appears (<code>ui 2, comment 3</code>), and one example <code>file:line</code>.</li><li>The fix plan as printed:</li><li><strong>safe fixes</strong>: how many <code>--fix</code> will change, and in how many files;</li><li><strong>by hand</strong>: typos in string literals and docstrings. A test, snapshot or API contract may match the exact text, so search for the string before changing it;</li><li><strong>renames</strong>: each misspelled name with its suggested name and reference count. A name used in many files, exported, stored in a database, sent over an API or used as an i18n key is a breaking change. Say which ones look public.</li></ol>
+<p>Tone: a friendly proofreader. The joke is the word (<code>recieve</code> x12 is a house style now), never the person.</p>
+<h3>4. Fix (only with a yes)</h3>
+<ol><li>Ask first: &quot;<code>--fix</code> will correct N typos in M files (markdown, comments, i18n values). Identifiers and source strings are not touched. Go ahead?&quot;</li><li>Run <code>--fix</code> on a clean git tree, so <code>git diff</code> shows exactly what changed. Case is kept (<code>Recieve</code> becomes <code>Receive</code>, <code>RECIEVE</code> becomes <code>RECEIVE</code>). CRLF, BOM and the final newline are kept, and files that are not valid UTF-8 are skipped.</li><li>Show <code>git diff --stat</code> and a few lines of the diff.</li><li>String literals: fix them by hand one at a time, after searching for each exact string in tests and snapshots, then run the tests.</li><li>Renames: one at a time, with approval for each. Use the editor&#x27;s or language server&#x27;s rename where you can; otherwise update every reference the script listed, then search again for the old name in all files, configs and docs. Run the tests after each rename. For a public API, keep the old name as a deprecated alias. Never rename an i18n key without updating every lookup, and never rename anything marked &quot;not yours&quot;.</li></ol>
+<h3>5. Card and caption (optional)</h3>
+<p>If a card was written, give its path and look at it first. It shows the count, the worst word, and the top 3 typos (5 with <code>--square</code>) as <code>wrong -&gt; right xN</code>, with where they appear. No file paths unless <code>--show-paths</code>, and never a line of code, so it is safe for a private repo.</p>
+<pre><code>Our codebase had 23 typos. The worst: &quot;recieve&quot;, 9 times, including in a button.
+Fixed the prose in one commit; the renames are next.</code></pre>
+<h3>Do not</h3>
+<ul><li>Run <code>--fix</code> without a yes, or on a dirty tree the user cannot review with <code>git diff</code>.</li><li>Rename an identifier or edit a source string automatically, or rename something imported from a package.</li><li>Add words to the dictionary to raise the count; add false positives to <code>.typo-hunter-allow</code> instead.</li><li>Flag style rather than spelling: AI-sounding prose is <code>ai-slop-detector</code>, stale README claims are <code>readme-fact-check</code>, names like <code>data2</code> and <code>tmp</code> are <code>roast-my-code</code>.</li><li>Put file paths or code from a private repo on the card unless the user asked for <code>--show-paths</code>.</li></ul></div>
+<p><a class="btn" href="https://github.com/milad-ahmd/agent-skills/tree/main/skills/typo-hunter">View source on GitHub</a> <a class="btn alt" href="https://github.com/milad-ahmd/agent-skills">⭐ Star the collection</a></p>
+<h2>Related skills</h2><div class="grid"><a class="card" href="../bug-detective/"><h3>🕵️ bug-detective</h3><p>Debug by reproducing first, logging hypotheses and auto-bisecting the commit that broke it</p></a><a class="card" href="../e2e-flow-tester/"><h3>🎭 e2e-flow-tester</h3><p>Find your app&#x27;s critical user flows and write Playwright end-to-end tests for them</p></a><a class="card" href="../tdd-loop/"><h3>🔴 tdd-loop</h3><p>One behaviour at a time, red-green-refactor, with a guard that blocks editing or skipping tests to get green</p></a><a class="card" href="../test-gap-hunter/"><h3>🧪 test-gap-hunter</h3><p>Find the riskiest untested code and write real tests for it</p></a></div></article></main>
+<footer><div class="wrap">Open source (MIT) by <a href="https://github.com/milad-ahmd">Milad Ahmadi</a> · <a href="https://github.com/milad-ahmd/agent-skills">GitHub</a> · Works with Claude Code, Cline, Cursor, Codex, Windsurf, Copilot and any agent that reads SKILL.md · Updated 2026-12-23</div></footer>
+</body></html>

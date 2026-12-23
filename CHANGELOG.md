@@ -2,6 +2,14 @@
 
 ⭐ Star or watch the repo to get notified about new skills, and [request a skill](https://github.com/milad-ahmd/agent-skills/issues/new). Popular requests get built first.
 
+## 2026-12-23: v5.20 · CI bills, page weight, typos and licenses
+Four new skills, each run on real code or real sites before release.
+- 🏋️ **page-weight-roast**: fetches a page and the assets it references (scripts, styles, images including `srcset`, fonts from `@font-face`) and compares the total with the HTTP Archive 2025 median. It groups third-party domains into analytics, ads, tag managers, chat, session replay and more, flags render-blocking scripts, images that are not lazy-loaded, missing compression and legacy image formats, and estimates the bytes each fix saves. `--from-har` reads a DevTools export for single-page apps. Five public sites scored 38 to 100.
+- 💸 **ci-receipt**: a GitHub Actions bill from run history at GitHub's per-runner list prices: billable minutes per workflow, p50 and p90 job time, queue time, and waste from re-runs, cancelled runs, push plus PR duplicates and runs that should have been cancelled. It finds flaky jobs that failed then passed on the same commit, and suggests fixes such as concurrency groups, path filters, caching and trimming macOS matrix legs. Public repos are labelled as paying $0 on standard runners.
+- 🔤 **typo-hunter**: a hand-written dictionary of 470 misspellings, checked in UI strings, i18n values, docs, comments and split camelCase or snake_case names, ranked by who sees them. Names imported from packages you don't own are left out of the count. `--fix` corrects prose only, keeping case and line endings, and never renames code. On nine public repos, all 72 reported typos were real.
+- ⚖️ **license-audit**: reads licenses from installed npm, PyPI, Go and Cargo packages, parses SPDX expressions, and falls back to the license text when metadata is missing. It judges each license against how you ship (SaaS, distributed, internal or library), shows the dependency path that pulls it in, and writes a NOTICE file and an SBOM as CSV or JSON. `--fail-on` makes it usable in CI. About 3,270 real packages were checked. Not legal advice.
+- 2,547 unit tests in total; 86 skills run a script first.
+
 ## 2026-12-19: v5.19 · four new skills
 Four new skills, each run on real code before release.
 - 🙏 **code-confessions**: finds the most desperate comments in a codebase ("sorry", "no idea why this works", "don't touch", "here be dragons"), scores them, ages each with git blame, and lists them. Comments that point at real risk become a fix list. Plain TODO/FIXME markers stay with tech-debt-receipt. Swearing is censored and authors, emails and @handles are hidden unless you ask. On the Python standard library, the top three picks were all real confessions.

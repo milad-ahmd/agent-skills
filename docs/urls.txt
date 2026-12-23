@@ -18,6 +18,7 @@ https://milad-ahmd.github.io/agent-skills/skills/brand-voice-guide/
 https://milad-ahmd.github.io/agent-skills/skills/bug-detective/
 https://milad-ahmd.github.io/agent-skills/skills/bus-factor/
 https://milad-ahmd.github.io/agent-skills/skills/changelog-from-git/
+https://milad-ahmd.github.io/agent-skills/skills/ci-receipt/
 https://milad-ahmd.github.io/agent-skills/skills/claude-md-doctor/
 https://milad-ahmd.github.io/agent-skills/skills/code-confessions/
 https://milad-ahmd.github.io/agent-skills/skills/code-rings/
@@ -56,12 +57,14 @@ https://milad-ahmd.github.io/agent-skills/skills/issue-triage/
 https://milad-ahmd.github.io/agent-skills/skills/job-matcher/
 https://milad-ahmd.github.io/agent-skills/skills/landing-page-roaster/
 https://milad-ahmd.github.io/agent-skills/skills/launch-post-writer/
+https://milad-ahmd.github.io/agent-skills/skills/license-audit/
 https://milad-ahmd.github.io/agent-skills/skills/meeting-notes-to-tickets/
 https://milad-ahmd.github.io/agent-skills/skills/meeting-wrapped/
 https://milad-ahmd.github.io/agent-skills/skills/merge-conflict-resolver/
 https://milad-ahmd.github.io/agent-skills/skills/migration-wizard/
 https://milad-ahmd.github.io/agent-skills/skills/name-checker/
 https://milad-ahmd.github.io/agent-skills/skills/package-vetter/
+https://milad-ahmd.github.io/agent-skills/skills/page-weight-roast/
 https://milad-ahmd.github.io/agent-skills/skills/plan-griller/
 https://milad-ahmd.github.io/agent-skills/skills/pr-reviewer-pro/
 https://milad-ahmd.github.io/agent-skills/skills/pr-wrapped/
@@ -98,6 +101,7 @@ https://milad-ahmd.github.io/agent-skills/skills/terse-mode/
 https://milad-ahmd.github.io/agent-skills/skills/test-gap-hunter/
 https://milad-ahmd.github.io/agent-skills/skills/threat-modeler/
 https://milad-ahmd.github.io/agent-skills/skills/tiktok-viral-creator/
+https://milad-ahmd.github.io/agent-skills/skills/typo-hunter/
 https://milad-ahmd.github.io/agent-skills/skills/ui-taste/
 https://milad-ahmd.github.io/agent-skills/skills/website-security-check/
 https://milad-ahmd.github.io/agent-skills/skills/youtube-script-writer/
