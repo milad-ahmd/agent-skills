@@ -440,6 +440,15 @@ class Install(Base):
         self.assertEqual(claims, ["pip install -e .", "pip install -r requirements-dev.txt", "poetry install"])
 
 
+    def test_cd_into_the_cloned_repo_means_the_repo_root(self):
+        d = self.run_check({"README.md": readme("""
+            ```bash
+            git clone https://github.com/acme/widget && cd widget
+            pip install -e .
+            ```
+            """), "pyproject.toml": "[project]\nname='widget'\n"})
+        self.assertEqual(self.found(d, "install"), [])
+
 class Badges(Base):
     def setUp(self):
         super().setUp()

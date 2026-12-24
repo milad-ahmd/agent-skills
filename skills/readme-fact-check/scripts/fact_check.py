@@ -497,8 +497,14 @@ class Checker:
         self.findings.sort(key=lambda f: (-CONF[f["confidence"]], rank[f["check"]], f["doc"], f["line"]))
         return self.result()
 
-    def check_commands(self, doc):
+    def shell_lines(self, doc):
         for line, cmd, cwd, where in doc.shell_lines():
+            if cwd and not self.repo.exists(cwd):
+                cwd = ""  # `git clone .../x && cd x` lands in the repo root, not in a folder named x inside it
+            yield line, cmd, cwd, where
+
+    def check_commands(self, doc):
+        for line, cmd, cwd, where in self.shell_lines(doc):
             self._inline = where == "inline"
             if self._inline and re.search(r"\b(image|container|docker|pod|server runs)\b", doc.lines[line - 1], re.I):
                 continue  # prose about what runs inside an image, not a command for the reader
@@ -943,7 +949,7 @@ class Checker:
         js = self.facts.locks | ({self.facts.package_manager} if self.facts.package_manager else set())
         uses = {}
         for doc in self.docs:
-            for line, cmd, cwd, _ in doc.shell_lines():
+            for line, cmd, cwd, _ in self.shell_lines(doc):
                 toks = strip_prefix(cmd.split())
                 if len(toks) < 1 or toks[0] not in ("npm", "pnpm", "yarn", "bun") or cwd:
                     continue
@@ -954,7 +960,7 @@ class Checker:
                     uses.setdefault("yarn", []).append((doc.rel, line, cmd))
                 elif rest and rest[0] in ("install", "i", "ci") and len(rest) == 1:
                     uses.setdefault(toks[0], []).append((doc.rel, line, cmd))
-            for line, cmd, cwd, _ in doc.shell_lines():
+            for line, cmd, cwd, _ in self.shell_lines(doc):
                 self.check_py_install(doc, line, cmd, cwd)
         if not uses or not js:
             return
